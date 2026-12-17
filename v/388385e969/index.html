@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Ease OS — PR #2 Unified Interactive Mock-up (v3 · Native Portal UI)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #f1f3f8;
+  --bg-subtle: #f5f7fb;
+  --surface: #ffffff;
+  --surface-hover: #f3f5fa;
+  --glass-strong: rgba(255, 255, 255, .94);
+  --fg: #141826;
+  --fg-muted: #5a6378;
+  --fg-subtle: #7f889d;
+  --border: #e2e6f0;
+  --border-strong: #cdd4e3;
+  --accent: #2F3C89;
+  --accent-600: #232f73;
+  --accent-50: #eef1fc;
+  --accent-200: #c5cef5;
+  --brand-blue: #2563eb;
+  --mint: #149e66;
+  --success: #149e66;
+  --success-bg: #eaf8f1;
+  --success-border: #bfe8d3;
+  --success-fg: #0d623e;
+  --warning: #d97706;
+  --warning-bg: #fef6e7;
+  --warning-border: #f5d8a1;
+  --warning-fg: #924d05;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-fg: #991b1b;
+  --info-bg: #eef2ff;
+  --info-border: #ccd7fb;
+  --wm-us: #16a34a;
+  --wm-us-ink: #15803d;
+  --wm-them: #e7ebf5;
+  --wm-out: #d97706;
+  --wm-stop: #9a5308;
+  --wm-stop-bg: #fef3dc;
+  --wm-on-tint: #e8edfc;
+  --wm-glyph: #2F3C89;
+  --shadow-sm: 0 2px 6px -2px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+  --shadow-md: 0 14px 32px -12px rgba(16,24,40,.16), 0 2px 6px -2px rgba(16,24,40,.06);
+  --shadow-lg: 0 24px 48px -16px rgba(16,24,40,.22);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+:root[data-theme="dark"] {
+  --bg: #0e111b; --bg-subtle: #151a29; --surface: #1b2133; --surface-hover: #232a40;
+  --glass-strong: rgba(24, 30, 46, .92);
+  --fg: #eef1f8; --fg-muted: #9fa8bf; --fg-subtle: #78829e;
+  --border: #2b334b; --border-strong: #3b4666;
+  --accent: #6c80eb; --accent-600: #5568d6; --accent-50: #222a4d; --accent-200: #354385;
+  --wm-them: #22293e; --wm-on-tint: #232d54; --wm-glyph: #aebeff; --wm-stop-bg: #32240f; --wm-stop: #f8ca74; --wm-us-ink: #6ee7a8;
+  --success-bg: #102a1f; --success-border: #1b533b; --success-fg: #7ce2b1;
+  --warning-bg: #2c200d; --warning-border: #593e12; --warning-fg: #f8ca74;
+  --danger-bg: #2f1417; --danger-border: #66242a; --danger-fg: #fca5a5;
+  --info-bg: #1c2444; --info-border: #313e75;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+.mono { font-family: var(--mono); }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+
+/* Top Mock-up Switcher */
+.mock-bar {
+  position: sticky; top: 0; z-index: 95; height: 44px; padding: 0 14px;
+  background: #14192b; color: #eef1f8; border-bottom: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; gap: 10px; overflow-x: auto;
+}
+.mock-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; background: rgba(150,215,168,.18); color: #96D7A8; white-space: nowrap;
+}
+.mock-tabs { display: flex; gap: 4px; }
+.mock-tab {
+  border: 0; background: transparent; color: rgba(238,241,248,.72); padding: 5px 11px;
+  border-radius: 7px; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: all .14s;
+}
+.mock-tab:hover { color: #fff; background: rgba(255,255,255,.08); }
+.mock-tab.is-on { background: #2F3C89; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.mock-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.mock-chip {
+  font-size: 11px; font-weight: 600; color: #ffd68a; background: rgba(255,214,138,.12);
+  border: 1px solid rgba(255,214,138,.25); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.mock-theme {
+  border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff;
+  border-radius: 7px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+}
+
+/* Shared Ease OS Shell Bars & Components */
+.os-bar {
+  position: sticky; top: 44px; z-index: 35; min-height: 54px; padding: 0 20px;
+  background: var(--glass-strong); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 14px;
+}
+.ease-logo {
+  display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  font-weight: 800; font-size: 18px; letter-spacing: -.04em; color: #2F3C89; font-style: italic;
+}
+:root[data-theme="dark"] .ease-logo { color: #9db0ff; }
+.ease-logo i { color: #67c98a; font-style: italic; margin-left: 2px; }
+.sp { flex: 1; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600;
+  padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); min-height: 34px;
+  transition: all .14s var(--ease-out);
+}
+.btn:hover { background: var(--surface-hover); border-color: color-mix(in oklab, var(--accent) 36%, var(--border)); }
+.btn--pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn--pri:hover { background: var(--accent-600); border-color: var(--accent-600); }
+.btn--blue { background: var(--brand-blue); border-color: var(--brand-blue); color: #fff; }
+.btn--blue:hover { background: #1d4ed8; }
+.btn--mint { background: #149e66; border-color: #149e66; color: #fff; }
+.btn--mint:hover { background: #108555; }
+.btn--ghost { border-color: transparent; background: transparent; color: var(--fg-muted); }
+.btn--ghost:hover { background: var(--bg-subtle); color: var(--fg); }
+.btn--sm { font-size: 12px; padding: 4px 10px; min-height: 29px; border-radius: 7px; }
+.btn--pill { border-radius: 999px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--fg-muted);
+}
+.chip--ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success-fg); }
+.chip--warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-fg); }
+.chip--bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
+.chip--info { background: var(--info-bg); border-color: var(--info-border); color: var(--accent); }
+.chip--domain {
+  background: linear-gradient(135deg, #eef2ff, #e7f8ef);
+  border: 1px solid #b5c6f7; color: #1e337f; font-weight: 700;
+}
+:root[data-theme="dark"] .chip--domain { background: #1c274d; border-color: #3a4f96; color: #b7c8ff; }
+
+.acct-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 11px 3px 4px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 12px; font-weight: 600;
+}
+.acct-chip__av {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 750;
+}
+.bell-btn {
+  position: relative; width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center;
+}
+.bell-dot {
+  position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 750;
+  display: grid; place-items: center; border: 2px solid var(--surface);
+}
+.screen { min-height: calc(100vh - 44px); background: var(--bg); }
+.page-wrap { max-width: 1340px; margin: 0 auto; padding: 20px 24px 56px; display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.seg {
+  display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px;
+}
+.seg button {
+  border: 0; background: transparent; border-radius: 7px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--fg-muted);
+  transition: all .14s;
+}
+.seg button.is-on { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
+
+/* =========================================================================
+   TAB 1: GROWTH OS COACH CONSOLE (KEPT CLEAN FROM APPROVED v2)
+   ========================================================================= */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); display: grid; gap: 4px; }
+.kpi-card small { font-size: 12px; color: var(--fg-muted); font-weight: 600; }
+.kpi-card b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.coach-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow-sm); }
+.search-in { height: 36px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-subtle); padding: 0 12px 0 34px; font-size: 13px; width: 290px; outline: none; }
+.search-in:focus { border-color: var(--accent); background: var(--surface); }
+.search-box { position: relative; display: inline-flex; align-items: center; }
+.search-box svg { position: absolute; left: 11px; color: var(--fg-subtle); pointer-events: none; }
+.pill-btn { border: 1px solid var(--border); background: var(--bg-subtle); color: var(--fg-muted); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; transition: all .14s; }
+.pill-btn:hover { border-color: var(--accent); color: var(--fg); }
+.pill-btn.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tbl th { text-align: left; padding: 10px 14px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-subtle); background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+.tbl td { padding: 11px 14px; border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent); vertical-align: middle; }
+.tbl tr:hover td { background: color-mix(in oklab, var(--bg-subtle) 65%, var(--surface)); }
+.grp-row td { background: color-mix(in oklab, var(--bg-subtle) 85%, var(--surface)) !important; font-size: 12px; font-weight: 700; color: var(--fg); padding: 8px 14px; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: #dce5fb; color: #1f3b8f; display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 750; flex: none; }
+
+/* =========================================================================
+   TAB 2: NATIVE HOME BASE (EXACT LIVE RESOURCES MENU + EXACT LINKS GRID)
+   ========================================================================= */
+.hb-top {
+  position: sticky; top: 44px; z-index: 40; min-height: 60px; padding: 0 28px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 14px;
+}
+.hb-nav { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+.hb-nav-item {
+  border: 0; background: transparent; padding: 8px 12px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 500; color: var(--fg-muted); display: inline-flex; align-items: center; gap: 6px;
+}
+.hb-nav-item:hover { background: var(--bg-subtle); color: var(--fg); }
+.hb-nav-item.is-on { background: var(--accent-50); color: var(--accent); font-weight: 650; }
+.hb-mega-wrap { position: relative; }
+/* Exact live Resources ▾ 3-column mega panel + clean native Forms/Requests footer strip */
+.hb-mega {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; width: 690px; max-width: calc(100vw - 32px);
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px;
+  box-shadow: 0 22px 54px rgba(20,24,40,.20); padding: 14px; display: grid; gap: 12px;
+  animation: mo-rise .15s var(--ease-out) both;
+}
+.hb-mega-cols { display: grid; grid-template-columns: 185px 1fr 1fr; gap: 18px; align-items: start; }
+.hb-mega-me {
+  background: color-mix(in oklab, var(--accent) 6%, var(--bg-subtle));
+  border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; min-height: 250px;
+}
+.hb-mega-col { padding: 12px 6px 4px; display: grid; gap: 10px; align-content: start; }
+.hb-mega-h { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--fg-subtle); margin-bottom: 2px; }
+.hb-mega-row {
+  display: grid; gap: 1px; padding: 5px 8px; margin: 0 -8px; border-radius: 8px; text-align: left;
+  border: 0; background: transparent; transition: background .12s;
+}
+.hb-mega-row:hover { background: var(--surface-hover); }
+.hb-mega-row b { font-size: 13px; font-weight: 600; color: var(--fg); }
+.hb-mega-row small { font-size: 11.5px; color: var(--fg-muted); line-height: 1.35; }
+.hb-mega-requests {
+  border-top: 1px solid var(--border); padding-top: 11px; display: grid; gap: 8px;
+}
+.hb-mega-req-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+.hb-req-pill {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg-subtle); text-align: left;
+  font-size: 12px; font-weight: 600; color: var(--fg); transition: all .13s;
+}
+.hb-req-pill:hover { border-color: var(--accent); background: var(--accent-50); color: var(--accent); }
+.hb-req-pill--refer { border-color: var(--success-border); background: var(--success-bg); color: var(--success-fg); }
+.hb-req-pill--refer:hover { border-color: var(--success); background: color-mix(in oklab, var(--success) 16%, var(--surface)); }
+
+/* Exact live Links page layout (3 white cards + Team chat sidebar) */
+.hb-page { max-width: 1380px; margin: 0 auto; padding: 20px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 24px; align-items: start; }
+@media (max-width: 1060px) { .hb-page { grid-template-columns: 1fr; } }
+.hb-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #16a34a; }
+.hb-serif { margin: 2px 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 700; color: var(--fg); letter-spacing: -.01em; }
+.hb-links-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .hb-links-3 { grid-template-columns: 1fr; } }
+.hb-lcard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 16px 12px; box-shadow: var(--shadow-sm); display: grid; align-content: start;
+}
+.hb-lcard h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 700; color: var(--fg); }
+.hb-lrow {
+  display: flex; align-items: center; gap: 11px; padding: 9px 6px; width: 100%; border: 0; background: transparent; text-align: left;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 72%, transparent); font-size: 13px; color: var(--fg);
+  border-radius: 8px; transition: background .12s;
+}
+.hb-lrow:last-of-type { border-bottom: 0; }
+.hb-lrow:hover { background: var(--bg-subtle); }
+.hb-mono {
+  width: 26px; height: 26px; border-radius: 7px; background: #eef1fa; color: #2F3C89;
+  display: inline-grid; place-items: center; font-size: 12px; font-weight: 750; flex: none;
+}
+:root[data-theme="dark"] .hb-mono { background: #232c50; color: #b7c6ff; }
+.hb-mono--mint { background: var(--success-bg); color: var(--success-fg); }
+.hb-lfoot { font-size: 11px; color: var(--fg-subtle); padding-top: 8px; }
+.hb-chat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+  box-shadow: var(--shadow-sm); display: grid; gap: 12px;
+}
+.sig-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 16px;
+  font-size: 12.5px; box-shadow: var(--shadow-sm);
+}
+.meter { width: 120px; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; display: inline-block; vertical-align: middle; }
+.meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #149e66); border-radius: 999px; }
+
+/* =========================================================================
+   TAB 3: QUO SETUP + UNTOUCHED LIVE QUEUE LAYOUT + NOTIFICATIONS
+   ========================================================================= */
+.q-shell { display: grid; grid-template-columns: 186px minmax(0,1fr); min-height: calc(100vh - 98px); }
+@media (max-width: 960px) { .q-shell { grid-template-columns: 1fr; } }
+.q-side {
+  background: var(--surface); border-right: 1px solid var(--border); padding: 14px 10px;
+  display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--fg-muted);
+}
+.q-snav {
+  display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 9px;
+  font-weight: 500; cursor: default;
+}
+.q-snav.is-on { background: var(--accent-50); color: var(--accent); font-weight: 650; }
+.q-replies-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm);
+  display: grid; grid-template-columns: 300px minmax(0,1fr); min-height: 510px; overflow: hidden;
+}
+@media (max-width: 900px) { .q-replies-box { grid-template-columns: 1fr; } }
+.q-rlist { border-right: 1px solid var(--border); display: grid; align-content: start; }
+.q-rrow {
+  display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items: center;
+  padding: 12px 14px; border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  cursor: pointer; transition: background .12s;
+}
+.q-rrow:hover { background: var(--bg-subtle); }
+.q-rrow.is-on { background: #edf3ff; border-radius: 10px; margin: 4px 6px; border: 1px solid #c4d7fc; }
+:root[data-theme="dark"] .q-rrow.is-on { background: #1c2747; border-color: #364d8c; }
+.q-due { font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.q-due--past { background: #feeceb; color: #b42318; }
+.q-due--ok { background: var(--bg-subtle); color: var(--fg-muted); border: 1px solid var(--border); }
+.q-thread { display: flex; flex-direction: column; }
+.q-tmsgs { flex: 1; padding: 18px 22px; display: grid; gap: 12px; align-content: start; background: var(--bg-subtle); }
+.q-msg-out {
+  background: #e8efff; color: #16244f; padding: 12px 15px; border-radius: 14px; max-width: 82%; justify-self: end;
+  font-size: 13px; line-height: 1.5;
+}
+:root[data-theme="dark"] .q-msg-out { background: #22305c; color: #e4ebff; }
+.q-msg-in {
+  background: var(--surface); border: 1px solid var(--border); padding: 12px 15px; border-radius: 14px; max-width: 82%; justify-self: start;
+  font-size: 13px; line-height: 1.5;
+}
+.q-tmeta { font-size: 11px; color: var(--fg-subtle); margin-top: 3px; text-align: right; }
+.q-tcomp { padding: 14px 18px; background: var(--surface); border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.q-quick-chip {
+  border: 1px solid #c8d7fb; background: #f2f6ff; color: #244799; border-radius: 999px;
+  padding: 5px 12px; font-size: 12px; font-weight: 550;
+}
+:root[data-theme="dark"] .q-quick-chip { background: #1c2749; border-color: #354a85; color: #b8cdff; }
+.q-quick-chip:hover { background: #e5edff; }
+.rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 900px) { .rule-grid { grid-template-columns: 1fr; } }
+.rule-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; box-shadow: var(--shadow-sm); }
+
+/* =========================================================================
+   TAB 4: EXACT REAL ONBOARDING .wm-cc CARDS (PIXEL-FAITHFUL TO LIVE PORTAL)
+   ========================================================================= */
+.wm-board-wrap { display: grid; grid-template-columns: 560px minmax(0,1fr); gap: 18px; align-items: start; }
+@media (max-width: 1080px) { .wm-board-wrap { grid-template-columns: 1fr; } }
+.wm-cols-2 { display: grid; grid-template-columns: repeat(2, 268px); gap: 14px; align-items: start; }
+@media (max-width: 600px) { .wm-cols-2 { grid-template-columns: 1fr; } }
+.wm-col {
+  background: color-mix(in oklab, var(--bg-subtle) 85%, var(--border)); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px; display: grid; gap: 8px;
+}
+.wm-colh { padding: 2px 2px 6px; display: grid; gap: 5px; }
+.wm-colt { display: flex; align-items: center; gap: 6px; }
+.wm-colt h3 { margin: 0; font-size: 13px; font-weight: 700; flex: 1; }
+.wm-cnt { font-size: 11px; font-weight: 700; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; color: var(--fg-muted); }
+.wm-bar3 { display: flex; height: 4px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--border); }
+.wm-bar3 .g { background: var(--wm-us); }
+.wm-bar3 .n { background: #a8b2c7; }
+.wm-colm { font-size: 11.5px; color: var(--fg-muted); }
+.wm-grp { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); margin-top: 2px; }
+.wm-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.wm-dot--g { background: var(--wm-us); }
+.wm-dot--n { background: #9aa5bc; }
+
+/* Exact .case-card.wm-cc anatomy from public/styles.css:20669 */
+.wm-cc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px;
+  display: grid; gap: 8px; box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.wm-cc--theirs { background: color-mix(in oklab, var(--surface) 92%, var(--wm-them)); }
+.wm-cc:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.wm-cc.is-sel { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow-md); }
+.wm-cc-top { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 9px; align-items: center; }
+.wm-av {
+  width: 30px; height: 30px; border-radius: 50%; background: #2651c9; color: #fff;
+  display: grid; place-items: center; font-size: 11px; font-weight: 750; flex: none;
+}
+.wm-nm { font-weight: 650; font-size: 13px; line-height: 1.25; color: var(--fg); }
+.wm-em { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--fg-muted); }
+.wm-clk { position: relative; width: 38px; height: 38px; flex: none; }
+.wm-clk svg { width: 38px; height: 38px; transform: rotate(-90deg); }
+.wm-clk circle { fill: none; stroke-width: 3.6; }
+.wm-clk__tr { stroke: var(--border); }
+.wm-clk__va { stroke-linecap: round; stroke: var(--wm-us); }
+.wm-clk span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 8.5px; font-weight: 700; line-height: 1.05; text-align: center; color: var(--fg-muted); }
+.wm-clk--us span { color: var(--fg); }
+.wm-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.wm-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 23px; padding: 0 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 650; border: 1px solid var(--border); background: var(--surface); color: var(--fg-muted);
+}
+.wm-chip--own { background: var(--wm-on-tint); color: var(--wm-glyph); border-color: transparent; }
+.wm-chip--warn { background: var(--wm-stop-bg); color: var(--wm-stop); border-color: #ebc37f; }
+.wm-chip--age { background: transparent; border-color: transparent; padding: 0 3px; color: var(--fg-muted); font-weight: 600; }
+/* THE ONLY ADDITION ON THE REAL ONBOARDING CARD: crisp partner domain badge */
+.wm-chip--domain {
+  background: linear-gradient(135deg, #e9efff, #e3f8ec);
+  border: 1px solid #9cb4f5; color: #1d317c; font-weight: 700;
+}
+:root[data-theme="dark"] .wm-chip--domain { background: #1e2a54; border-color: #4660b5; color: #c4d3ff; }
+.wm-chip--domwarn {
+  background: #fef3dc; border: 1px solid #e6a944; color: #8c4804; font-weight: 700;
+}
+:root[data-theme="dark"] .wm-chip--domwarn { background: #36250c; border-color: #7d5418; color: #f8ca74; }
+
+.wm-nx { font-size: 11.5px; line-height: 1.4; color: var(--fg-muted); }
+.wm-nx b { color: var(--fg); font-weight: 650; }
+.wm-mini {
+  width: 15px; height: 15px; border-radius: 50%; display: inline-grid; place-items: center;
+  vertical-align: -2px; margin-right: 5px; font-size: 8.5px; font-weight: 800; color: #fff; background: #2651c9;
+}
+.wm-mini--them { background: #c5ccd9; color: #1f273b; }
+.wm-prog { display: grid; gap: 4px; }
+.wm-pd { display: flex; align-items: center; gap: 3px; font-size: 10.5px; color: var(--fg-muted); }
+.wm-pd i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); flex: none; }
+.wm-pd i.d { background: var(--wm-glyph); }
+.wm-pd i.c { background: var(--wm-glyph); box-shadow: 0 0 0 2.5px var(--wm-on-tint); }
+.wm-pd span { margin-left: 5px; }
+.wm-pd b { margin-left: auto; font-weight: 650; color: var(--fg); }
+.wm-pb { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.wm-pb i { display: block; height: 100%; border-radius: 999px; background: var(--wm-us); }
+.wm-adv {
+  min-height: 32px; border-radius: 8px; border: 1px solid #96d7b0; background: #e9f9ef; color: #126b3a;
+  font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; padding: 0 9px;
+}
+.wm-ft { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
+.wm-bl { font-size: 11.5px; font-weight: 650; color: var(--wm-stop); }
+.wm-clear { font-size: 11.5px; font-weight: 650; color: var(--wm-us-ink); }
+.wm-mute {
+  min-height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--surface); font-size: 10.5px; font-weight: 650; color: var(--fg-muted); display: inline-flex; align-items: center; gap: 4px;
+}
+.callout-domain {
+  padding: 13px 16px; border-radius: 12px; border: 1px solid #b5c6f7;
+  background: linear-gradient(135deg, #f3f6ff, #eefaf3); color: #162357; display: grid; gap: 6px; font-size: 13px;
+}
+:root[data-theme="dark"] .callout-domain { background: #192445; border-color: #374b8c; color: #dce5ff; }
+.callout-warn {
+  padding: 13px 16px; border-radius: 12px; border: 1px solid var(--warning-border);
+  background: var(--warning-bg); color: var(--warning-fg);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+}
+
+/* Modal & Toast */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 150; background: rgba(14,18,34,.45); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 16px; animation: mo-pop .16s var(--ease-out) both;
+}
+.modal {
+  width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; display: grid;
+}
+.modal__hd { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal__bd { padding: 16px 20px; display: grid; gap: 12px; max-height: 74vh; overflow-y: auto; }
+.modal__ft { padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.inp { width: 100%; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-subtle); padding: 8px 11px; font-size: 13px; outline: none; }
+.inp:focus { border-color: var(--accent); background: var(--surface); }
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: #14192b; color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s;
+}
+.toast.is-on { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="mock-bar">
+  <span class="mock-badge">PR #2 · Lane 2 · v3 Native Portal UI</span>
+  <div class="mock-tabs" role="tablist">
+    <button type="button" class="mock-tab" data-tab="growth">1. Growth OS Coach Console</button>
+    <button type="button" class="mock-tab is-on" data-tab="homebase">2. Home Base &amp; Refer / Onboard</button>
+    <button type="button" class="mock-tab" data-tab="quo">3. Quo Setup &amp; Alerts (Untouched Queue)</button>
+    <button type="button" class="mock-tab" data-tab="domains">4. Onboarding Cards (Domain Badge)</button>
+  </div>
+  <div class="mock-right">
+    <span class="mock-chip">Made-up data only</span>
+    <button type="button" class="mock-theme" id="theme-toggle">Dark</button>
+  </div>
+</nav>
+
+<!-- ========================================================================
+     TAB 1: GROWTH OS COACH CONSOLE (FB-0125 LIVE SEARCH + FB-0126 MASS EMAIL)
+     ======================================================================== -->
+<section class="screen" id="scr-growth" hidden>
+  <header class="os-bar">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <b style="font-size:14px;">Growth OS · Coach console</b>
+    <span class="chip chip--ok">✓ Fixed: 403 not_lo silenced for non-LO coaches</span>
+    <span class="sp"></span>
+    <span class="acct-chip"><span class="acct-chip__av">ET</span>Coach View</span>
+  </header>
+  <main class="page-wrap" id="growth-root"></main>
+</section>
+
+<!-- ========================================================================
+     TAB 2: HOME BASE — EXACT LIVE RESOURCES MENU & EXACT LIVE LINKS PAGE
+     ======================================================================== -->
+<section class="screen" id="scr-homebase">
+  <header class="hb-top">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <nav class="hb-nav">
+      <button type="button" class="hb-nav-item">✓ Tasks</button>
+      <button type="button" class="hb-nav-item">✳ Academy</button>
+      <button type="button" class="hb-nav-item">⊞ Activity ▾</button>
+      <div class="hb-mega-wrap">
+        <button type="button" class="hb-nav-item is-on" id="hb-res-btn">⊞ Resources ▾</button>
+        <div class="hb-mega" id="hb-mega-pop"></div>
+      </div>
+    </nav>
+    <span class="sp"></span>
+    <div class="seg" id="hb-role-seg" title="Switch persona to test Self-Gen vs Branch Manager routing">
+      <button type="button" class="is-on" data-hb-role="selfgen">Self-Gen LO</button>
+      <button type="button" data-hb-role="bm">Branch Manager</button>
+    </div>
+    <button type="button" class="btn btn--pri btn--sm btn--pill" id="hb-create-btn">+ Create</button>
+    <button type="button" class="btn btn--sm btn--pill" style="border-color:var(--accent);color:var(--accent);">📢 Report a problem</button>
+    <span class="acct-chip"><span class="acct-chip__av">JM</span>Jordan Mercer</span>
+  </header>
+  <main id="hb-root"></main>
+</section>
+
+<!-- ========================================================================
+     TAB 3: QUO SETUP, ROUTING & REPLY ALERTS (EXISTING QUEUE UI UNCHANGED!)
+     ======================================================================== -->
+<section class="screen" id="scr-quo" hidden>
+  <header class="os-bar">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <b style="font-size:14px;">Quo Phone Lines, Reply Routing &amp; Alerts</b>
+    <span class="chip chip--ok">Existing Queue layout unchanged</span>
+    <span class="sp"></span>
+    <button type="button" class="btn btn--sm btn--mint" id="quo-sim-reply">⚡ Simulate incoming text</button>
+    <button type="button" class="bell-btn" id="quo-bell-btn" title="Reply notifications">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6a4 4 0 1 1 8 0c0 3 1.3 4.2 1.8 4.8H2.2C2.7 10.2 4 9 4 6Z"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0"/></svg>
+      <span class="bell-dot" id="quo-bell-cnt">2</span>
+    </button>
+    <span class="acct-chip"><span class="acct-chip__av">RA</span>Ray (Licensing)</span>
+  </header>
+  <main id="quo-root"></main>
+</section>
+
+<!-- ========================================================================
+     TAB 4: EXACT CURRENT ONBOARDING CARDS (.wm-cc) + PARTNER DOMAIN BADGE
+     ======================================================================== -->
+<section class="screen" id="scr-domains" hidden>
+  <header class="os-bar">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <b style="font-size:14px;">Onboarding · Paths → Self-Gen</b>
+    <span class="chip chip--domain">Exact current .wm-cc cards + 🌐 domain badge</span>
+    <span class="sp"></span>
+    <span class="acct-chip"><span class="acct-chip__av">SD</span>Serena (Onboarding)</span>
+  </header>
+  <main class="page-wrap" id="dom-root"></main>
+</section>
+
+<div class="modal-bg" id="modal-root" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("#toast"); el.textContent = msg; el.classList.add("is-on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("is-on"), 2700);
+  }
+
+  // Remove accidental hidden dup button if any
+  const dupBm = $('#hb-role-seg button[style*="display:none"]');
+  if (dupBm) dupBm.remove();
+
+  // Top mock-up tabs + dark mode
+  $$(".mock-tab").forEach((b) => b.addEventListener("click", () => {
+    $$(".mock-tab").forEach((x) => x.classList.toggle("is-on", x === b));
+    ["growth","homebase","quo","domains"].forEach((k) => { $(`#scr-${k}`).hidden = b.dataset.tab !== k; });
+  }));
+  $("#theme-toggle").addEventListener("click", () => {
+    const d = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = d;
+    $("#theme-toggle").textContent = d === "dark" ? "Light" : "Dark";
+  });
+
+  // ========================================================================
+  // TAB 1: GROWTH OS COACH CONSOLE (FB-0125 + FB-0126)
+  // ========================================================================
+  const LOS = [
+    { id:"l1", name:"Avery Brooks", init:"AB", group:"recap", band:"watch", tier:"Core", tags:["Google LOs"], reason:"Met Tue — recap not sent yet", calls:24, texts:38, mtgs:3, score:64, today:72 },
+    { id:"l2", name:"Marcus Holloway", init:"MH", group:"atRisk", band:"at_risk", tier:"Growth", tags:["Google LOs","First 90"], reason:"Health score below Watch line (38)", calls:6, texts:11, mtgs:0, score:34, today:25 },
+    { id:"l3", name:"Elena Vance", init:"EV", group:"owe", band:"watch", tier:"Premier", tags:["Self-Gen"], reason:"Marketing flyer request 2d past due", calls:19, texts:29, mtgs:2, score:58, today:61 },
+    { id:"l4", name:"Devon Carter", init:"DC", group:"book", band:"strong", tier:"Core", tags:["Google LOs"], reason:"Check-in due in 3 days — nothing booked", calls:31, texts:45, mtgs:4, score:82, today:88 },
+    { id:"l5", name:"Priya Nair", init:"PN", group:"onTrack", band:"strong", tier:"Premier", tags:["Google LOs"], reason:"On track — next check-in Dec 24", calls:42, texts:54, mtgs:6, score:91, today:94 },
+    { id:"l6", name:"Lucas Morales", init:"LM", group:"onTrack", band:"strong", tier:"Core", tags:["Self-Gen","First 90"], reason:"On track — completed Week 6 goals", calls:28, texts:33, mtgs:3, score:79, today:81 },
+    { id:"l7", name:"Hannah Lin", init:"HL", group:"onTrack", band:"strong", tier:"Growth", tags:["Google LOs"], reason:"On track — 4 appointments booked", calls:36, texts:41, mtgs:5, score:86, today:85 },
+    { id:"l8", name:"Sam Okafor", init:"SO", group:"onTrack", band:"strong", tier:"Core", tags:["Self-Gen"], reason:"On track — steady call cadence", calls:22, texts:27, mtgs:2, score:74, today:76 },
+    { id:"l9", name:"Chloe Bennett", init:"CB", group:"onTrack", band:"strong", tier:"Core", tags:["Google LOs"], reason:"On track — previously hidden past row 5!", calls:29, texts:35, mtgs:3, score:80, today:83 },
+    { id:"l10", name:"Noah Reyes", init:"NR", group:"onTrack", band:"strong", tier:"Premier", tags:["Self-Gen"], reason:"On track — previously hidden past row 5!", calls:38, texts:49, mtgs:5, score:88, today:90 },
+  ];
+  const GROUPS = [
+    ["recap","Send the recap","Met, and the recap hasn't gone"],
+    ["atRisk","At risk","Health under the Watch line"],
+    ["owe","We owe them","An Ease item past due"],
+    ["book","Book a check-in","Due within a week, nothing booked"],
+    ["onTrack","On track","Nothing needed right now"],
+  ];
+  const G = { q:"", seg:"all", sel:new Set(), showAllOnTrack:false };
+  const filteredLos = () => LOS.filter((l) => {
+    if (G.seg === "needs" && l.group === "onTrack") return false;
+    if (G.seg === "google" && !l.tags.includes("Google LOs")) return false;
+    if (G.seg === "first90" && !l.tags.includes("First 90")) return false;
+    if (G.seg === "ontrack" && l.group !== "onTrack") return false;
+    if (G.q && !(l.name + " " + l.tier + " " + l.tags.join(" ") + " " + l.reason).toLowerCase().includes(G.q.toLowerCase())) return false;
+    return true;
+  });
+
+  function renderGrowth() {
+    const rows = filteredLos();
+    const needs = LOS.filter((l) => l.group !== "onTrack").length;
+    const googleCnt = LOS.filter((l) => l.tags.includes("Google LOs")).length;
+    const bandChip = (b) => b === "strong" ? `<span class="chip chip--ok">Strong</span>` : b === "at_risk" ? `<span class="chip chip--bad">At risk</span>` : `<span class="chip chip--warn">Watch</span>`;
+    $("#growth-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h1 style="margin:0;font-size:24px;letter-spacing:-.025em;">Your book</h1>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--fg-muted);">${LOS.length} loan officers · ${needs} need something · ${LOS.length - needs} on track</p>
+        </div>
+        <button type="button" class="btn btn--pri" id="g-mass-email">✉ Mass email ${G.sel.size ? `selected (${G.sel.size})` : G.seg === "google" ? `Google LOs (${rows.length})` : `LOs (${rows.length})`}</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><small>Need you</small><b style="color:var(--danger);">${needs}</b><small>of ${LOS.length} LOs</small></div>
+        <div class="kpi-card"><small>On track</small><b style="color:var(--success);">${LOS.length - needs}</b><small>of ${LOS.length} LOs</small></div>
+        <div class="kpi-card"><small>Google LOs</small><b style="color:var(--accent);">${googleCnt}</b><small>1-click filter &amp; email</small></div>
+        <div class="kpi-card"><small>Avg week score</small><b>74</b><small>/ 100</small></div>
+        <div class="kpi-card"><small>Using Growth OS</small><b>10</b><small>of ${LOS.length} LOs</small></div>
+      </div>
+      <div class="coach-toolbar">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.8"/><path d="M11 11l3 3" stroke-linecap="round"/></svg>
+          <input class="search-in" id="g-search" placeholder="Search any LO (e.g. Chloe, Noah, Google)…" value="${esc(G.q)}" />
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${[["all",`All (${LOS.length})`],["needs",`Needs attention (${needs})`],["google",`Google LOs (${googleCnt})`],["first90","First 90"],["ontrack","On track"]].map(([k,l]) => `<button type="button" class="pill-btn${G.seg === k ? " is-on" : ""}" data-g-seg="${k}">${l}</button>`).join("")}
+        </div>
+        ${G.sel.size ? `<button type="button" class="btn btn--ghost btn--sm" id="g-clear-sel" style="margin-left:auto;">Clear ${G.sel.size} selected</button>` : `<span style="margin-left:auto;font-size:12px;color:var(--fg-subtle);">Searches every group including all On track LOs</span>`}
+      </div>
+      <section class="card">
+        <table class="tbl">
+          <thead><tr><th style="width:36px;"><input type="checkbox" id="g-sel-all" ${rows.length && rows.every((r) => G.sel.has(r.id)) ? "checked" : ""} /></th><th>Loan officer</th><th>Health</th><th>This week</th><th>Score</th></tr></thead>
+          <tbody>
+            ${rows.length ? GROUPS.map(([key, lbl, help]) => {
+              const g = rows.filter((r) => r.group === key);
+              if (!g.length) return "";
+              const expand = G.q || G.seg !== "all" || G.showAllOnTrack || key !== "onTrack";
+              const shown = expand ? g : g.slice(0, 4);
+              return `<tr class="grp-row"><td colspan="5">${lbl} <span class="chip">${g.length}</span> <span style="font-weight:450;color:var(--fg-muted);margin-left:6px;">${help}</span></td></tr>` +
+                shown.map((r) => `<tr>
+                  <td><input type="checkbox" data-g-chk="${r.id}" ${G.sel.has(r.id) ? "checked" : ""} /></td>
+                  <td><div style="display:flex;align-items:center;gap:10px;"><span class="av">${r.init}</span><div>
+                    <b style="color:var(--accent);cursor:pointer;" data-demo="${esc(r.name)}">${esc(r.name)}</b>
+                    ${r.tags.map((t) => ` <span class="chip${t === "Google LOs" ? " chip--info" : ""}" style="font-size:10.5px;">${esc(t)}</span>`).join("")}
+                    <div style="font-size:12px;color:var(--fg-muted);">${esc(r.tier)} · ${esc(r.reason)}</div>
+                  </div></div></td>
+                  <td>${bandChip(r.band)}</td>
+                  <td>${r.calls} calls · ${r.texts} texts<div style="font-size:11.5px;color:var(--fg-muted);">${r.mtgs} meetings</div></td>
+                  <td><span class="chip">${r.score}</span> <span style="font-size:11.5px;color:var(--fg-muted);">today ${r.today}</span></td>
+                </tr>`).join("") +
+                (!expand && g.length > 4 ? `<tr><td colspan="5"><button type="button" class="btn btn--ghost btn--sm" id="g-show-all">Show all ${g.length} On track LOs</button></td></tr>` : "");
+            }).join("") : `<tr><td colspan="5" style="padding:36px;text-align:center;color:var(--fg-muted);">No loan officers match "${esc(G.q)}".</td></tr>`}
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  function openMassEmailModal() {
+    const picked = G.sel.size ? LOS.filter((l) => G.sel.has(l.id)) : filteredLos();
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd"><div><h3 style="margin:0;font-size:16px;">Mass email LOs via your Outlook</h3><small style="color:var(--fg-muted);">Sends from your connected Microsoft 365 mailbox (Graph)</small></div><button type="button" class="btn btn--ghost btn--sm" data-m-close>✕</button></div>
+      <div class="modal__bd">
+        <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Recipients (${picked.length} loan officers)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);max-height:80px;overflow:auto;">${picked.map((p) => `<span class="chip chip--info">${esc(p.name)}</span>`).join("")}</div>
+        </div>
+        <div style="display:flex;gap:14px;font-size:12.5px;font-weight:600;">
+          <label style="display:flex;align-items:center;gap:6px;"><input type="radio" name="me-mode" checked /> Individually ("Hi {{firstName}}")</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input type="radio" name="me-mode" /> One email via BCC</label>
+        </div>
+        <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Subject</label><input class="inp" value="Quick mid-week Google leads check-in" /></div>
+        <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Message</label><textarea class="inp" rows="4">Hi {{firstName}},&#10;&#10;Quick reminder to log your Google lead touches before Friday at 3 PM ET so your weekly score updates cleanly.&#10;&#10;— Coach</textarea></div>
+      </div>
+      <div class="modal__ft"><button type="button" class="btn btn--ghost btn--sm" data-m-close>Cancel</button><button type="button" class="btn btn--pri" id="me-send">✉ Send to ${picked.length} LOs</button></div>
+    </div>`;
+  }
+
+  $("#scr-growth").addEventListener("click", (e) => {
+    const seg = e.target.closest("[data-g-seg]"); if (seg) { G.seg = seg.dataset.gSeg; renderGrowth(); return; }
+    if (e.target.id === "g-show-all") { G.showAllOnTrack = true; renderGrowth(); return; }
+    if (e.target.id === "g-clear-sel") { G.sel.clear(); renderGrowth(); return; }
+    if (e.target.id === "g-mass-email") { openMassEmailModal(); return; }
+    const demo = e.target.closest("[data-demo]"); if (demo) toast(`Opens ${demo.dataset.demo}'s LO coaching profile`);
+  });
+  $("#scr-growth").addEventListener("change", (e) => {
+    if (e.target.id === "g-sel-all") { const rows = filteredLos(); if (e.target.checked) rows.forEach((r) => G.sel.add(r.id)); else G.sel.clear(); renderGrowth(); return; }
+    if (e.target.dataset.gChk) { e.target.checked ? G.sel.add(e.target.dataset.gChk) : G.sel.delete(e.target.dataset.gChk); renderGrowth(); }
+  });
+  $("#scr-growth").addEventListener("input", (e) => { if (e.target.id === "g-search") { G.q = e.target.value; renderGrowth(); $("#g-search")?.focus(); } });
+
+  // ========================================================================
+  // TAB 2: HOME BASE — EXACT LIVE RESOURCES ▾ MENU + EXACT LIVE LINKS PAGE
+  // ========================================================================
+  const HB = { role: "selfgen", menuOpen: true, sigCopies: 48, sigAdoptedPct: 64 };
+
+  function renderHomeBase() {
+    const isBm = HB.role === "bm";
+    const teamName = isBm ? "Harbor Branch Team" : "Summit Home Lending";
+    const dom = isBm ? "@harborbranch.example" : "@summithl.example";
+
+    // Exact live Resources ▾ dropdown (ME | TOOLS | HELP AND LINKS) + surgical REQUESTS footer row
+    const pop = $("#hb-mega-pop");
+    pop.hidden = !HB.menuOpen;
+    pop.innerHTML = `
+      <div class="hb-mega-cols">
+        <div class="hb-mega-me">
+          <div class="hb-mega-h">Me</div>
+          <button type="button" class="hb-mega-row" data-hb-act="profile"><b>My profile</b><small>Your record, and what teammates see</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="team"><b>My team</b><small>Your team: time off, out or late, exits</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="pay"><b>My pay</b><small>Your pay, loan by loan</small></button>
+        </div>
+        <div class="hb-mega-col">
+          <div class="hb-mega-h">Tools</div>
+          <button type="button" class="hb-mega-row" data-hb-act="calc"><b>Calculators</b><small>Quick math</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="lic"><b>Licensing</b><small>Where we're licensed</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="dash"><b>Company dashboard</b><small>How the business is doing, right now</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="mylic"><b>My licences</b><small>Your state licences, and ask for a new state</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="sig" style="border-top:1px dashed var(--border);margin-top:2px;padding-top:8px;">
+            <b>Email Signature</b>
+            <small>Copy yours · moved down · ${HB.sigCopies} copies (30d)</small>
+          </button>
+        </div>
+        <div class="hb-mega-col">
+          <div class="hb-mega-h">Help and links</div>
+          <button type="button" class="hb-mega-row" data-hb-act="faq"><b>FAQ</b><small>Common questions</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="links"><b>Links</b><small>The sites we use every day</small></button>
+          <button type="button" class="hb-mega-row" data-hb-act="amc"><b>Approved AMC List</b></button>
+          <button type="button" class="hb-mega-row" data-hb-act="calls"><b>National Call Recordings</b></button>
+          <button type="button" class="hb-mega-row" data-hb-act="sub"><b>Submitting a Loan</b></button>
+          <button type="button" class="hb-mega-row" data-hb-act="brand"><b>Company Brand Book</b></button>
+        </div>
+      </div>
+      <div class="hb-mega-requests">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="hb-mega-h" style="margin:0;">Requests &amp; Forms <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--fg-muted);">— replaces the lone bottom “Request funding” link</span></span>
+          <button type="button" class="btn btn--ghost btn--sm" id="hb-close-mega" style="min-height:22px;padding:0 6px;font-size:11px;">Close menu</button>
+        </div>
+        <div class="hb-mega-req-grid">
+          <button type="button" class="hb-req-pill" data-hb-act="funding"><span class="hb-mono" style="width:22px;height:22px;font-size:11px;">F</span>Funding Request</button>
+          <button type="button" class="hb-req-pill" data-hb-act="cyp"><span class="hb-mono" style="width:22px;height:22px;font-size:11px;">C</span>CYP Request</button>
+          <button type="button" class="hb-req-pill" data-hb-act="payroll"><span class="hb-mono" style="width:22px;height:22px;font-size:11px;">P</span>Payroll Adjustment</button>
+          <button type="button" class="hb-req-pill hb-req-pill--refer" data-hb-act="refer"><span class="hb-mono hb-mono--mint" style="width:22px;height:22px;font-size:11px;">O</span>Refer / Onboard</button>
+        </div>
+      </div>`;
+
+    // Exact live Links page (3 identical white cards + Team chat sidebar — NO flashy redesign!)
+    $("#hb-root").innerHTML = `
+      <div class="hb-page">
+        <div style="display:grid;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="hb-eyebrow">OPEN</div>
+              <h1 class="hb-serif" style="margin-bottom:0;">Links</h1>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="chip">Viewing as: <b>${isBm ? "Branch Manager" : "Self-Gen LO"}</b> (${esc(teamName)})</span>
+              <button type="button" class="btn btn--sm" id="hb-toggle-mega">${HB.menuOpen ? "Hide" : "Open"} Resources ▾ menu</button>
+            </div>
+          </div>
+
+          <section class="hb-links-3">
+            <div class="hb-lcard">
+              <h3>Forms</h3>
+              <button type="button" class="hb-lrow" data-hb-act="funding"><span class="hb-mono">F</span><span style="font-weight:600;">Funding Request Form</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="cyp"><span class="hb-mono">C</span><span style="font-weight:600;">CYP Request Form</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="payroll"><span class="hb-mono">P</span><span style="font-weight:600;">Payroll Adjustment Form</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="refer" style="background:color-mix(in oklab, var(--success-bg) 55%, var(--surface));">
+                <span class="hb-mono hb-mono--mint">O</span>
+                <span style="flex:1;font-weight:650;color:var(--success-fg);">Refer / Onboard Someone</span>
+                <span class="chip chip--ok" style="font-size:10px;">${isBm ? "Branch" : "Self-Gen"}</span>
+              </button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">C</span><span>Correspondent Appraisal Transfer Request</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">E</span><span>EaseForward (Brilliant Ideas)</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">N</span><span>New Loan Submission Form</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">O</span><span>Office Access Request Form</span></button>
+              <div class="hb-lfoot">4 daily forms pinned at top · exact same Forms card</div>
+            </div>
+
+            <div class="hb-lcard">
+              <h3>Logins &amp; tools</h3>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">A</span><span>Advantage Credit Login</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">A</span><span>ARIVE Login</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">C</span><span>CIC Credit Login</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">C</span><span>CreditXpert Enrollment</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">C</span><span>CreditXpert Login</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">F</span><span>Fannie Mae Income Calculator</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">F</span><span>Freddie Mac Loan Advisor Login</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">H</span><span>How To: EaseForward / Brilliant Ideas</span></button>
+              <div class="hb-lfoot">9 links · scroll for more</div>
+            </div>
+
+            <div class="hb-lcard">
+              <h3>Guidelines &amp; handbooks</h3>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">F</span><span>Fannie Mae Selling Guide</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">F</span><span>FHA FAQs</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">F</span><span>FHA Handbooks</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">F</span><span>Freddie Mac Seller Guide</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">U</span><span>USDA Eligibility Map</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">U</span><span>USDA Handbooks</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">U</span><span>USDA Income Eligibility</span></button>
+              <button type="button" class="hb-lrow" data-hb-act="other"><span class="hb-mono">V</span><span>VA Lenders Handbook</span></button>
+            </div>
+          </section>
+
+          <div class="sig-bar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="chip chip--info">Email Signature · Quiet Admin Metrics</span>
+              <span>Moved down in <b>Resources → Tools</b>. Tracks copies quietly for admins: <b>${HB.sigCopies} copies (30d)</b> · <b>${HB.sigAdoptedPct}%</b> of staff</span>
+              <span class="meter"><i style="width:${HB.sigAdoptedPct}%"></i></span>
+            </div>
+            <button type="button" class="btn btn--sm" id="hb-copy-sig">Test copy signature</button>
+          </div>
+        </div>
+
+        <aside class="hb-chat">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:14.5px;">Team chat</b><span style="color:var(--fg-subtle);">›</span></div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;color:var(--fg-subtle);min-height:58px;">Share a message, photo, or link…</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:10px;font-size:11.5px;color:var(--fg-muted);"><span>Photo</span><span>Link</span><span>Kudos</span></div>
+            <button type="button" class="btn btn--sm btn--pri">Post</button>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="chip" style="background:var(--accent);color:#fff;border-color:var(--accent);">All</span>
+            <span class="chip">Chat</span><span class="chip">Kudos</span><span class="chip">Announcements</span>
+          </div>
+          <div style="padding:11px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12px;line-height:1.45;">
+            <b>Sample Kudos</b> · 12:28 PM<div style="color:var(--fg-muted);margin-top:3px;">Shoutout to everyone for a smooth December closing week!</div>
+          </div>
+        </aside>
+      </div>`;
+  }
+
+  function openReferModal() {
+    const isBm = HB.role === "bm";
+    const teamName = isBm ? "Harbor Branch Team" : "Summit Home Lending";
+    const pathName = isBm ? "Harbor Branch Onboarding Path" : "Self-Gen Onboarding Path";
+    const dom = isBm ? "@harborbranch.example" : "@summithl.example";
+    const tokenUrl = `https://myeaseos.com/apply?ref=${isBm ? "hb_9k4m2p8x" : "sg_7v2q9n4c"}`;
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd">
+        <div>
+          <h3 style="margin:0;font-size:16px;">Refer or Onboard Someone</h3>
+          <small style="color:var(--fg-muted);">Auto-routes cleanly based on your role — zero clutter, exact upline/downline</small>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" data-m-close>✕</button>
+      </div>
+      <div class="modal__bd">
+        <div class="callout-domain">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <b>Auto-Routing Active (${isBm ? "Branch Manager" : "Self-Gen LO"})</b>
+            <span class="chip chip--domain">🌐 ${esc(dom)}</span>
+          </div>
+          <div style="font-size:12.5px;"><b>Referrer:</b> Jordan Mercer (auto-locked) · <b>Path:</b> ${esc(pathName)} · <b>Team:</b> ${esc(teamName)}</div>
+        </div>
+        <div style="padding:11px 13px;border-radius:11px;background:var(--bg-subtle);border:1px solid var(--border);display:grid;gap:7px;">
+          <div style="font-size:12.5px;font-weight:700;">Want to text or email them the public link? Share your personal link:</div>
+          <div style="display:flex;gap:8px;">
+            <input class="inp mono" style="font-size:12px;" readonly value="${tokenUrl}" />
+            <button type="button" class="btn btn--mint btn--sm" id="copy-ref-link" style="white-space:nowrap;">🔗 Copy link</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--fg-muted);">🔒 <b>Privacy-safe:</b> Shows ONLY “Referred by Jordan Mercer” on the public form (never exposes company directory) and auto-tags <b>${esc(teamName)}</b> &amp; <b>${esc(pathName)}</b>.</div>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:11px;display:grid;gap:9px;">
+          <b style="font-size:13px;">Or submit their details directly right here:</b>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:3px;">First name</label><input class="inp" placeholder="Taylor" /></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:3px;">Last name</label><input class="inp" placeholder="Keller" /></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:3px;">Email</label><input class="inp" placeholder="taylor@example.test" /></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:3px;">Mobile phone</label><input class="inp" placeholder="(555) 010-2480" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal__ft">
+        <button type="button" class="btn btn--ghost btn--sm" data-m-close>Cancel</button>
+        <button type="button" class="btn btn--pri" id="submit-ref-form">Submit into ${isBm ? "Harbor Branch" : "Self-Gen"} Path →</button>
+      </div>
+    </div>`;
+  }
+
+  $("#hb-role-seg").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hb-role]"); if (!b) return;
+    HB.role = b.dataset.hbRole;
+    $$("#hb-role-seg button").forEach((x) => x.classList.toggle("is-on", x === b));
+    renderHomeBase();
+  });
+  $("#scr-homebase").addEventListener("click", (e) => {
+    if (e.target.id === "hb-res-btn" || e.target.id === "hb-toggle-mega") { HB.menuOpen = !HB.menuOpen; renderHomeBase(); return; }
+    if (e.target.id === "hb-close-mega") { HB.menuOpen = false; renderHomeBase(); return; }
+    if (e.target.id === "hb-create-btn") { openReferModal(); return; }
+    if (e.target.id === "hb-copy-sig") { HB.sigCopies++; HB.sigAdoptedPct = Math.min(99, HB.sigAdoptedPct + 1); renderHomeBase(); toast("Signature copied! Copy event logged to admin metrics."); return; }
+    const act = e.target.closest("[data-hb-act]");
+    if (act) {
+      if (act.dataset.hbAct === "refer") { HB.menuOpen = false; renderHomeBase(); openReferModal(); return; }
+      if (act.dataset.hbAct === "sig") { HB.sigCopies++; renderHomeBase(); toast("Opened Email Signature tool (copy metrics logged)"); return; }
+      if (act.dataset.hbAct === "links") { HB.menuOpen = false; renderHomeBase(); return; }
+      toast(`Opens ${act.textContent.trim().slice(0, 30)}`);
+    }
+  });
+
+  // ========================================================================
+  // TAB 3: QUO SETUP, ROUTING & NOTIFICATIONS (EXISTING QUEUE UI UNCHANGED!)
+  // ========================================================================
+  const Q = {
+    sub: "config",
+    scope: "mine",
+    selThread: "t1",
+    senderMode: "own",
+    bellOpen: false,
+    alerts: [
+      { id:"a1", who:"Devon Carter", dest:"Ray (Licensing)", via:"Ray's Quo line", desk:"Licensing · TX/FL", msg:"Hey Ray, I just uploaded my NMLS employment update!", at:"3m ago", unread:true },
+      { id:"a2", who:"Taylor Keller", dest:"Serena (Onboarding)", via:"Serena's Quo line", desk:"Onboarding · Self-Gen", msg:"Hi Serena! Having trouble uploading my second ID.", at:"11m ago", unread:true },
+    ],
+    staff: [
+      { id:"u1", name:"Ray (Licensing)", apps:"Licensing + Onboarding", line:"(248) 555-0142", own:true, bell:true, email:"instant", defaultOut:"Personal line" },
+      { id:"u2", name:"Serena (Onboarding)", apps:"Onboarding + IT", line:"(248) 555-0148", own:true, bell:true, email:"away5m", defaultOut:"Personal line" },
+      { id:"u3", name:"Jared (Recruiting)", apps:"Recruiting + Interviews", line:"(248) 555-0119", own:true, bell:true, email:"instant", defaultOut:"Personal line" },
+      { id:"u4", name:"Eric (Growth Coach)", apps:"Retention + Growth OS", line:"(248) 555-0131", own:true, bell:true, email:"away5m", defaultOut:"Personal line" },
+      { id:"u5", name:"New Coordinator", apps:"Onboarding", line:"Main Company Line (fallback)", own:false, bell:true, email:"off", defaultOut:"Main line" },
+    ],
+    replies: [
+      { id:"t1", init:"DC", color:"#1d4ed8", name:"Devon Carter", scope:"mine", line:"Ray's line", desk:"Licensing", due:"Past due · today", past:true, phone:"(555) 010-9269",
+        msgs:[
+          { dir:"out", meta:"Ray · Text from Ray's Quo line · 11:02 AM · ✓ Delivered", text:"Hi Devon — Texas asked for your updated employment history on NMLS. Can you upload that today?" },
+          { dir:"in", meta:"Inbound to Ray's Quo line · 11:18 AM · Bell + Email sent to Ray", text:"Hey Ray, I just uploaded my NMLS employment update! Let me know if FL needs anything else." }
+        ] },
+      { id:"t2", init:"PN", color:"#0f766e", name:"Priya Nair", scope:"mine", line:"Ray's line", desk:"Licensing", due:"Due tomorrow", past:false, phone:"(555) 010-4418",
+        msgs:[
+          { dir:"out", meta:"Ray · Text from Ray's Quo line · 10:15 AM · ✓ Delivered", text:"Hey Priya, your CA sponsorship is ready to accept in NMLS." },
+          { dir:"in", meta:"Inbound to Ray's Quo line · 10:52 AM · Bell + Email sent to Ray", text:"Accepted! How long until dialer turns on for CA?" }
+        ] },
+      { id:"t3", init:"TK", color:"#6d28d9", name:"Taylor Keller", scope:"team", line:"Serena's line", desk:"Onboarding", due:"Due tomorrow", past:false, phone:"(555) 010-7721",
+        msgs:[
+          { dir:"out", meta:"Serena · Text from Serena's Quo line · 11:40 AM · ✓ Delivered", text:"Hi Taylor, just checking if you had any questions on your onboarding docs!" },
+          { dir:"in", meta:"Inbound to Serena's Quo line · 12:04 PM · Bell + Email sent to Serena", text:"Hi Serena! Having trouble uploading my second ID." }
+        ] },
+      { id:"t4", init:"JP", color:"#b45309", name:"Jordan Park", scope:"all", line:"Main line (auto)", desk:"Onboarding", due:"6 hours", past:false, phone:"(555) 010-3382",
+        msgs:[
+          { dir:"out", meta:"Automated · Text from the main line · 9:00 AM · ✓ Delivered", text:"Reminder: please complete your W-4 and direct deposit steps in your onboarding portal." },
+          { dir:"in", meta:"Inbound to Main Company Line · 10:12 AM · Routed to Case Owner", text:"What start date should I put on my transfer form?" }
+        ] },
+    ]
+  };
+
+  function renderQuo() {
+    const unreadAlerts = Q.alerts.filter((a) => a.unread).length;
+    $("#quo-bell-cnt").textContent = String(unreadAlerts);
+
+    const bellPanel = Q.bellOpen ? `<div class="card" style="padding:14px 18px;border-color:var(--accent);margin-bottom:14px;animation:mo-rise .15s var(--ease-out) both;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b>🔔 Direct Reply Notifications (Routed ONLY to the right owner)</b>
+        <button type="button" class="btn btn--ghost btn--sm" id="q-bell-close">Close</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="display:grid;gap:7px;">
+          <small style="font-weight:700;color:var(--fg-subtle);text-transform:uppercase;">In-Portal Bell (1-click jump to thread)</small>
+          ${Q.alerts.map((a) => `<div style="padding:9px 12px;border-radius:10px;background:${a.unread ? "var(--info-bg)" : "var(--bg-subtle)"};border:1px solid ${a.unread ? "var(--info-border)" : "var(--border)"};font-size:12.5px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;"><b>${esc(a.who)} → ${esc(a.dest)}</b><span style="font-size:11px;color:var(--fg-subtle);">${a.at}</span></div>
+            <div style="color:var(--fg-muted);margin-top:2px;">“${esc(a.msg)}”</div>
+            <div style="margin-top:4px;"><span class="chip chip--ok" style="font-size:10px;">${esc(a.via)}</span> <span class="chip" style="font-size:10px;">${esc(a.desk)}</span></div>
+          </div>`).join("")}
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12px;display:grid;gap:7px;align-content:start;">
+          <small style="font-weight:700;color:var(--fg-subtle);text-transform:uppercase;">Branded Email Alert Preview (Sent to Ray / Serena)</small>
+          <div><b>To:</b> ${esc(Q.alerts[0].dest)}</div>
+          <div><b>Subject:</b> New text reply from ${esc(Q.alerts[0].who)} (${esc(Q.alerts[0].desk)})</div>
+          <div style="padding:9px 11px;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;">“${esc(Q.alerts[0].msg)}”</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="chip chip--info">Open &amp; Reply in Ease OS →</span>
+            <span style="font-size:11px;color:var(--fg-subtle);">Throttled · never spams rapid texts</span>
+          </div>
+        </div>
+      </div>
+    </div>` : "";
+
+    let content = "";
+    if (Q.sub === "config") {
+      content = `<div style="display:grid;gap:16px;">
+        <div class="rule-grid">
+          <div class="rule-card">
+            <span class="chip chip--info" style="width:fit-content;">Rule 1 · Outbound</span>
+            <b style="font-size:14px;">Automated vs. Personal Texts</b>
+            <p style="margin:0;font-size:12.5px;color:var(--fg-muted);line-height:1.45;">Automated portal reminders always send from the <b>Main Company Line</b>. When Ray or Serena types a personal text, it automatically uses <b>their assigned Quo line</b> (with 1-click toggle to Main).</p>
+          </div>
+          <div class="rule-card">
+            <span class="chip chip--ok" style="width:fit-content;">Rule 2 · Inbound Routing</span>
+            <b style="font-size:14px;">Zero Clutter, Right Owner Notified</b>
+            <p style="margin:0;font-size:12.5px;color:var(--fg-muted);line-height:1.45;">Replies to Ray's line alert <b>Ray</b> (Bell + Email). Replies to Serena's line alert <b>Serena</b>. Even on Main line, replies route to the <b>last staff member who texted</b> (<code>lastSenderUserId</code>) or Case Owner.</p>
+          </div>
+          <div class="rule-card">
+            <span class="chip chip--warn" style="width:fit-content;">Rule 3 · Licensing + Onboarding</span>
+            <b style="font-size:14px;">Same Existing Queue, Clean Separation</b>
+            <p style="margin:0;font-size:12.5px;color:var(--fg-muted);line-height:1.45;">Existing <b>Queue → Replies</b> keeps its exact layout (<b>Mine | My team | Everyone</b>). Texts sent from Licensing stay tagged to Licensing so Ray's licensing replies never clog Serena's onboarding list.</p>
+          </div>
+        </div>
+
+        <section class="card">
+          <div style="padding:15px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <b style="font-size:15px;">Users &amp; Access — Quo Lines &amp; Notification Preferences</b>
+              <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">Single source of truth synced with <code>Settings → Phone &amp; texting (Quo)</code>. Configure who owns which line and how they get notified when someone replies.</div>
+            </div>
+            <span class="chip chip--ok">Synced across Recruiting · Onboarding · Licensing · Retention</span>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>Staff member</th><th>Quo Phone Line</th><th>Default Outbound</th><th>In-Portal Bell</th><th>Email Alert on Reply</th><th>Action</th></tr></thead>
+            <tbody>
+              ${Q.staff.map((u) => `<tr>
+                <td><b>${esc(u.name)}</b><div style="font-size:11.5px;color:var(--fg-muted);">${esc(u.apps)}</div></td>
+                <td><span class="chip ${u.own ? "chip--ok" : "chip--warn"}">${esc(u.line)}</span></td>
+                <td><span style="font-size:12.5px;font-weight:600;">${esc(u.defaultOut)}</span></td>
+                <td><span class="chip chip--ok">✓ Always on</span></td>
+                <td>
+                  <select class="inp" style="width:auto;padding:4px 8px;font-size:12px;" data-q-email="${u.id}">
+                    <option value="instant" ${u.email === "instant" ? "selected" : ""}>Instant email</option>
+                    <option value="away5m" ${u.email === "away5m" ? "selected" : ""}>Email if unread 5m</option>
+                    <option value="off" ${u.email === "off" ? "selected" : ""}>Bell only (no email)</option>
+                  </select>
+                </td>
+                <td><button type="button" class="btn btn--sm" data-q-assign="${u.id}">${u.own ? "Change line" : "Assign Quo line"}</button></td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </section>
+      </div>`;
+    } else {
+      // EXACT LIVE QUEUE -> REPLIES UI (Untouched layout — only surgical sender indicator!)
+      const visible = Q.replies.filter((r) => Q.scope === "all" ? true : Q.scope === "team" ? (r.scope === "mine" || r.scope === "team") : r.scope === "mine");
+      const cur = visible.find((r) => r.id === Q.selThread) || visible[0] || Q.replies[0];
+      content = `<div style="display:grid;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="font-size:12.5px;color:var(--fg-muted);"><b>Exact existing Queue → Replies screen (layout unchanged!)</b> — switching <b>Mine / My team / Everyone</b> now routes cleanly by Quo line owner, and the composer shows which line you are texting from.</div>
+          <div class="seg">
+            <button type="button" class="${Q.scope === "mine" ? "is-on" : ""}" data-q-scope="mine">Mine (2)</button>
+            <button type="button" class="${Q.scope === "team" ? "is-on" : ""}" data-q-scope="team">My team (3)</button>
+            <button type="button" class="${Q.scope === "all" ? "is-on" : ""}" data-q-scope="all">Everyone (4)</button>
+          </div>
+        </div>
+        <div class="q-replies-box">
+          <div class="q-rlist">
+            ${visible.map((r) => `<div class="q-rrow${r.id === cur.id ? " is-on" : ""}" data-q-sel="${r.id}">
+              <span class="av" style="background:${r.color};color:#fff;width:34px;height:34px;">${r.init}</span>
+              <div style="min-width:0;">
+                <b style="font-size:13px;display:block;">${esc(r.name)}</b>
+                <div style="font-size:12px;color:var(--fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.msgs[r.msgs.length - 1].text)}</div>
+              </div>
+              <span class="q-due ${r.past ? "q-due--past" : "q-due--ok"}">${esc(r.due)}</span>
+            </div>`).join("")}
+          </div>
+          <div class="q-thread">
+            <div class="q-tmsgs">
+              ${cur.msgs.map((m) => m.dir === "out"
+                ? `<div><div class="q-msg-out">${esc(m.text)}</div><div class="q-tmeta">${esc(m.meta)}</div></div>`
+                : `<div><div class="q-msg-in">${esc(m.text)}</div><div class="q-tmeta" style="text-align:left;">${esc(m.meta)}</div></div>`).join("")}
+            </div>
+            <div class="q-tcomp">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="seg" style="padding:2px;">
+                  <button type="button" class="is-on" style="padding:4px 10px;">💬 Text</button>
+                  <button type="button" style="padding:4px 10px;">✉ Email</button>
+                </div>
+                <span style="font-size:12.5px;color:var(--fg-muted);">To <b style="color:var(--fg);">${esc(cur.phone)}</b></span>
+                <!-- THE ONLY SURGICAL ADDITION IN THE COMPOSER: clear sender line chip -->
+                <button type="button" class="chip ${Q.senderMode === "own" ? "chip--ok" : "chip--warn"}" id="q-flip-line" style="margin-left:auto;cursor:pointer;" title="Click to switch between your Quo line and Main line">
+                  From: ${Q.senderMode === "own" ? "Ray's line ((248) 555-0142) ▾" : "Main Company Line ▾"}
+                </button>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <button type="button" class="q-quick-chip" data-q-quick="Got it, thank you.">Got it, thank you.</button>
+                <button type="button" class="q-quick-chip" data-q-quick="I'll check and get back to you today.">I'll check and get back to you today.</button>
+                <button type="button" class="q-quick-chip" data-q-quick="When is a good time to call?">When is a good time to call?</button>
+              </div>
+              <textarea class="inp" id="q-txt" rows="2" placeholder="Write to ${esc(cur.name.split(" ")[0])}"></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <button type="button" class="btn btn--blue btn--sm" id="q-send">✈ Send text</button>
+                  <span style="font-size:12px;color:var(--fg-muted);">Preview</span>
+                </div>
+                <button type="button" class="btn btn--sm" id="q-done">No reply needed</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    $("#quo-root").innerHTML = `
+      <div class="q-shell">
+        <aside class="q-side">
+          <div class="q-snav">Dashboard</div>
+          <div class="q-snav">Growth</div>
+          <div class="q-snav">Paths</div>
+          <div class="q-snav ${Q.sub === "queue" ? "is-on" : ""}" style="cursor:pointer;" data-q-sub="queue"><span>Queue</span><span class="chip chip--bad" style="font-size:10px;padding:0 6px;">4</span></div>
+          <div class="q-snav">Candidates</div>
+          <div class="q-snav">Recruiting</div>
+          <div class="q-snav">Licensing Desk</div>
+          <div class="q-snav ${Q.sub === "config" ? "is-on" : ""}" style="cursor:pointer;" data-q-sub="config">⚙ Quo &amp; Alerts</div>
+        </aside>
+        <div style="padding:20px 24px 48px;display:grid;gap:14px;align-content:start;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h1 style="margin:0;font-size:22px;letter-spacing:-.02em;">${Q.sub === "config" ? "Quo Phone Setup & Reply Notifications" : "Queue · Replies (Unchanged Layout)"}</h1>
+              <p style="margin:3px 0 0;font-size:13px;color:var(--fg-muted);">Configure personal Quo lines + instant Bell/Email reply routing without redesigning existing queues.</p>
+            </div>
+            <div class="seg">
+              <button type="button" class="${Q.sub === "config" ? "is-on" : ""}" data-q-sub="config">1. Quo Setup &amp; Notification Rules</button>
+              <button type="button" class="${Q.sub === "queue" ? "is-on" : ""}" data-q-sub="queue">2. Existing Queue → Replies (Untouched)</button>
+            </div>
+          </div>
+          ${bellPanel}
+          ${content}
+        </div>
+      </div>`;
+  }
+
+  $("#quo-bell-btn").addEventListener("click", () => { Q.bellOpen = !Q.bellOpen; renderQuo(); });
+  $("#quo-sim-reply").addEventListener("click", () => {
+    Q.alerts.unshift({ id:"a" + Date.now(), who:"Priya Nair", dest:"Ray (Licensing)", via:"Ray's Quo line", desk:"Licensing · CA", msg:"Just finished the NMLS sponsorship — ready for next step!", at:"Just now", unread:true });
+    Q.bellOpen = true; renderQuo(); toast("🔔 Incoming text to Ray's line → Bell badge + Email alert sent ONLY to Ray!");
+  });
+  $("#scr-quo").addEventListener("click", (e) => {
+    const sub = e.target.closest("[data-q-sub]"); if (sub) { Q.sub = sub.dataset.qSub; renderQuo(); return; }
+    const sc = e.target.closest("[data-q-scope]"); if (sc) { Q.scope = sc.dataset.qScope; renderQuo(); return; }
+    const sel = e.target.closest("[data-q-sel]"); if (sel) { Q.selThread = sel.dataset.qSel; renderQuo(); return; }
+    if (e.target.id === "q-bell-close") { Q.bellOpen = false; renderQuo(); return; }
+    if (e.target.id === "q-flip-line") { Q.senderMode = Q.senderMode === "own" ? "main" : "own"; renderQuo(); return; }
+    const quick = e.target.closest("[data-q-quick]"); if (quick) { const ta = $("#q-txt"); if (ta) { ta.value = quick.dataset.qQuick; ta.focus(); } return; }
+    if (e.target.id === "q-send") {
+      const ta = $("#q-txt"); const v = (ta?.value || "").trim(); if (!v) return;
+      const cur = Q.replies.find((r) => r.id === Q.selThread);
+      if (cur) { cur.msgs.push({ dir:"out", meta:`Ray · Text from ${Q.senderMode === "own" ? "Ray's Quo line" : "Main Company Line"} · Just now · ✓ Delivered`, text:v }); renderQuo(); toast(`Sent via ${Q.senderMode === "own" ? "Ray's Quo line" : "Main Company Line"}`); }
+      return;
+    }
+    if (e.target.id === "q-done") { toast("Marked No reply needed"); return; }
+    const asg = e.target.closest("[data-q-assign]");
+    if (asg) {
+      const u = Q.staff.find((x) => x.id === asg.dataset.qAssign);
+      if (u && !u.own) { u.own = true; u.line = "(248) 555-0194"; u.defaultOut = "Personal line"; u.email = "instant"; renderQuo(); toast(`Assigned Quo line to ${u.name} (synced to Phone & texting)`); }
+      else toast(`Opens Quo line picker for ${u?.name}`);
+    }
+  });
+  $("#scr-quo").addEventListener("change", (e) => {
+    if (e.target.dataset.qEmail) {
+      const u = Q.staff.find((x) => x.id === e.target.dataset.qEmail);
+      if (u) { u.email = e.target.value; toast(`Updated email alert rule for ${u.name}`); }
+    }
+  });
+
+  // ========================================================================
+  // TAB 4: EXACT REAL ONBOARDING CARDS (.wm-cc) + PARTNER DOMAIN BADGE
+  // ========================================================================
+  const D = {
+    selected: "c2",
+    intakeMode: "public_plain",
+    cases: [
+      { id:"c1", col:"ours", init:"TK", name:"Taylor Keller", num:"EM-2026-9041", clock:"1d\nleft", owner:"Serena", unclaimed:false, age:"23h in stage",
+        step:1, totalSteps:9, done:8, total:8, gateClear:true, blockers:0,
+        nextKind:"us", nextWho:"Onboarder", nextWhat:"advance it to the next stage",
+        branch:"Ease Mortgage", team:"Summit Home Lending", domain:"summithl.example",
+        referrer:"Jordan Mercer", refEmail:"jmercer@summithl.example", refMatched:true, mismatch:false, typoSuggestion:null },
+      { id:"c2", col:"theirs", init:"CV", name:"Casey Vance", num:"EM-2026-9044", clock:"||\n6d", owner:"Serena", unclaimed:false, age:"6d in stage",
+        step:3, totalSteps:9, done:24, total:40, gateClear:false, blockers:16,
+        nextKind:"them", nextWho:"the candidate", nextWhat:"7 items to send",
+        branch:"Ease Mortgage", team:"", domain:"", suggestedTeam:"Summit Home Lending", suggestedDomain:"summithl.example",
+        referrer:"Jordan Mecer", refEmail:"jmercer@summithl.example", refMatched:false, mismatch:true, typoSuggestion:"Jordan Mercer (Summit Home Lending)" },
+      { id:"c3", col:"theirs", init:"ML", name:"Morgan Lee", num:"EM-2026-9038", clock:"||\n2.2d", owner:"Unclaimed", unclaimed:true, age:"2d 5h in stage",
+        step:3, totalSteps:9, done:37, total:40, gateClear:false, blockers:3,
+        nextKind:"them", nextWho:"the candidate", nextWhat:"Second form of ID",
+        branch:"Ease Mortgage", team:"Ease Mortgage Core", domain:"",
+        referrer:"Alex Rivera", refEmail:"arivera@easemortgage.example", refMatched:true, mismatch:false, typoSuggestion:null },
+    ]
+  };
+
+  function realWmCardHtml(c, isSel) {
+    const isOurs = c.col === "ours";
+    const pct = Math.round((c.done / c.total) * 100);
+    const circ = 94.2;
+    const dots = Array.from({ length: c.totalSteps }, (_, i) => `<i class="${i < c.step - 1 ? "d" : i === c.step - 1 ? "c" : ""}"></i>`).join("");
+    const domainChip = c.domain
+      ? `<span class="wm-chip wm-chip--domain" title="Approved Partner Domain from Partner Bills: Create @easemortgage alias + flip Primary to @${esc(c.domain)}">🌐 @${esc(c.domain)}</span>`
+      : c.mismatch
+        ? `<span class="wm-chip wm-chip--domwarn" title="Team is Ease Mortgage, but Referrer maps to ${esc(c.suggestedTeam)} (@${esc(c.suggestedDomain)})">⚠ @${esc(c.suggestedDomain)}?</span>`
+        : "";
+
+    return `<article class="wm-cc${isOurs ? "" : " wm-cc--theirs"}${isSel ? " is-sel" : ""}" data-d-case="${c.id}">
+      <div class="wm-cc-top">
+        <span class="wm-av">${c.init}</span>
+        <div style="min-width:0;">
+          <div class="wm-nm">${esc(c.name)}</div>
+          <div class="wm-em">${esc(c.num)}</div>
+        </div>
+        <div class="wm-clk${isOurs ? " wm-clk--us" : ""}">
+          <svg viewBox="0 0 38 38"><circle class="wm-clk__tr" cx="19" cy="19" r="15"/>${isOurs ? `<circle class="wm-clk__va" cx="19" cy="19" r="15" stroke-dasharray="${circ}" stroke-dashoffset="26"/>` : ""}</svg>
+          <span>${esc(c.clock).replace("\n","<br>")}</span>
+        </div>
+      </div>
+      <div class="wm-chips">
+        ${c.unclaimed
+          ? `<span class="wm-chip wm-chip--warn">🛡 Unclaimed — take it</span>`
+          : `<span class="wm-chip wm-chip--own">🛡 ${esc(c.owner)}</span>`}
+        <span class="wm-chip wm-chip--age">${esc(c.age)}</span>
+        ${domainChip}
+      </div>
+      <div class="wm-nx">
+        ${c.nextKind === "us"
+          ? `<span class="wm-mini">O</span>Next: <b>${esc(c.nextWho)}</b> · ${esc(c.nextWhat)}`
+          : `<span class="wm-mini wm-mini--them">C</span>Waiting on <b>${esc(c.nextWho)}</b> · ${esc(c.nextWhat)}`}
+      </div>
+      <div class="wm-prog">
+        <div class="wm-pd">${dots}<span>Step ${c.step} of ${c.totalSteps}</span><b>${c.done}/${c.total}</b></div>
+        <div class="wm-pb"><i style="width:${pct}%"></i></div>
+      </div>
+      ${c.gateClear ? `<div class="wm-adv"><span>✓ Advance to Request Approved</span><span>→</span></div>` : ""}
+      <div class="wm-ft">
+        ${c.gateClear ? `<span class="wm-clear">✓ Gate clear</span>` : `<span class="wm-bl">${c.blockers} blockers</span>`}
+        <span class="wm-mute">🔔 Mute msgs</span>
+      </div>
+    </article>`;
+  }
+
+  function renderDomains() {
+    const cur = D.cases.find((c) => c.id === D.selected) || D.cases[0];
+    const colOurs = D.cases.filter((c) => c.col === "ours");
+    const colTheirs = D.cases.filter((c) => c.col === "theirs");
+
+    $("#dom-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h1 style="margin:0;font-size:22px;letter-spacing:-.02em;">Self-Gen Onboarding Cards — Exact Current Card + Domain Symbol Only</h1>
+          <p style="margin:3px 0 0;font-size:13px;color:var(--fg-muted);">Zero card redesign: we keep the exact <code>.wm-cc</code> card look and add ONLY a single <b>🌐 @domain</b> (or <b>⚠ @domain?</b>) chip in the existing chip strip. Click <b>Casey Vance</b> to test the 1-click fix.</p>
+        </div>
+        <span class="chip chip--domain">Auto-synced from /partner-bills · Zero double entry</span>
+      </div>
+
+      <div class="wm-board-wrap">
+        <div class="wm-cols-2">
+          <div class="wm-col">
+            <div class="wm-colh">
+              <div class="wm-colt"><h3>Joining Later</h3><span class="wm-cnt">${colOurs.length}</span></div>
+              <div class="wm-bar3"><i class="g" style="flex-grow:1"></i></div>
+              <div class="wm-colm">Our part: 2d target</div>
+            </div>
+            <div class="wm-grp"><i class="wm-dot wm-dot--g"></i>Our move · ${colOurs.length}</div>
+            ${colOurs.map((c) => realWmCardHtml(c, c.id === cur.id)).join("")}
+          </div>
+
+          <div class="wm-col">
+            <div class="wm-colh">
+              <div class="wm-colt"><h3>Onboarding Paperwork</h3><span class="wm-cnt">${colTheirs.length}</span></div>
+              <div class="wm-bar3"><i class="n" style="flex-grow:1"></i></div>
+              <div class="wm-colm">Our part: 2d target</div>
+            </div>
+            <div class="wm-grp"><i class="wm-dot wm-dot--n"></i>Their move · ${colTheirs.length}</div>
+            ${colTheirs.map((c) => realWmCardHtml(c, c.id === cur.id)).join("")}
+          </div>
+        </div>
+
+        <div style="display:grid;gap:14px;">
+          <section class="card" style="padding:18px 20px;display:grid;gap:13px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin:0;font-size:19px;">${esc(cur.name)} <span class="mono" style="font-size:12px;color:var(--fg-subtle);font-weight:500;">${esc(cur.num)}</span></h2>
+                <div style="font-size:12.5px;color:var(--fg-muted);margin-top:3px;">Branch: ${esc(cur.branch)} · Team: <b>${esc(cur.team || "Not set")}</b> · Referrer: <b>${esc(cur.referrer)}</b> ${cur.refMatched ? `<span style="color:var(--success);font-weight:700;">✓ Roster linked</span>` : `<span style="color:var(--warning);font-weight:700;">· Needs 1-click roster match</span>`}</div>
+              </div>
+              ${cur.domain ? `<span class="chip chip--domain">🌐 @${esc(cur.domain)}</span>` : cur.mismatch ? `<span class="chip chip--warn">⚠ @${esc(cur.suggestedDomain)}?</span>` : `<span class="chip">Standard Ease email</span>`}
+            </div>
+
+            ${cur.mismatch ? `<div class="callout-warn">
+              <div>
+                <b>⚠ Partner Domain Check — Referrer belongs to ${esc(cur.suggestedTeam)} (@${esc(cur.suggestedDomain)})</b>
+                <div style="font-size:12.5px;margin-top:2px;">This case has <b>${cur.team ? `Team: ${esc(cur.team)}` : "no Team set"}</b>, but Referrer <b>${esc(cur.referrer)}</b> (${esc(cur.refEmail)}) maps to <b>${esc(cur.suggestedTeam)}</b> in Partner Bills.</div>
+              </div>
+              <div style="display:flex;gap:7px;">
+                <button type="button" class="btn btn--pri btn--sm" id="d-apply-team">Switch Team to ${esc(cur.suggestedTeam)}</button>
+                <button type="button" class="btn btn--sm" id="d-dismiss-mismatch">Keep Ease only</button>
+              </div>
+            </div>` : ""}
+
+            ${cur.typoSuggestion && !cur.refMatched ? `<div style="padding:10px 13px;border-radius:10px;background:var(--info-bg);border:1px solid var(--info-border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;">
+              <div><b>Referrer Roster Match:</b> Public form typed “${esc(cur.referrer)}” — link to <b>${esc(cur.typoSuggestion)}</b> for downline/upline tracking?</div>
+              <button type="button" class="btn btn--sm btn--pri" id="d-confirm-ref">✓ Link to Roster</button>
+            </div>` : ""}
+
+            ${cur.domain ? `<div class="callout-domain">
+              <div style="display:flex;align-items:center;gap:8px;"><span>🌐</span><b>Email Provisioning Action for Serena (@${esc(cur.domain)})</b></div>
+              <ol style="margin:3px 0 0 18px;padding:0;display:grid;gap:3px;font-size:12.5px;">
+                <li>Create their standard <b>@easemortgage.example</b> alias (so Ease OS &amp; internal logins bind cleanly).</li>
+                <li>Add their <b>@${esc(cur.domain)}</b> alias and <b>flip @${esc(cur.domain)} to Primary</b> in Microsoft 365.</li>
+              </ol>
+              <div style="font-size:11.5px;opacity:.82;">Auto-pulled from Partner Bills (<code>${esc(cur.domain)} → ${esc(cur.team)}</code>).</div>
+            </div>` : `<div style="padding:11px 13px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12.5px;color:var(--fg-muted);">Standard Ease Mortgage email provisioning (<code>@easemortgage.example</code>). No custom partner domain badge needed on this card.</div>`}
+          </section>
+
+          <section class="card" style="padding:16px 20px;display:grid;gap:11px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <b style="font-size:14px;">Privacy-Safe Referrer Entry (Zero Directory Exposure!)</b>
+              <div class="seg">
+                <button type="button" class="${D.intakeMode === "public_plain" ? "is-on" : ""}" data-d-imode="public_plain">Public Form (Plain)</button>
+                <button type="button" class="${D.intakeMode === "public_token" ? "is-on" : ""}" data-d-imode="public_token">Personal Link (?ref=)</button>
+                <button type="button" class="${D.intakeMode === "internal" ? "is-on" : ""}" data-d-imode="internal">Internal Staff Picker</button>
+              </div>
+            </div>
+            ${D.intakeMode === "public_plain" ? `<div style="display:grid;gap:7px;font-size:12.5px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+                <div><label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Who referred you?</label><input class="inp" value="Jordan Mecer" readonly /></div>
+                <div><label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Their email (optional)</label><input class="inp" placeholder="Optional" readonly /></div>
+              </div>
+              <div style="color:var(--fg-muted);">🔒 Zero employee list exposed publicly. After submit, server matches privately against active Roster (exact auto-links; close typo raises the 1-click confirmation banner above; outside referrers save as plain text).</div>
+            </div>` : D.intakeMode === "public_token" ? `<div style="display:grid;gap:7px;font-size:12.5px;">
+              <div style="padding:9px 12px;border-radius:10px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success-fg);"><b>Referred by Jordan Mercer</b> · Summit Home Lending <span style="opacity:.8;">(from <code>?ref=sg_7v2q9n4c</code> — zero other staff exposed)</span></div>
+              <div style="color:var(--fg-muted);">Auto-attaches <code>referrerEmployeeId</code>, Team <b>Summit Home Lending</b>, Self-Gen path, and the <b>🌐 @summithl.example</b> card chip with zero typos.</div>
+            </div>` : `<div style="display:grid;gap:7px;font-size:12.5px;">
+              <div style="display:flex;gap:8px;align-items:center;"><select class="inp" style="flex:1;"><option>Jordan Mercer — Summit Home Lending (@summithl.example)</option><option>Alex Rivera — Ease Mortgage Core</option><option>+ Outside person (type manually)</option></select><span class="chip chip--domain">Auto-suggests Team</span></div>
+              <div style="color:var(--fg-muted);">Logged-in internal staff get Roster autocomplete + 1-click outside fallback + instant Partner Team suggestion.</div>
+            </div>`}
+          </section>
+        </div>
+      </div>`;
+  }
+
+  $("#scr-domains").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-d-case]"); if (c) { D.selected = c.dataset.dCase; renderDomains(); return; }
+    const im = e.target.closest("[data-d-imode]"); if (im) { D.intakeMode = im.dataset.dImode; renderDomains(); return; }
+    if (e.target.id === "d-apply-team") {
+      const cur = D.cases.find((x) => x.id === D.selected);
+      cur.team = cur.suggestedTeam; cur.domain = cur.suggestedDomain; cur.mismatch = false;
+      renderDomains(); toast(`Updated ${cur.name} → Team: ${cur.team} · 🌐 @${cur.domain} chip live on card!`); return;
+    }
+    if (e.target.id === "d-dismiss-mismatch") {
+      const cur = D.cases.find((x) => x.id === D.selected);
+      cur.mismatch = false; renderDomains(); toast("Kept Ease Mortgage — removed warning chip."); return;
+    }
+    if (e.target.id === "d-confirm-ref") {
+      const cur = D.cases.find((x) => x.id === D.selected);
+      cur.referrer = "Jordan Mercer"; cur.refMatched = true; cur.typoSuggestion = null;
+      renderDomains(); toast("Linked referrer to Jordan Mercer on Roster!");
+    }
+  });
+
+  // Global modal handlers
+  $("#modal-root").addEventListener("click", (e) => {
+    if (e.target.id === "modal-root" || e.target.closest("[data-m-close]")) { $("#modal-root").hidden = true; return; }
+    if (e.target.id === "me-send") { $("#modal-root").hidden = true; G.sel.clear(); renderGrowth(); toast("Mass email queued via Outlook!"); return; }
+    if (e.target.id === "copy-ref-link") { toast("Copied privacy-safe referral link!"); return; }
+    if (e.target.id === "submit-ref-form") { $("#modal-root").hidden = true; toast("Submitted cleanly into auto-routed Onboarding path!"); }
+  });
+
+  renderGrowth(); renderHomeBase(); renderQuo(); renderDomains();
+})();
+</script>
+</body>
+</html>
