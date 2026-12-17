@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Ease OS — PR #2 Unified Interactive Mock-up (v1 · Made-up Data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #eaecf1;
+  --bg-subtle: #f2f4f8;
+  --surface: #fbfcfd;
+  --surface-hover: #f0f3f8;
+  --glass-strong: rgba(251, 252, 253, .88);
+  --fg: #141826;
+  --fg-muted: #555e73;
+  --fg-subtle: #7e879c;
+  --border: #dfe3ec;
+  --border-strong: #c8cfe0;
+  --accent: #2F3C89;
+  --accent-600: #243072;
+  --accent-200: #c3ccf2;
+  --accent-secondary: #96D7A8;
+  --accent-secondary-fg: #0e3824;
+  --glyph: #2F3C89;
+  --success: #149e66;
+  --success-bg: #eaf8f1;
+  --success-border: #bfe8d3;
+  --success-fg: #0d623e;
+  --warning: #d97706;
+  --warning-bg: #fef6e7;
+  --warning-border: #f5d8a1;
+  --warning-fg: #924d05;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-fg: #991b1b;
+  --info-bg: #eef2ff;
+  --info-border: #ccd7fb;
+  --shadow-sm: 0 2px 6px -2px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+  --shadow-md: 0 12px 28px -12px rgba(16,24,40,.14), 0 2px 6px -2px rgba(16,24,40,.06);
+  --shadow-lg: 0 24px 48px -16px rgba(16,24,40,.22);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --page-wash: radial-gradient(900px 420px at 8% -10%, rgba(47,60,137,.08), transparent 60%), radial-gradient(700px 360px at 94% 0%, rgba(150,215,168,.12), transparent 62%);
+}
+:root[data-theme="dark"] {
+  --bg: #0e111b; --bg-subtle: #151927; --surface: #1a1f30; --surface-hover: #22293e;
+  --glass-strong: rgba(22, 27, 42, .88);
+  --fg: #eef1f8; --fg-muted: #9fa8bf; --fg-subtle: #76809b;
+  --border: #2a3147; --border-strong: #394361;
+  --accent: #6c80eb; --accent-600: #5568d6; --accent-200: #334082; --glyph: #9fb0ff;
+  --success-bg: #102a1f; --success-border: #1b533b; --success-fg: #7ce2b1;
+  --warning-bg: #2c200d; --warning-border: #593e12; --warning-fg: #f8ca74;
+  --danger-bg: #2f1417; --danger-border: #66242a; --danger-fg: #fca5a5;
+  --info-bg: #1c2444; --info-border: #313e75;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+.mono { font-family: var(--mono); }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+
+/* Mock-up Switcher Bar */
+.mock-bar {
+  position: sticky; top: 0; z-index: 90; height: 44px; padding: 0 14px;
+  background: #14192b; color: #eef1f8; border-bottom: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; gap: 10px; overflow-x: auto;
+}
+.mock-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; background: rgba(150,215,168,.18); color: #96D7A8; white-space: nowrap;
+}
+.mock-tabs { display: flex; gap: 4px; }
+.mock-tab {
+  border: 0; background: transparent; color: rgba(238,241,248,.7); padding: 5px 11px;
+  border-radius: 7px; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: all .14s;
+}
+.mock-tab:hover { color: #fff; background: rgba(255,255,255,.08); }
+.mock-tab.is-on { background: #2F3C89; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.mock-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.mock-chip {
+  font-size: 11px; font-weight: 600; color: #ffd68a; background: rgba(255,214,138,.12);
+  border: 1px solid rgba(255,214,138,.25); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.mock-theme {
+  border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff;
+  border-radius: 7px; padding: 4px 9px; font-size: 11.5px; font-weight: 600;
+}
+
+/* Shared Ease OS Shell Topbar */
+.os-bar {
+  position: sticky; top: 44px; z-index: 30; min-height: 54px; padding: 0 20px 0 0;
+  background: var(--glass-strong); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 14px;
+}
+.os-brand {
+  align-self: stretch; width: 204px; border-right: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.ease-wordmark { font-weight: 800; font-size: 19px; letter-spacing: -.04em; color: var(--accent); font-style: italic; }
+.ease-wordmark i { font-style: italic; color: #12a36a; }
+.os-title { font-weight: 700; font-size: 14px; }
+.sp { flex: 1; }
+.acct-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 4px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 12.5px; font-weight: 600;
+}
+.acct-chip__av {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 750;
+}
+.bell-btn {
+  position: relative; width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center;
+}
+.bell-dot {
+  position: absolute; top: 5px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px;
+  border-radius: 999px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 750;
+  display: grid; place-items: center; border: 2px solid var(--surface);
+}
+
+/* Shared Buttons, Cards, Chips */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+  padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); min-height: 34px;
+  transition: all .14s var(--ease-out);
+}
+.btn:hover { background: var(--surface-hover); border-color: color-mix(in oklab, var(--accent) 36%, var(--border)); }
+.btn--pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn--pri:hover { background: var(--accent-600); border-color: var(--accent-600); transform: translateY(-1px); }
+.btn--mint { background: #149e66; border-color: #149e66; color: #fff; }
+.btn--mint:hover { background: #108555; transform: translateY(-1px); }
+.btn--ghost { border-color: transparent; background: transparent; color: var(--fg-muted); }
+.btn--ghost:hover { background: var(--bg-subtle); color: var(--fg); border-color: transparent; }
+.btn--sm { font-size: 12px; padding: 4px 10px; min-height: 29px; border-radius: 7px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--fg-muted);
+}
+.chip--ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success-fg); }
+.chip--warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-fg); }
+.chip--bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
+.chip--info { background: var(--info-bg); border-color: var(--info-border); color: var(--glyph); }
+.chip--domain {
+  background: linear-gradient(135deg, #eef2ff, #e8f8f0);
+  border: 1px solid #b5c6f7; color: #1f3380; font-weight: 700;
+}
+:root[data-theme="dark"] .chip--domain { background: #1c274d; border-color: #3a4f96; color: #b7c8ff; }
+
+.page-wrap { max-width: 1320px; margin: 0 auto; padding: 22px 24px 56px; display: grid; gap: 18px; }
+.screen { min-height: calc(100vh - 44px); background: var(--bg); background-image: var(--page-wash); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.seg {
+  display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px;
+}
+.seg button {
+  border: 0; background: transparent; border-radius: 7px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--fg-muted);
+  transition: all .14s;
+}
+.seg button.is-on { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
+
+/* TAB 1: GROWTH OS COACH CONSOLE */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  box-shadow: var(--shadow-sm); display: grid; gap: 4px;
+}
+.kpi-card small { font-size: 12px; color: var(--fg-muted); font-weight: 600; }
+.kpi-card b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.coach-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.search-in {
+  height: 36px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-subtle);
+  padding: 0 12px 0 34px; font-size: 13px; width: 290px; outline: none;
+  transition: border-color .14s, background .14s;
+}
+.search-in:focus { border-color: var(--accent); background: var(--surface); }
+.search-box { position: relative; display: inline-flex; align-items: center; }
+.search-box svg { position: absolute; left: 11px; color: var(--fg-subtle); pointer-events: none; }
+.pill-btn {
+  border: 1px solid var(--border); background: var(--bg-subtle); color: var(--fg-muted);
+  border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; transition: all .14s;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--fg); }
+.pill-btn.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tbl th {
+  text-align: left; padding: 10px 14px; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--fg-subtle); background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+}
+.tbl td { padding: 11px 14px; border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent); vertical-align: middle; }
+.tbl tr:hover td { background: color-mix(in oklab, var(--bg-subtle) 65%, var(--surface)); }
+.grp-row td {
+  background: color-mix(in oklab, var(--bg-subtle) 85%, var(--surface)) !important;
+  font-size: 12px; font-weight: 700; color: var(--fg); padding: 8px 14px;
+}
+.av {
+  width: 30px; height: 30px; border-radius: 50%; background: #dce5fb; color: #1f3b8f;
+  display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 750; flex: none;
+}
+
+/* TAB 2: HOME BASE QUICK ACTIONS + REFER/ONBOARD + SIGNATURE METRICS */
+.hb-shell { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 20px; align-items: start; }
+@media (max-width: 1020px) { .hb-shell { grid-template-columns: 1fr; } }
+.hb-eyebrow { font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #149e66; }
+.hb-h1 { margin: 2px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; letter-spacing: -.015em; }
+.qa-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px;
+}
+@media (max-width: 960px) { .qa-strip { grid-template-columns: repeat(2, 1fr); } }
+.qa-tile {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 14px 15px;
+  display: grid; gap: 9px; text-align: left; box-shadow: var(--shadow-sm);
+  transition: transform .16s var(--ease-out), box-shadow .16s, border-color .16s;
+}
+.qa-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.qa-tile--new { border-color: color-mix(in oklab, #149e66 48%, var(--border)); background: linear-gradient(180deg, color-mix(in oklab, #eaf8f1 55%, var(--surface)), var(--surface)); }
+.mono-sq {
+  width: 28px; height: 28px; border-radius: 7px; background: #eef1fa; color: #2F3C89;
+  display: inline-grid; place-items: center; font-size: 12.5px; font-weight: 750; flex: none;
+}
+:root[data-theme="dark"] .mono-sq { background: #222b4a; color: #b7c6ff; }
+.qa-tile h3 { margin: 0; font-size: 14px; font-weight: 720; letter-spacing: -.015em; }
+.qa-tile p { margin: 2px 0 0; font-size: 12px; color: var(--fg-muted); line-height: 1.4; }
+.links-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+@media (max-width: 920px) { .links-grid { grid-template-columns: 1fr; } }
+.link-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); display: grid; gap: 6px; align-content: start; }
+.link-card h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 720; }
+.link-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  font-size: 13px; font-weight: 500; border-radius: 8px; transition: background .12s;
+}
+.link-row:last-of-type { border-bottom: 0; }
+.link-row:hover { background: var(--bg-subtle); }
+.sig-metrics {
+  margin-top: 6px; padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border);
+  display: grid; gap: 7px;
+}
+.meter { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #149e66); border-radius: 999px; }
+.hb-chat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm); display: grid; gap: 12px; }
+.hb-nav-pills { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--fg-muted); }
+.hb-nav-pills span { padding: 5px 10px; border-radius: 9px; }
+.hb-nav-pills span.is-on { background: #e8ecfa; color: #2F3C89; }
+:root[data-theme="dark"] .hb-nav-pills span.is-on { background: #232c52; color: #b7c8ff; }
+
+/* TAB 3: RAY & SERENA — LICENSING QUEUE, ONBOARDING QUEUE & CENTRAL QUO LINES */
+.split-2 { display: grid; grid-template-columns: 360px minmax(0,1fr); min-height: 540px; }
+@media (max-width: 920px) { .split-2 { grid-template-columns: 1fr; } }
+.msg-list { border-right: 1px solid var(--border); display: grid; align-content: start; }
+.msg-row {
+  padding: 13px 16px; border-bottom: 1px solid var(--border); cursor: pointer;
+  border-left: 3px solid transparent; display: grid; gap: 5px; transition: background .12s;
+}
+.msg-row:hover { background: var(--bg-subtle); }
+.msg-row.is-on { background: color-mix(in oklab, var(--accent) 6%, var(--surface)); border-left-color: var(--accent); }
+.chat-pane { display: flex; flex-direction: column; }
+.chat-head { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.chat-body { padding: 18px 20px; display: grid; gap: 10px; flex: 1; align-content: start; background: color-mix(in oklab, var(--bg-subtle) 45%, var(--surface)); }
+.bubble { max-width: 78%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+.bubble--in { background: var(--surface); border: 1px solid var(--border); justify-self: start; border-bottom-left-radius: 4px; }
+.bubble--out { background: var(--accent); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+.bubble__meta { font-size: 11px; opacity: .72; margin-top: 4px; }
+.chat-compose { padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface); display: grid; gap: 8px; }
+.line-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 650; border: 1px solid var(--border); background: var(--bg-subtle);
+}
+.line-pill--own { background: #eaf8f1; border-color: #bfe8d3; color: #0d623e; }
+
+/* TAB 4: ONBOARDING PARTNER DOMAIN BADGE + REFERRER MISMATCH CATCH */
+.kanban-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .kanban-row { grid-template-columns: 1fr; } }
+.kcol { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: grid; gap: 10px; }
+.kcol__h { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; font-size: 13px; font-weight: 750; }
+.kcard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px;
+  display: grid; gap: 10px; box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.kcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.kcard.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-md); }
+.callout-domain {
+  padding: 13px 16px; border-radius: 12px; border: 1px solid #b5c6f7;
+  background: linear-gradient(135deg, #f3f6ff, #eefaf3); color: #162357;
+  display: grid; gap: 6px; font-size: 13px;
+}
+:root[data-theme="dark"] .callout-domain { background: #192445; border-color: #374b8c; color: #dce5ff; }
+.callout-warn {
+  padding: 13px 16px; border-radius: 12px; border: 1px solid var(--warning-border);
+  background: var(--warning-bg); color: var(--warning-fg);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+}
+
+/* Modal & Toast */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 150; background: rgba(14,18,34,.45); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 16px; animation: mo-pop .16s var(--ease-out) both;
+}
+.modal {
+  width: 100%; max-width: 580px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; display: grid;
+}
+.modal__hd { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal__bd { padding: 18px 20px; display: grid; gap: 13px; max-height: 72vh; overflow-y: auto; }
+.modal__ft { padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.inp { width: 100%; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-subtle); padding: 8px 11px; font-size: 13px; outline: none; }
+.inp:focus { border-color: var(--accent); background: var(--surface); }
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: #14192b; color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s;
+}
+.toast.is-on { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="mock-bar">
+  <span class="mock-badge">PR #2 · Lane 2 · v1</span>
+  <div class="mock-tabs" role="tablist">
+    <button type="button" class="mock-tab is-on" data-tab="growth">1. Growth OS Coach Console</button>
+    <button type="button" class="mock-tab" data-tab="homebase">2. Home Base Quick Actions &amp; Referrals</button>
+    <button type="button" class="mock-tab" data-tab="quo">3. Ray &amp; Serena (Quo + Licensing + Alerts)</button>
+    <button type="button" class="mock-tab" data-tab="domains">4. Onboarding Partner Domains &amp; Referrers</button>
+  </div>
+  <div class="mock-right">
+    <span class="mock-chip">Made-up data only</span>
+    <button type="button" class="mock-theme" id="theme-toggle">Dark</button>
+  </div>
+</nav>
+
+<!-- ========================================================================
+     TAB 1: GROWTH OS COACH CONSOLE (FB-0125 LIVE SEARCH + FB-0126 MASS EMAIL)
+     ======================================================================== -->
+<section class="screen" id="scr-growth">
+  <header class="os-bar">
+    <div class="os-brand"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+    <span class="os-title">Growth OS · Coach console</span>
+    <span class="chip chip--ok">✓ Fixed: 403 not_lo silenced for non-LO coaches</span>
+    <span class="sp"></span>
+    <span class="acct-chip"><span class="acct-chip__av">ET</span>Coach View</span>
+  </header>
+  <main class="page-wrap" id="growth-root"></main>
+</section>
+
+<!-- ========================================================================
+     TAB 2: HOME BASE QUICK ACTIONS + REFER/ONBOARD + SIGNATURE METRICS
+     ======================================================================== -->
+<section class="screen" id="scr-homebase" hidden>
+  <header class="os-bar">
+    <div class="os-brand"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+    <div class="hb-nav-pills">
+      <span>Tasks</span><span>Academy</span><span>Activity ▾</span><span class="is-on" style="cursor:pointer;" id="hb-res-pill">Resources ▾</span>
+    </div>
+    <span class="sp"></span>
+    <div class="seg" id="hb-role-seg">
+      <button type="button" class="is-on" data-hb-role="selfgen">Self-Gen LO</button>
+      <button type="button" data-hb-role="bm">Branch Manager</button>
+    </div>
+    <span class="acct-chip"><span class="acct-chip__av">JM</span>Jordan Mercer</span>
+  </header>
+  <main class="page-wrap" id="hb-root"></main>
+</section>
+
+<!-- ========================================================================
+     TAB 3: RAY & SERENA — UNIFIED QUO LINES, LICENSING QUEUE, ONBOARDING QUEUE
+     ======================================================================== -->
+<section class="screen" id="scr-quo" hidden>
+  <header class="os-bar">
+    <div class="os-brand"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+    <span class="os-title">Quo Texting · Licensing, Onboarding &amp; Central Assignment</span>
+    <span class="sp"></span>
+    <button type="button" class="bell-btn" id="quo-bell-btn" title="Reply notifications">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6a4 4 0 1 1 8 0c0 3 1.3 4.2 1.8 4.8H2.2C2.7 10.2 4 9 4 6Z"/><path d="M6.5 13a1.5 1.5 0 0 0 3 0"/></svg>
+      <span class="bell-dot" id="quo-bell-cnt">3</span>
+    </button>
+    <span class="acct-chip"><span class="acct-chip__av">RA</span>Ray (Licensing)</span>
+  </header>
+  <main class="page-wrap" id="quo-root"></main>
+</section>
+
+<!-- ========================================================================
+     TAB 4: ONBOARDING PARTNER DOMAIN SYMBOL & PRIVACY-SAFE REFERRER LINKING
+     ======================================================================== -->
+<section class="screen" id="scr-domains" hidden>
+  <header class="os-bar">
+    <div class="os-brand"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+    <span class="os-title">Onboarding · Self-Gen Pipeline (Partner Domain &amp; Referrer Guardrails)</span>
+    <span class="sp"></span>
+    <span class="acct-chip"><span class="acct-chip__av">SD</span>Serena (Onboarding)</span>
+  </header>
+  <main class="page-wrap" id="dom-root"></main>
+</section>
+
+<div class="modal-bg" id="modal-root" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("#toast"); el.textContent = msg; el.classList.add("is-on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("is-on"), 2600);
+  }
+
+  // Top mock-up tabs + dark mode
+  $$(".mock-tab").forEach((b) => b.addEventListener("click", () => {
+    $$(".mock-tab").forEach((x) => x.classList.toggle("is-on", x === b));
+    ["growth","homebase","quo","domains"].forEach((k) => { $(`#scr-${k}`).hidden = b.dataset.tab !== k; });
+  }));
+  $("#theme-toggle").addEventListener("click", () => {
+    const d = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = d;
+    $("#theme-toggle").textContent = d === "dark" ? "Light" : "Dark";
+  });
+
+  // ========================================================================
+  // TAB 1: GROWTH OS COACH CONSOLE (FB-0125 + FB-0126)
+  // ========================================================================
+  const LOS = [
+    { id:"l1", name:"Avery Brooks", init:"AB", email:"abrooks@example.test", group:"recap", band:"watch", tier:"Core", tags:["Google LOs"], reason:"Met Tue — recap not sent yet", calls:24, texts:38, mtgs:3, score:64, today:72 },
+    { id:"l2", name:"Marcus Holloway", init:"MH", email:"mholloway@example.test", group:"atRisk", band:"at_risk", tier:"Growth", tags:["Google LOs","First 90"], reason:"Health score below Watch line (38)", calls:6, texts:11, mtgs:0, score:34, today:25 },
+    { id:"l3", name:"Elena Vance", init:"EV", email:"evance@example.test", group:"owe", band:"watch", tier:"Premier", tags:["Self-Gen"], reason:"Marketing flyer request 2d past due", calls:19, texts:29, mtgs:2, score:58, today:61 },
+    { id:"l4", name:"Devon Carter", init:"DC", email:"dcarter@example.test", group:"book", band:"strong", tier:"Core", tags:["Google LOs"], reason:"Check-in due in 3 days — nothing booked", calls:31, texts:45, mtgs:4, score:82, today:88 },
+    { id:"l5", name:"Priya Nair", init:"PN", email:"pnair@example.test", group:"onTrack", band:"strong", tier:"Premier", tags:["Google LOs"], reason:"On track — next check-in Dec 24", calls:42, texts:54, mtgs:6, score:91, today:94 },
+    { id:"l6", name:"Lucas Morales", init:"LM", email:"lmorales@example.test", group:"onTrack", band:"strong", tier:"Core", tags:["Self-Gen","First 90"], reason:"On track — completed Week 6 goals", calls:28, texts:33, mtgs:3, score:79, today:81 },
+    { id:"l7", name:"Hannah Lin", init:"HL", email:"hlin@example.test", group:"onTrack", band:"strong", tier:"Growth", tags:["Google LOs"], reason:"On track — 4 appointments booked", calls:36, texts:41, mtgs:5, score:86, today:85 },
+    { id:"l8", name:"Sam Okafor", init:"SO", email:"sokafor@example.test", group:"onTrack", band:"strong", tier:"Core", tags:["Self-Gen"], reason:"On track — steady call cadence", calls:22, texts:27, mtgs:2, score:74, today:76 },
+    { id:"l9", name:"Chloe Bennett", init:"CB", email:"cbennett@example.test", group:"onTrack", band:"strong", tier:"Core", tags:["Google LOs"], reason:"On track — hidden past row 5 before search!", calls:29, texts:35, mtgs:3, score:80, today:83 },
+    { id:"l10", name:"Noah Reyes", init:"NR", email:"nreyes@example.test", group:"onTrack", band:"strong", tier:"Premier", tags:["Self-Gen"], reason:"On track — hidden past row 5 before search!", calls:38, texts:49, mtgs:5, score:88, today:90 },
+  ];
+  const GROUPS = [
+    ["recap","Send the recap","Met, and the recap hasn't gone"],
+    ["atRisk","At risk","Health under the Watch line"],
+    ["owe","We owe them","An Ease item past due"],
+    ["book","Book a check-in","Due within a week, nothing booked"],
+    ["onTrack","On track","Nothing needed right now"],
+  ];
+  const G = { q:"", seg:"all", sel:new Set(), showAllOnTrack:false };
+
+  function filteredLos() {
+    return LOS.filter((l) => {
+      if (G.seg === "needs" && l.group === "onTrack") return false;
+      if (G.seg === "google" && !l.tags.includes("Google LOs")) return false;
+      if (G.seg === "first90" && !l.tags.includes("First 90")) return false;
+      if (G.seg === "ontrack" && l.group !== "onTrack") return false;
+      if (G.q) {
+        const hay = (l.name + " " + l.tier + " " + l.tags.join(" ") + " " + l.reason).toLowerCase();
+        if (!hay.includes(G.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderGrowth() {
+    const rows = filteredLos();
+    const needs = LOS.filter((l) => l.group !== "onTrack").length;
+    const googleCnt = LOS.filter((l) => l.tags.includes("Google LOs")).length;
+    const bandChip = (b) => b === "strong" ? `<span class="chip chip--ok">Strong</span>` : b === "at_risk" ? `<span class="chip chip--bad">At risk</span>` : `<span class="chip chip--warn">Watch</span>`;
+
+    $("#growth-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h1 style="margin:0;font-size:24px;letter-spacing:-.025em;">Your book</h1>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--fg-muted);">${LOS.length} loan officers · ${needs} need something · ${LOS.length - needs} on track</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn--pri" id="g-mass-email">✉ Mass email ${G.sel.size ? `selected (${G.sel.size})` : G.seg === "google" ? `Google LOs (${rows.length})` : G.seg === "needs" ? `Needs attention (${rows.length})` : `LOs (${rows.length})`}</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><small>Need you</small><b style="color:var(--danger);">${needs}</b><small>of ${LOS.length} LOs</small></div>
+        <div class="kpi-card"><small>On track</small><b style="color:var(--success);">${LOS.length - needs}</b><small>of ${LOS.length} LOs</small></div>
+        <div class="kpi-card"><small>Google LOs</small><b style="color:var(--accent);">${googleCnt}</b><small>1-click filter &amp; email</small></div>
+        <div class="kpi-card"><small>Avg week score</small><b>74</b><small>/ 100</small></div>
+        <div class="kpi-card"><small>Using Growth OS</small><b>10</b><small>of ${LOS.length} LOs</small></div>
+      </div>
+
+      <div class="coach-toolbar">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.8"/><path d="M11 11l3 3" stroke-linecap="round"/></svg>
+          <input class="search-in" id="g-search" placeholder="Search any LO (e.g. Chloe, Noah, Google)…" value="${esc(G.q)}" />
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${[["all",`All (${LOS.length})`],["needs",`Needs attention (${needs})`],["google",`Google LOs (${googleCnt})`],["first90","First 90"],["ontrack","On track"]].map(([k,l]) => `<button type="button" class="pill-btn${G.seg === k ? " is-on" : ""}" data-g-seg="${k}">${l}</button>`).join("")}
+        </div>
+        ${G.sel.size ? `<button type="button" class="btn btn--ghost btn--sm" id="g-clear-sel" style="margin-left:auto;">Clear ${G.sel.size} selected</button>` : `<span style="margin-left:auto;font-size:12px;color:var(--fg-subtle);">Search searches every group (including all On track LOs)</span>`}
+      </div>
+
+      <section class="card">
+        <table class="tbl">
+          <thead><tr>
+            <th style="width:36px;"><input type="checkbox" id="g-sel-all" ${rows.length && rows.every((r) => G.sel.has(r.id)) ? "checked" : ""} /></th>
+            <th>Loan officer</th><th>Health</th><th>This week</th><th>Score</th>
+          </tr></thead>
+          <tbody>
+            ${rows.length ? GROUPS.map(([key, lbl, help]) => {
+              const g = rows.filter((r) => r.group === key);
+              if (!g.length) return "";
+              const expand = G.q || G.seg !== "all" || G.showAllOnTrack || key !== "onTrack";
+              const shown = expand ? g : g.slice(0, 4);
+              return `<tr class="grp-row"><td colspan="5">${lbl} <span class="chip">${g.length}</span> <span style="font-weight:450;color:var(--fg-muted);margin-left:6px;">${help}</span></td></tr>` +
+                shown.map((r) => `<tr>
+                  <td><input type="checkbox" data-g-chk="${r.id}" ${G.sel.has(r.id) ? "checked" : ""} /></td>
+                  <td><div style="display:flex;align-items:center;gap:10px;"><span class="av">${r.init}</span><div>
+                    <b style="color:var(--accent);cursor:pointer;" data-demo="${esc(r.name)}">${esc(r.name)}</b>
+                    ${r.tags.map((t) => ` <span class="chip${t === "Google LOs" ? " chip--info" : ""}" style="font-size:10.5px;">${esc(t)}</span>`).join("")}
+                    <div style="font-size:12px;color:var(--fg-muted);">${esc(r.tier)} · ${esc(r.reason)}</div>
+                  </div></div></td>
+                  <td>${bandChip(r.band)}</td>
+                  <td>${r.calls} calls · ${r.texts} texts<div style="font-size:11.5px;color:var(--fg-muted);">${r.mtgs} meetings</div></td>
+                  <td><span class="chip">${r.score}</span> <span style="font-size:11.5px;color:var(--fg-muted);">today ${r.today}</span></td>
+                </tr>`).join("") +
+                (!expand && g.length > 4 ? `<tr><td colspan="5"><button type="button" class="btn btn--ghost btn--sm" id="g-show-all">Show all ${g.length} On track LOs</button></td></tr>` : "");
+            }).join("") : `<tr><td colspan="5" style="padding:36px;text-align:center;color:var(--fg-muted);">No loan officers match "${esc(G.q)}".</td></tr>`}
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  function openMassEmailModal() {
+    const picked = G.sel.size ? LOS.filter((l) => G.sel.has(l.id)) : filteredLos();
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd">
+        <div><h3 style="margin:0;font-size:16.5px;">Mass email LOs via your Outlook</h3><small style="color:var(--fg-muted);">Sends from your connected Microsoft 365 mailbox (Graph)</small></div>
+        <button type="button" class="btn btn--ghost btn--sm" data-m-close>✕</button>
+      </div>
+      <div class="modal__bd">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Recipients (${picked.length} loan officers)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;padding:9px 10px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);max-height:84px;overflow:auto;">
+            ${picked.map((p) => `<span class="chip chip--info">${esc(p.name)}</span>`).join("")}
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;font-size:12.5px;font-weight:600;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="me-mode" value="indiv" checked /> Send individually (personal "Hi {{firstName}}")</label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="me-mode" value="bcc" /> One email via BCC</label>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Subject</label>
+          <input class="inp" id="me-subj" value="Quick mid-week Google leads check-in" />
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Message <span style="font-weight:450;color:var(--fg-muted);">(supports {{firstName}})</span></label>
+          <textarea class="inp" id="me-body" rows="4">Hi {{firstName}},&#10;&#10;Quick reminder to log your Google lead touches before Friday at 3 PM ET so your weekly score updates cleanly. Reply here if you want a 15-min call block review!&#10;&#10;— Coach</textarea>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--success-bg);border:1px solid var(--success-border);font-size:12px;color:var(--success-fg);">
+          <b>Preview for ${esc(picked[0]?.name || "LO")}:</b> “Hi ${esc((picked[0]?.name || "there").split(" ")[0])}, Quick reminder to log your Google lead touches…”
+        </div>
+      </div>
+      <div class="modal__ft">
+        <button type="button" class="btn btn--ghost btn--sm" data-m-close>Cancel</button>
+        <button type="button" class="btn btn--pri" id="me-send">✉ Send to ${picked.length} LOs via Outlook</button>
+      </div>
+    </div>`;
+  }
+
+  $("#scr-growth").addEventListener("click", (e) => {
+    const seg = e.target.closest("[data-g-seg]");
+    if (seg) { G.seg = seg.dataset.gSeg; renderGrowth(); return; }
+    if (e.target.id === "g-show-all") { G.showAllOnTrack = true; renderGrowth(); return; }
+    if (e.target.id === "g-clear-sel") { G.sel.clear(); renderGrowth(); return; }
+    if (e.target.id === "g-mass-email") { openMassEmailModal(); return; }
+    const demo = e.target.closest("[data-demo]");
+    if (demo) toast(`Opens ${demo.dataset.demo}'s LO coaching profile`);
+  });
+  $("#scr-growth").addEventListener("change", (e) => {
+    if (e.target.id === "g-sel-all") {
+      const rows = filteredLos();
+      if (e.target.checked) rows.forEach((r) => G.sel.add(r.id)); else G.sel.clear();
+      renderGrowth(); return;
+    }
+    if (e.target.dataset.gChk) {
+      e.target.checked ? G.sel.add(e.target.dataset.gChk) : G.sel.delete(e.target.dataset.gChk);
+      renderGrowth();
+    }
+  });
+  $("#scr-growth").addEventListener("input", (e) => {
+    if (e.target.id === "g-search") { G.q = e.target.value; renderGrowth(); $("#g-search")?.focus(); }
+  });
+
+  // ========================================================================
+  // TAB 2: HOME BASE QUICK ACTIONS + REFER/ONBOARD + SIGNATURE METRICS
+  // ========================================================================
+  const HB = { role:"selfgen", menuOpen:false, sigCopies:48, sigAdoptedPct:64 };
+
+  function renderHomeBase() {
+    const isBm = HB.role === "bm";
+    const teamName = isBm ? "Harbor Branch Team" : "Summit Home Lending";
+    const dom = isBm ? "@harborbranch.example" : "@summithl.example";
+
+    const menuHtml = HB.menuOpen ? `<section class="card" style="padding:18px 20px;border-color:var(--accent);animation:mo-rise .16s var(--ease-out) both;display:grid;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><b style="font-size:14px;">Upgraded Resources ▾ Dropdown Menu</b> <span class="chip chip--ok" style="margin-left:6px;">Quick Actions pinned at top · Request Funding no longer orphaned</span></div>
+        <button type="button" class="btn btn--ghost btn--sm" id="hb-close-menu">Close preview</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);">
+        <button type="button" class="btn btn--sm" style="justify-content:flex-start;" data-hb-act="funding"><span class="mono-sq" style="width:22px;height:22px;font-size:11px;">F</span>Funding Request</button>
+        <button type="button" class="btn btn--sm" style="justify-content:flex-start;" data-hb-act="cyp"><span class="mono-sq" style="width:22px;height:22px;font-size:11px;">C</span>CYP Request</button>
+        <button type="button" class="btn btn--sm" style="justify-content:flex-start;" data-hb-act="payroll"><span class="mono-sq" style="width:22px;height:22px;font-size:11px;">P</span>Payroll Adjustment</button>
+        <button type="button" class="btn btn--sm btn--mint" style="justify-content:flex-start;" data-hb-act="refer">🤝 Refer / Onboard</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:12.5px;">
+        <div style="display:grid;gap:5px;"><b style="font-size:11px;text-transform:uppercase;color:var(--fg-subtle);">Me</b><span>My profile</span><span>My pay</span><span>My team</span><span>Time off</span></div>
+        <div style="display:grid;gap:5px;"><b style="font-size:11px;text-transform:uppercase;color:var(--fg-subtle);">Tools</b><span>Calculators</span><span>Lender Directory</span><span>Licensing &amp; My licences</span><span style="color:var(--fg-muted);">Email Signature (moved down · metrics tracked)</span></div>
+        <div style="display:grid;gap:5px;"><b style="font-size:11px;text-transform:uppercase;color:var(--fg-subtle);">Help &amp; Links</b><span>Links (Forms &amp; Guides)</span><span>LO Support</span><span>Approved AMC List</span><span>Company Brand Book</span></div>
+      </div>
+    </section>` : "";
+
+    $("#hb-root").innerHTML = `
+      ${menuHtml}
+      <div class="hb-shell">
+        <div style="display:grid;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="hb-eyebrow">OPEN</div>
+              <h1 class="hb-h1">Links &amp; Quick Actions</h1>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="chip">Role: ${isBm ? "Branch Manager" : "Self-Gen LO"} · ${esc(teamName)}</span>
+              <button type="button" class="btn btn--sm" id="hb-toggle-menu">${HB.menuOpen ? "Hide" : "Preview"} Resources ▾ menu</button>
+            </div>
+          </div>
+
+          <section style="display:grid;gap:8px;">
+            <div style="font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-subtle);">Quick Actions · Most-used requests</div>
+            <div class="qa-strip">
+              <button type="button" class="qa-tile" data-hb-act="funding">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono-sq">F</span><span class="chip">Most used</span></div>
+                <div><h3>Funding Request</h3><p>Submit a funding request and track wire status.</p></div>
+              </button>
+              <button type="button" class="qa-tile" data-hb-act="cyp">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono-sq">C</span><span class="chip">Closing</span></div>
+                <div><h3>CYP Request</h3><p>Submit a Change Your Price request cleanly.</p></div>
+              </button>
+              <button type="button" class="qa-tile" data-hb-act="payroll">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono-sq">P</span><span class="chip">Payroll</span></div>
+                <div><h3>Payroll Adjustment</h3><p>Submit splits, reimbursements, or pay questions.</p></div>
+              </button>
+              <button type="button" class="qa-tile qa-tile--new" data-hb-act="refer">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono-sq" style="background:#daf3e6;color:#0e6f3d;">O</span><span class="chip chip--ok">Auto-routed</span></div>
+                <div><h3>Refer / Onboard</h3><p>Routes to <b>${isBm ? "Harbor Branch" : "Self-Gen"}</b> (${esc(dom)}) or copy your personal link.</p></div>
+              </button>
+            </div>
+          </section>
+
+          <section class="links-grid">
+            <div class="link-card">
+              <h4>Forms</h4>
+              <div class="link-row"><span class="mono-sq">C</span><span>Correspondent Appraisal Transfer</span></div>
+              <div class="link-row"><span class="mono-sq">E</span><span>EaseForward (Brilliant Ideas)</span></div>
+              <div class="link-row"><span class="mono-sq">N</span><span>New Loan Submission Form</span></div>
+              <div class="link-row"><span class="mono-sq">O</span><span>Office Access Request Form</span></div>
+              <div class="link-row"><span class="mono-sq">T</span><span>Team Support Form</span></div>
+              <div style="font-size:11.5px;color:var(--fg-subtle);margin-top:4px;">Top 4 daily forms promoted to Quick Actions above</div>
+            </div>
+
+            <div class="link-card">
+              <h4>Logins &amp; tools</h4>
+              <div class="link-row"><span class="mono-sq">A</span><span>ARIVE Login</span></div>
+              <div class="link-row"><span class="mono-sq">A</span><span>Advantage Credit Login</span></div>
+              <div class="link-row"><span class="mono-sq">F</span><span>Fannie Mae Income Calculator</span></div>
+              <div class="link-row" style="background:var(--bg-subtle);border:1px solid var(--border);display:grid;gap:7px;padding:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:8px;"><span class="mono-sq">E</span><b>Email Signature</b></div>
+                  <button type="button" class="btn btn--sm btn--pri" id="hb-copy-sig">Copy</button>
+                </div>
+                <div class="sig-metrics" style="margin-top:0;">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;">
+                    <span><b>Admin Metrics:</b> ${HB.sigCopies} copies (30d)</span>
+                    <span style="color:var(--success);font-weight:700;">${HB.sigAdoptedPct}% staff</span>
+                  </div>
+                  <div class="meter"><i style="width:${HB.sigAdoptedPct}%"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="link-card">
+              <h4>Guidelines &amp; handbooks</h4>
+              <div class="link-row"><span class="mono-sq">F</span><span>Fannie Mae Selling Guide</span></div>
+              <div class="link-row"><span class="mono-sq">F</span><span>FHA Handbooks &amp; FAQs</span></div>
+              <div class="link-row"><span class="mono-sq">F</span><span>Freddie Mac Seller Guide</span></div>
+              <div class="link-row"><span class="mono-sq">U</span><span>USDA Eligibility Map</span></div>
+              <div class="link-row"><span class="mono-sq">V</span><span>VA Lenders Handbook</span></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="hb-chat">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:14.5px;">Team chat</b><span style="color:var(--fg-subtle);">›</span></div>
+          <div style="border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px;color:var(--fg-subtle);min-height:56px;">Share a message, photo, or link…</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:8px;font-size:11.5px;color:var(--fg-muted);"><span>Photo</span><span>Link</span><span>Kudos</span></div>
+            <button type="button" class="btn btn--sm btn--pri">Post</button>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span class="chip" style="background:var(--accent);color:#fff;border-color:var(--accent);">All</span>
+            <span class="chip">Chat</span><span class="chip">Kudos</span><span class="chip">Announcements</span>
+          </div>
+          <div style="padding:10px;border-radius:11px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12px;line-height:1.45;">
+            <b>Sample Kudos</b> · 12:20 PM<div style="color:var(--fg-muted);margin-top:3px;">Shoutout to the team for a smooth December close week!</div>
+          </div>
+        </aside>
+      </div>`;
+  }
+
+  function openReferModal() {
+    const isBm = HB.role === "bm";
+    const teamName = isBm ? "Harbor Branch Team" : "Summit Home Lending";
+    const pathName = isBm ? "Branch Manager Onboarding Path (Harbor)" : "Self-Gen Onboarding Path";
+    const dom = isBm ? "@harborbranch.example" : "@summithl.example";
+    const tokenUrl = `https://myeaseos.com/apply?ref=${isBm ? "hb_9k4m2p8x" : "sg_7v2q9n4c"}`;
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd">
+        <div>
+          <h3 style="margin:0;font-size:16.5px;">Refer or Onboard Someone</h3>
+          <small style="color:var(--fg-muted);">Auto-routes cleanly — zero clutter, exact upline/downline tracking</small>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" data-m-close>✕</button>
+      </div>
+      <div class="modal__bd">
+        <div class="callout-domain">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <b>Auto-Routing Active (${isBm ? "Branch Manager" : "Self-Gen LO"})</b>
+            <span class="chip chip--domain">🌐 ${esc(dom)}</span>
+          </div>
+          <div style="font-size:12.5px;">
+            <b>Referrer:</b> Jordan Mercer (auto-locked from your login) · <b>Path:</b> ${esc(pathName)} · <b>Team:</b> ${esc(teamName)}
+          </div>
+        </div>
+
+        <div style="padding:12px 14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);display:grid;gap:8px;">
+          <div style="font-size:12.5px;font-weight:700;">Prefer sending a public link? Share your personal referral link:</div>
+          <div style="display:flex;gap:8px;">
+            <input class="inp mono" style="font-size:12px;" readonly value="${tokenUrl}" />
+            <button type="button" class="btn btn--mint btn--sm" id="copy-ref-link" style="white-space:nowrap;">🔗 Copy link</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--fg-muted);">🔒 <b>Privacy-safe:</b> Shows ONLY "Referred by Jordan Mercer" on the public form — never exposes our company roster, while automatically tagging <b>${esc(teamName)}</b> &amp; <b>${esc(pathName)}</b>!</div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:grid;gap:10px;">
+          <b style="font-size:13px;">Or submit their details right now:</b>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">First name</label><input class="inp" placeholder="Taylor" /></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">Last name</label><input class="inp" placeholder="Keller" /></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">Email</label><input class="inp" placeholder="taylor@example.test" /></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">Mobile phone</label><input class="inp" placeholder="(555) 010-2480" /></div>
+          </div>
+          <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">NMLS # (optional)</label><input class="inp" placeholder="1984201" /></div>
+        </div>
+      </div>
+      <div class="modal__ft">
+        <button type="button" class="btn btn--ghost btn--sm" data-m-close>Cancel</button>
+        <button type="button" class="btn btn--pri" id="submit-ref-form">Submit into ${isBm ? "Harbor Branch" : "Self-Gen"} Path →</button>
+      </div>
+    </div>`;
+  }
+
+  $("#hb-role-seg").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hb-role]"); if (!b) return;
+    HB.role = b.dataset.hbRole;
+    $$("#hb-role-seg button").forEach((x) => x.classList.toggle("is-on", x === b));
+    renderHomeBase();
+  });
+  $("#scr-homebase").addEventListener("click", (e) => {
+    if (e.target.id === "hb-res-pill" || e.target.id === "hb-toggle-menu") { HB.menuOpen = !HB.menuOpen; renderHomeBase(); return; }
+    if (e.target.id === "hb-close-menu") { HB.menuOpen = false; renderHomeBase(); return; }
+    const qa = e.target.closest("[data-hb-act]");
+    if (qa) {
+      if (qa.dataset.hbAct === "refer") { openReferModal(); return; }
+      toast(`Opens ${qa.textContent.trim().slice(0, 28)} form`); return;
+    }
+    if (e.target.id === "hb-copy-sig") {
+      HB.sigCopies++; HB.sigAdoptedPct = Math.min(99, HB.sigAdoptedPct + 1);
+      renderHomeBase(); toast("Signature copied! Copy event logged to admin metrics.");
+    }
+  });
+
+  // ========================================================================
+  // TAB 3: RAY & SERENA — UNIFIED QUO LINES, LICENSING QUEUE, ONBOARDING QUEUE
+  // ========================================================================
+  const Q = {
+    sub: "licensing",
+    licSel: "t1",
+    obTab: "mine",
+    senderMode: "own",
+    bellOpen: false,
+    threads: [
+      { id:"t1", who:"Devon Carter", state:"TX · FL", nmls:"1842910", unread:true, line:"Ray's line", time:"4m ago",
+        msgs:[
+          { dir:"out", line:"Ray's line", at:"11:02 AM", text:"Hi Devon — Texas asked for your updated employment history on NMLS. Can you upload that today so we can clear the deficiency?" },
+          { dir:"in", line:"Ray's line", at:"11:18 AM", text:"Just uploaded it in NMLS! Let me know if they need anything else for FL too." }
+        ] },
+      { id:"t2", who:"Priya Nair", state:"CA (DFPI)", nmls:"2019442", unread:true, line:"Ray's line", time:"27m ago",
+        msgs:[
+          { dir:"out", line:"Ray's line", at:"10:15 AM", text:"Hey Priya, your CA sponsorship is ready — please accept the sponsorship request in NMLS when you get a minute." },
+          { dir:"in", line:"Ray's line", at:"10:55 AM", text:"Accepted! How long until Five9 turns on for California?" }
+        ] },
+      { id:"t3", who:"Lucas Morales", state:"MI", nmls:"2140088", unread:false, line:"Ray's line", time:"Yesterday",
+        msgs:[
+          { dir:"out", line:"Ray's line", at:"Yesterday", text:"Michigan renewal is filed and approved — you're all set for 2027!" },
+          { dir:"in", line:"Ray's line", at:"Yesterday", text:"Awesome, thank you Ray!" }
+        ] },
+    ],
+    staffLines: [
+      { id:"u1", name:"Ray (Licensing)", role:"Licensing & Onboarding", apps:"Licensing, Onboarding", line:"(248) 555-0142", own:true },
+      { id:"u2", name:"Serena (Onboarding)", role:"Onboarding & IT", apps:"Onboarding, IT", line:"(248) 555-0148", own:true },
+      { id:"u3", name:"Jared (Recruiting)", role:"Recruiting", apps:"Recruiting, Interviews", line:"(248) 555-0119", own:true },
+      { id:"u4", name:"Eric (Growth Coach)", role:"Retention Coach", apps:"Retention, Growth OS", line:"(248) 555-0131", own:true },
+      { id:"u5", name:"New Coordinator", role:"Onboarding", apps:"Onboarding (Main fallback)", line:"Main Company Line (fallback)", own:false },
+    ]
+  };
+
+  function renderQuo() {
+    const unreadCnt = Q.threads.filter((t) => t.unread).length;
+    $("#quo-bell-cnt").textContent = String(unreadCnt + 1);
+
+    const bellHtml = Q.bellOpen ? `<div class="card" style="padding:14px 16px;border-color:var(--accent);animation:mo-rise .16s var(--ease-out) both;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b style="font-size:13.5px;">🔔 Instant Reply Alerts (Bell + Email Preview)</b>
+        <button type="button" class="btn btn--ghost btn--sm" id="quo-bell-close">Close</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="display:grid;gap:7px;">
+          <small style="font-weight:700;color:var(--fg-subtle);text-transform:uppercase;">In-Portal Bell (1-click jump)</small>
+          <div style="padding:9px 11px;border-radius:10px;background:var(--info-bg);border:1px solid var(--info-border);font-size:12.5px;">
+            <b>Devon Carter replied on Ray's line</b> · 4m ago<div style="color:var(--fg-muted);margin-top:2px;">“Just uploaded it in NMLS! Let me know…”</div>
+          </div>
+          <div style="padding:9px 11px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12.5px;">
+            <b>Priya Nair replied on Ray's line</b> · 27m ago<div style="color:var(--fg-muted);margin-top:2px;">“Accepted! How long until Five9 turns on…”</div>
+          </div>
+        </div>
+        <div style="padding:11px 13px;border-radius:11px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12px;display:grid;gap:6px;">
+          <small style="font-weight:700;color:var(--fg-subtle);text-transform:uppercase;">Branded Email Alert (Throttled · Configurable)</small>
+          <div><b>Subject:</b> Reply from Devon Carter (Licensing · TX/FL)</div>
+          <div style="padding:8px 10px;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 7px 7px 0;">“Just uploaded it in NMLS! Let me know if they need anything else for FL too.”</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+            <span class="chip chip--ok">Open &amp; Reply in Ease OS →</span>
+            <span style="font-size:11px;color:var(--fg-subtle);">Setting: Instant / Away / Off</span>
+          </div>
+        </div>
+      </div>
+    </div>` : "";
+
+    let body = "";
+    if (Q.sub === "licensing") {
+      const cur = Q.threads.find((t) => t.id === Q.licSel) || Q.threads[0];
+      body = `<section class="card split-2">
+        <div class="msg-list">
+          <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+            <b style="font-size:13.5px;">Licensing Needs Reply (${unreadCnt})</b>
+            <span class="chip chip--ok">Ray's line</span>
+          </div>
+          ${Q.threads.map((t) => `<div class="msg-row${t.id === cur.id ? " is-on" : ""}" data-q-thr="${t.id}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <b style="font-size:13.5px;">${t.unread ? '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#dc2626;margin-right:6px;"></span>' : ""}${esc(t.who)}</b>
+              <span style="font-size:11.5px;color:var(--fg-subtle);">${t.time}</span>
+            </div>
+            <div style="font-size:12px;color:var(--fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.msgs[t.msgs.length - 1].text)}</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="chip" style="font-size:10.5px;">${esc(t.state)}</span>
+              <span class="chip chip--ok" style="font-size:10.5px;">Routed to Licensing (not Onboarding!)</span>
+            </div>
+          </div>`).join("")}
+        </div>
+        <div class="chat-pane">
+          <div class="chat-head">
+            <div>
+              <b style="font-size:15px;">${esc(cur.who)}</b> <span class="chip">${esc(cur.state)}</span> <span class="mono" style="font-size:11.5px;color:var(--fg-subtle);">NMLS #${cur.nmls}</span>
+              <div style="font-size:12px;color:var(--fg-muted);margin-top:2px;">TCPA / STOP checked · Bound to Licensing Desk on Ray's Quo line</div>
+            </div>
+            <button type="button" class="btn btn--sm${cur.unread ? " btn--mint" : ""}" id="q-mark-handled">${cur.unread ? "✓ Mark handled" : "Handled"}</button>
+          </div>
+          <div class="chat-body">
+            ${cur.msgs.map((m) => `<div class="bubble bubble--${m.dir}">
+              <div>${esc(m.text)}</div>
+              <div class="bubble__meta">${m.dir === "out" ? `Sent via ${esc(m.line)}` : `Reply to ${esc(m.line)}`} · ${m.at}</div>
+            </div>`).join("")}
+          </div>
+          <div class="chat-compose">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="line-pill ${Q.senderMode === "own" ? "line-pill--own" : ""}">Sending from: <b>${Q.senderMode === "own" ? "Ray's Quo line ((248) 555-0142)" : "Main Company Line (last-sender tracked)"}</b></span>
+                <button type="button" class="btn btn--ghost btn--sm" id="q-toggle-line">Switch to ${Q.senderMode === "own" ? "Main line" : "Ray's line"}</button>
+              </div>
+              <span style="font-size:11.5px;color:var(--fg-subtle);">Automated portal reminders always use Main line</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input class="inp" id="q-reply-in" placeholder="Text ${esc(cur.who)} from ${Q.senderMode === "own" ? "Ray's line" : "Main line"}…" />
+              <button type="button" class="btn btn--pri" id="q-send-btn">Send text</button>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    } else if (Q.sub === "onboarding") {
+      const obItems = [
+        { who:"Taylor Keller", bucket:"mine", line:"Serena's line", msg:"Thanks Serena! Just signed the offer letter and uploaded my driver's license.", time:"6m ago", stage:"Background & Docs" },
+        { who:"Riley Gomez", bucket:"mine", line:"Main line (you texted last)", msg:"Got it — I'll finish the W-4 right after lunch.", time:"19m ago", stage:"Paperwork" },
+        { who:"Jordan Park", bucket:"main", line:"Main line (automated reminder)", msg:"Quick question: what start date should I put on my transfer form?", time:"32m ago", stage:"Onboarding Initiated" },
+        { who:"Devon Carter", bucket:"team", line:"Ray's line (Onboarding)", msg:"Ray, my NMLS transfer cleared this morning.", time:"1h ago", stage:"Licensing" },
+      ];
+      const shown = obItems.filter((x) => Q.obTab === "team" || x.bucket === Q.obTab);
+      body = `<section class="card">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div class="seg">
+            <button type="button" class="${Q.obTab === "mine" ? "is-on" : ""}" data-ob-tab="mine">My Replies (2)</button>
+            <button type="button" class="${Q.obTab === "main" ? "is-on" : ""}" data-ob-tab="main">Main / Unassigned (1)</button>
+            <button type="button" class="${Q.obTab === "team" ? "is-on" : ""}" data-ob-tab="team">All Team Coverage (4)</button>
+          </div>
+          <span class="chip chip--info">Zero clutter · OOO coverage stays 1 click away</span>
+        </div>
+        <div>
+          ${shown.map((x) => `<div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div style="display:grid;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <b>${esc(x.who)}</b>
+                <span class="chip">${esc(x.stage)}</span>
+                <span class="chip ${x.line.includes("Main") ? "chip--warn" : "chip--ok"}">${esc(x.line)}</span>
+                <span style="font-size:12px;color:var(--fg-subtle);">${x.time}</span>
+              </div>
+              <div style="font-size:13.5px;">“${esc(x.msg)}”</div>
+            </div>
+            <button type="button" class="btn btn--sm btn--pri" data-ob-reply="${esc(x.who)}">Open &amp; Reply</button>
+          </div>`).join("")}
+        </div>
+      </section>`;
+    } else {
+      body = `<section class="card">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <b style="font-size:15px;">Users &amp; Access — Centralized Quo Phone Lines</b>
+            <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">Reads &amp; writes the exact existing <code>Phone &amp; texting (Quo)</code> table — zero disruption to Recruiting, Interviews, Retention, or IT.</div>
+          </div>
+          <span class="chip chip--ok">Single source of truth · All Ease OS apps</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Staff member</th><th>Active texting apps</th><th>Assigned Quo line (calls + texts)</th><th>Action</th></tr></thead>
+          <tbody>
+            ${Q.staffLines.map((u) => `<tr>
+              <td><b>${esc(u.name)}</b><div style="font-size:12px;color:var(--fg-muted);">${esc(u.role)}</div></td>
+              <td>${esc(u.apps)}</td>
+              <td><span class="chip ${u.own ? "chip--ok" : "chip--warn"}">${esc(u.line)}</span></td>
+              <td><button type="button" class="btn btn--sm" data-assign-quo="${u.id}">${u.own ? "Change line" : "Assign Quo line"}</button></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </section>`;
+    }
+
+    $("#quo-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="margin:0;font-size:23px;letter-spacing:-.025em;">Unified Quo Texting, Queues &amp; Reply Alerts</h1>
+          <p style="margin:3px 0 0;font-size:13.5px;color:var(--fg-muted);">Automated texts stay on Main Company Line · Ray &amp; Serena default to their own Quo lines · Replies never cross-contaminate queues.</p>
+        </div>
+        <div class="seg">
+          <button type="button" class="${Q.sub === "licensing" ? "is-on" : ""}" data-q-sub="licensing">Licensing Queue (Ray)</button>
+          <button type="button" class="${Q.sub === "onboarding" ? "is-on" : ""}" data-q-sub="onboarding">Onboarding Queue (Serena)</button>
+          <button type="button" class="${Q.sub === "central" ? "is-on" : ""}" data-q-sub="central">Users &amp; Access (Central Quo)</button>
+        </div>
+      </div>
+      ${bellHtml}
+      ${body}`;
+  }
+
+  $("#quo-bell-btn").addEventListener("click", () => { Q.bellOpen = !Q.bellOpen; renderQuo(); });
+  $("#scr-quo").addEventListener("click", (e) => {
+    const sub = e.target.closest("[data-q-sub]"); if (sub) { Q.sub = sub.dataset.qSub; renderQuo(); return; }
+    const thr = e.target.closest("[data-q-thr]"); if (thr) { Q.licSel = thr.dataset.qThr; renderQuo(); return; }
+    const obt = e.target.closest("[data-ob-tab]"); if (obt) { Q.obTab = obt.dataset.obTab; renderQuo(); return; }
+    if (e.target.id === "quo-bell-close") { Q.bellOpen = false; renderQuo(); return; }
+    if (e.target.id === "q-toggle-line") { Q.senderMode = Q.senderMode === "own" ? "main" : "own"; renderQuo(); return; }
+    if (e.target.id === "q-mark-handled") {
+      const cur = Q.threads.find((t) => t.id === Q.licSel);
+      if (cur) { cur.unread = !cur.unread; renderQuo(); toast(cur.unread ? "Marked unread" : `Marked ${cur.who} handled`); }
+      return;
+    }
+    if (e.target.id === "q-send-btn") {
+      const inp = $("#q-reply-in"); const txt = (inp?.value || "").trim(); if (!txt) return;
+      const cur = Q.threads.find((t) => t.id === Q.licSel);
+      cur.msgs.push({ dir:"out", line: Q.senderMode === "own" ? "Ray's line" : "Main line", at:"Just now", text:txt });
+      cur.unread = false; renderQuo(); toast(`Text sent via ${Q.senderMode === "own" ? "Ray's Quo line" : "Main line"}!`); return;
+    }
+    const obr = e.target.closest("[data-ob-reply]"); if (obr) { toast(`Opens ${obr.dataset.obReply}'s Onboarding case composer`); return; }
+    const asq = e.target.closest("[data-assign-quo]");
+    if (asq) {
+      const u = Q.staffLines.find((x) => x.id === asq.dataset.assignQuo);
+      if (u && !u.own) { u.own = true; u.line = "(248) 555-0194"; u.apps = "Onboarding, IT"; renderQuo(); toast(`Assigned Quo line to ${u.name} (synced to Phones & texting).`); }
+      else toast(`Opens Quo line picker for ${u?.name}`);
+    }
+  });
+
+  // ========================================================================
+  // TAB 4: ONBOARDING PARTNER DOMAIN SYMBOL & PRIVACY-SAFE REFERRER LINKING
+  // ========================================================================
+  const D = {
+    selected: "c2",
+    intakeMode: "public_plain",
+    cases: [
+      { id:"c1", name:"Taylor Keller", num:"EM-2026-9041", stage:"Joining Later", branch:"Ease Mortgage", team:"Summit Home Lending", domain:"summithl.example", referrer:"Jordan Mercer", refEmail:"jmercer@summithl.example", refMatched:true, mismatch:false, typoSuggestion:null },
+      { id:"c2", name:"Casey Vance", num:"EM-2026-9044", stage:"Joining Later", branch:"Ease Mortgage", team:"", domain:"", suggestedTeam:"Summit Home Lending", suggestedDomain:"summithl.example", referrer:"Jordan Mecer", refEmail:"jmercer@summithl.example", refMatched:false, mismatch:true, typoSuggestion:"Jordan Mercer (Summit Home Lending)" },
+      { id:"c3", name:"Morgan Lee", num:"EM-2026-9038", stage:"Background & Docs", branch:"Ease Mortgage", team:"Ease Mortgage Core", domain:"", referrer:"Alex Rivera", refEmail:"arivera@easemortgage.example", refMatched:true, mismatch:false, typoSuggestion:null },
+    ]
+  };
+
+  function renderDomains() {
+    const cur = D.cases.find((c) => c.id === D.selected) || D.cases[0];
+
+    const cardHtml = (c) => `
+      <article class="kcard${c.id === cur.id ? " is-on" : ""}" data-d-case="${c.id}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <b style="font-size:14.5px;">${esc(c.name)}</b>
+            <div class="mono" style="font-size:11px;color:var(--fg-subtle);">${esc(c.num)}</div>
+          </div>
+          <span class="chip">${esc(c.stage)}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="chip">${c.team ? `Team: ${esc(c.team)}` : "Team: Not set"}</span>
+          ${c.domain ? `<span class="chip chip--domain" title="Approved partner tenant domain — create @easemortgage alias + flip Primary to @${esc(c.domain)}">🌐 @${esc(c.domain)}</span>` : ""}
+          ${c.mismatch ? `<span class="chip chip--warn" title="Referrer maps to ${esc(c.suggestedTeam)} (@${esc(c.suggestedDomain)})">⚠ @${esc(c.suggestedDomain)}? (${esc(c.suggestedTeam)} · via Referrer)</span>` : ""}
+        </div>
+        <div style="font-size:12px;color:var(--fg-muted);">
+          Referrer: <b>${esc(c.referrer)}</b> ${c.refMatched ? `<span style="color:var(--success);font-weight:700;">✓ Roster linked</span>` : `<span style="color:var(--warning);font-weight:700;">· Needs 1-click roster match</span>`}
+        </div>
+      </article>`;
+
+    $("#dom-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="chip chip--domain">Auto-synced from Partner Bills (/partner-bills) · Zero double entry</span>
+          <h1 style="margin:6px 0 0;font-size:23px;letter-spacing:-.025em;">Onboarding Partner Domain Badges &amp; Referrer Guardrails</h1>
+          <p style="margin:3px 0 0;font-size:13.5px;color:var(--fg-muted);">Click <b>Casey Vance</b> (mirrors a blank/wrong Team with a partner Referrer) and try the 1-click fix — Serena can never miss an alias/primary flip again.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start;">
+        <div class="kcol">
+          <div class="kcol__h"><span>Self-Gen Onboarding Cards</span><span class="chip">${D.cases.length}</span></div>
+          ${D.cases.map(cardHtml).join("")}
+        </div>
+
+        <div style="display:grid;gap:16px;">
+          <section class="card" style="padding:20px 22px;display:grid;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin:0;font-size:20px;">${esc(cur.name)}</h2>
+                <div style="font-size:12.5px;color:var(--fg-muted);margin-top:3px;">Self-Gen · Branch: ${esc(cur.branch)} · Team: <b>${esc(cur.team || "Not set")}</b> · Referrer: <b>${esc(cur.referrer)}</b></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${cur.domain ? `<span class="chip chip--domain">🌐 @${esc(cur.domain)} · Primary + Ease alias</span>` : ""}
+                ${cur.mismatch ? `<span class="chip chip--warn">⚠ Partner team mismatch</span>` : ""}
+              </div>
+            </div>
+
+            ${cur.mismatch ? `<div class="callout-warn">
+              <div>
+                <b>⚠ Possible Partner Domain Missed (${esc(cur.suggestedTeam)} · @${esc(cur.suggestedDomain)})</b>
+                <div style="font-size:12.5px;margin-top:2px;">This case has <b>${cur.team ? `Team: ${esc(cur.team)}` : "no Team set"}</b>, but Referrer <b>${esc(cur.referrer)}</b> (${esc(cur.refEmail)}) maps to <b>${esc(cur.suggestedTeam)}</b> in Partner Bills.</div>
+              </div>
+              <div style="display:flex;gap:7px;">
+                <button type="button" class="btn btn--pri btn--sm" id="d-apply-team">Switch Team to ${esc(cur.suggestedTeam)}</button>
+                <button type="button" class="btn btn--sm" id="d-dismiss-mismatch">Keep Ease only</button>
+              </div>
+            </div>` : ""}
+
+            ${cur.typoSuggestion && !cur.refMatched ? `<div style="padding:11px 14px;border-radius:11px;background:var(--info-bg);border:1px solid var(--info-border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;">
+              <div><b>Referrer Roster Match:</b> Public form typed “${esc(cur.referrer)}” — link to <b>${esc(cur.typoSuggestion)}</b> for upline/downline tracking?</div>
+              <button type="button" class="btn btn--sm btn--pri" id="d-confirm-ref">✓ Link to Roster</button>
+            </div>` : ""}
+
+            ${cur.domain ? `<div class="callout-domain">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:17px;">🌐</span>
+                <b>Email Provisioning Action for Serena — Approved Partner Tenant Domain (@${esc(cur.domain)})</b>
+              </div>
+              <ol style="margin:4px 0 0 18px;padding:0;display:grid;gap:4px;font-size:12.5px;">
+                <li>Create their standard <b>@easemortgage.example</b> mailbox/alias (so Ease OS &amp; internal tools bind cleanly).</li>
+                <li>Add their <b>@${esc(cur.domain)}</b> alias and <b>flip @${esc(cur.domain)} to Primary</b> in Microsoft 365.</li>
+              </ol>
+              <div style="font-size:11.5px;opacity:.82;">Pulled automatically from Partner Bills (<code>${esc(cur.domain)} → ${esc(cur.team)}</code>) — no manual list to maintain.</div>
+            </div>` : `<div style="padding:12px 14px;border-radius:11px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12.5px;color:var(--fg-muted);">Standard Ease Mortgage email provisioning (<code>@easemortgage.example</code>). No partner tenant domain mapped for this team.</div>`}
+          </section>
+
+          <section class="card" style="padding:18px 22px;display:grid;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <b style="font-size:14.5px;">Privacy-Safe Referrer Entry Modes (Zero Directory Exposure!)</b>
+              <div class="seg">
+                <button type="button" class="${D.intakeMode === "public_plain" ? "is-on" : ""}" data-d-imode="public_plain">Public Form (Plain)</button>
+                <button type="button" class="${D.intakeMode === "public_token" ? "is-on" : ""}" data-d-imode="public_token">Personal Link (?ref=)</button>
+                <button type="button" class="${D.intakeMode === "internal" ? "is-on" : ""}" data-d-imode="internal">Internal Staff Picker</button>
+              </div>
+            </div>
+            ${D.intakeMode === "public_plain" ? `<div style="display:grid;gap:8px;font-size:13px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">Who referred you?</label><input class="inp" value="Jordan Mecer" readonly /></div>
+                <div><label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:4px;">Their email (optional)</label><input class="inp" placeholder="Optional" readonly /></div>
+              </div>
+              <div style="font-size:12px;color:var(--fg-muted);">🔒 <b>Zero employee dropdown on public form.</b> After submit, the server privately matches against the active Roster (exact match auto-links; close typo like “Jordan Mecer” raises the 1-click confirmation chip above for Serena; outside referrers save as plain text).</div>
+            </div>` : D.intakeMode === "public_token" ? `<div style="display:grid;gap:8px;font-size:13px;">
+              <div style="padding:10px 13px;border-radius:10px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success-fg);font-size:12.5px;">
+                <b>Referred by Jordan Mercer</b> · Summit Home Lending <span style="opacity:.8;">(pre-filled from personal link <code>?ref=sg_7v2q9n4c</code> — zero other company names exposed!)</span>
+              </div>
+              <div style="font-size:12px;color:var(--fg-muted);">Automatically attaches <code>referrerEmployeeId</code>, Team <b>Summit Home Lending</b>, Self-Gen path, and the <b>🌐 @summithl.example</b> provisioning badge with zero typing errors.</div>
+            </div>` : `<div style="display:grid;gap:8px;font-size:13px;">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select class="inp" style="flex:1;"><option>Jordan Mercer — Summit Home Lending (@summithl.example)</option><option>Alex Rivera — Ease Mortgage Core</option><option>+ Outside person (type name &amp; email manually)</option></select>
+                <span class="chip chip--domain">Auto-suggests Team: Summit Home Lending</span>
+              </div>
+              <div style="font-size:12px;color:var(--fg-muted);">Authenticated internal staff get instant Roster autocomplete + 1-click outside-person fallback + immediate Team suggestion right beside the Team picker.</div>
+            </div>`}
+          </section>
+        </div>
+      </div>`;
+  }
+
+  $("#scr-domains").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-d-case]"); if (c) { D.selected = c.dataset.dCase; renderDomains(); return; }
+    const im = e.target.closest("[data-d-imode]"); if (im) { D.intakeMode = im.dataset.dImode; renderDomains(); return; }
+    if (e.target.id === "d-apply-team") {
+      const cur = D.cases.find((x) => x.id === D.selected);
+      cur.team = cur.suggestedTeam; cur.domain = cur.suggestedDomain; cur.mismatch = false;
+      renderDomains(); toast(`Updated ${cur.name} → Team: ${cur.team} + 🌐 @${cur.domain} badge!`); return;
+    }
+    if (e.target.id === "d-dismiss-mismatch") {
+      const cur = D.cases.find((x) => x.id === D.selected);
+      cur.mismatch = false; renderDomains(); toast("Dismissed mismatch — kept Ease Mortgage."); return;
+    }
+    if (e.target.id === "d-confirm-ref") {
+      const cur = D.cases.find((x) => x.id === D.selected);
+      cur.referrer = "Jordan Mercer"; cur.refMatched = true; cur.typoSuggestion = null;
+      renderDomains(); toast("Linked referrer to Jordan Mercer on Roster (upline/downline tracked)!");
+    }
+  });
+
+  // Global modal close & actions
+  $("#modal-root").addEventListener("click", (e) => {
+    if (e.target.id === "modal-root" || e.target.closest("[data-m-close]")) { $("#modal-root").hidden = true; return; }
+    if (e.target.id === "me-send") { $("#modal-root").hidden = true; G.sel.clear(); renderGrowth(); toast("Mass email queued via your Outlook mailbox!"); return; }
+    if (e.target.id === "copy-ref-link") { toast("Copied personal referral link (privacy-safe token)!"); return; }
+    if (e.target.id === "submit-ref-form") { $("#modal-root").hidden = true; toast("Referral submitted into your auto-routed Onboarding path!"); }
+  });
+
+  renderGrowth(); renderHomeBase(); renderQuo(); renderDomains();
+})();
+</script>
+</body>
+</html>
