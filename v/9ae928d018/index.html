@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Ease OS — PR #5 Partner Branch Recruiting Mock-up (v1 · Made-up Data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #eceff6;
+  --bg-subtle: #f5f7fb;
+  --surface: #ffffff;
+  --surface-hover: #f2f5fb;
+  --fg: #151b35;
+  --fg-muted: #58627d;
+  --fg-subtle: #7c869f;
+  --border: #dfe4ef;
+  --border-strong: #c8d0e2;
+  --accent: #2F3C89;
+  --accent-600: #232f73;
+  --accent-50: #eef2fc;
+  --blue: #2456d6;
+  --navy: #1b2560;
+  --mint: #149e66;
+  --success: #11743f;
+  --success-bg: #e4f6ec;
+  --success-border: #b6e6cc;
+  --success-fg: #0e6235;
+  --warning: #b45309;
+  --warning-bg: #fef4df;
+  --warning-border: #f4d394;
+  --warning-fg: #8c4804;
+  --danger: #b42318;
+  --danger-bg: #feeceb;
+  --danger-border: #fbc5c0;
+  --danger-fg: #912018;
+  --info-bg: #e8effd;
+  --info-border: #c2d4fb;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.05), 0 4px 12px -4px rgba(16,24,40,.06);
+  --shadow-md: 0 12px 28px -10px rgba(16,24,40,.14), 0 2px 6px -2px rgba(16,24,40,.05);
+  --shadow-lg: 0 24px 50px -14px rgba(16,24,40,.24);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+:root[data-theme="dark"] {
+  --bg: #0d1120; --bg-subtle: #141a2e; --surface: #1a2138; --surface-hover: #222b47;
+  --fg: #eef1f8; --fg-muted: #9fa9c2; --fg-subtle: #7a85a1;
+  --border: #2a3350; --border-strong: #3b466b;
+  --accent: #6c80eb; --accent-600: #5568d6; --accent-50: #202952; --blue: #4673f2;
+  --success-bg: #122d20; --success-border: #1d573d; --success-fg: #7ce2b1;
+  --warning-bg: #2e210b; --warning-border: #634410; --warning-fg: #f8ca74;
+  --danger-bg: #311518; --danger-border: #6b242b; --danger-fg: #fca5a5;
+  --info-bg: #1a2548; --info-border: #324482;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+.mono { font-family: var(--mono); }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+
+/* Top Mock-up Switcher */
+.mock-bar {
+  position: sticky; top: 0; z-index: 95; height: 44px; padding: 0 14px;
+  background: #14192b; color: #eef1f8; border-bottom: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; gap: 10px; overflow-x: auto;
+}
+.mock-badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(150,215,168,.18); color: #96D7A8; white-space: nowrap; }
+.mock-tabs { display: flex; gap: 4px; }
+.mock-tab { border: 0; background: transparent; color: rgba(238,241,248,.72); padding: 5px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: all .14s; }
+.mock-tab:hover { color: #fff; background: rgba(255,255,255,.08); }
+.mock-tab.is-on { background: #2F3C89; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.mock-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.mock-chip { font-size: 11px; font-weight: 600; color: #ffd68a; background: rgba(255,214,138,.12); border: 1px solid rgba(255,214,138,.25); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.mock-theme { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff; border-radius: 7px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; }
+
+/* Shared Ease OS Shell */
+.app-shell { display: grid; grid-template-columns: 200px minmax(0,1fr); min-height: calc(100vh - 44px); }
+@media (max-width: 980px) { .app-shell { grid-template-columns: 1fr; } .side-rail { display: none; } }
+.side-rail {
+  background: var(--surface); border-right: 1px solid var(--border); padding: 14px 10px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.ease-logo { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.04em; color: #2F3C89; font-style: italic; margin-bottom: 10px; }
+:root[data-theme="dark"] .ease-logo { color: #a1b3ff; }
+.ease-logo i { color: #67c98a; font-style: italic; margin-left: 2px; }
+.nav-it { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--fg-muted); }
+.nav-it.is-on { background: var(--accent-50); color: var(--accent); font-weight: 650; }
+.nav-it .cnt { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--fg-muted); }
+.main-col { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  position: sticky; top: 44px; z-index: 30; min-height: 54px; padding: 0 22px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.sp { flex: 1; }
+.acct { display: inline-flex; align-items: center; gap: 8px; padding: 3px 11px 3px 4px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; }
+.av { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: 11px; font-weight: 750; flex: none; }
+.page { padding: 20px 24px 56px; max-width: 1340px; width: 100%; margin: 0 auto; display: grid; gap: 16px; align-content: start; }
+
+/* Shared Controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg); min-height: 34px; transition: all .14s; }
+.btn:hover { background: var(--surface-hover); border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); }
+.btn--pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn--pri:hover { background: var(--accent-600); }
+.btn--blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--blue:hover { background: #1d44b8; }
+.btn--mint { background: var(--mint); border-color: var(--mint); color: #fff; }
+.btn--mint:hover { background: #108555; }
+.btn--ghost { border-color: transparent; background: transparent; color: var(--fg-muted); }
+.btn--ghost:hover { background: var(--bg-subtle); color: var(--fg); }
+.btn--sm { font-size: 12px; padding: 4px 10px; min-height: 29px; border-radius: 7px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--fg-muted); }
+.chip--ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success-fg); }
+.chip--warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-fg); }
+.chip--bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
+.chip--info { background: var(--info-bg); border-color: var(--info-border); color: var(--blue); }
+.chip--domain { background: linear-gradient(135deg, #eef2ff, #e7f8ef); border: 1px solid #b5c6f7; color: #1e337f; font-weight: 700; }
+:root[data-theme="dark"] .chip--domain { background: #1c274d; border-color: #3a4f96; color: #b7c8ff; }
+.chip--lock { background: #182147; border-color: #2d3c7a; color: #d8e2ff; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.seg { display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; border-radius: 7px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--fg-muted); transition: all .14s; }
+.seg button.is-on { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
+.sw { position: relative; width: 38px; height: 22px; border-radius: 999px; border: 0; background: var(--border-strong); padding: 0; transition: background .16s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.22); transition: transform .16s; }
+.sw.is-on { background: var(--mint); }
+.sw.is-on::after { transform: translateX(16px); }
+.inp { width: 100%; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-subtle); padding: 8px 11px; font-size: 13px; outline: none; }
+.inp:focus { border-color: var(--accent); background: var(--surface); }
+
+/* Hero & KPIs */
+.hero {
+  background: linear-gradient(135deg, #1b2560, #2f3c89 65%, #234c6e);
+  color: #fff; border-radius: 18px; padding: 20px 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+.hero h1 { margin: 4px 0 0; font-size: 22px; letter-spacing: -.02em; }
+.hero p { margin: 4px 0 0; font-size: 13px; opacity: .86; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); display: grid; gap: 3px; }
+.kpi small { font-size: 12px; color: var(--fg-muted); font-weight: 600; }
+.kpi b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+/* Pods Grid & Readiness Card */
+.pods-split { display: grid; grid-template-columns: 340px minmax(0,1fr); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .pods-split { grid-template-columns: 1fr; } }
+.pod-tile {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  display: grid; gap: 8px; cursor: pointer; box-shadow: var(--shadow-sm); transition: all .14s;
+}
+.pod-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.pod-tile.is-on { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), var(--shadow-md); }
+.ready-row {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-subtle);
+}
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-subtle); background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+.tbl td { padding: 11px 14px; border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent); vertical-align: middle; }
+
+/* Tab 4 — Exact Key Contacts Left + Lead Card + Book on Lead's Calendar */
+.kc-grid { display: grid; grid-template-columns: 320px minmax(0,1fr) 275px; gap: 16px; align-items: start; }
+@media (max-width: 1180px) { .kc-grid { grid-template-columns: 300px minmax(0,1fr); } }
+@media (max-width: 820px) { .kc-grid { grid-template-columns: 1fr; } }
+.kc-row {
+  padding: 11px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+  display: grid; gap: 5px; border-left: 3px solid transparent; transition: background .12s;
+}
+.kc-row:hover { background: var(--bg-subtle); }
+.kc-row.is-on { background: var(--accent-50); border-left-color: var(--accent); }
+.slot-btn {
+  padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface);
+  font-size: 12.5px; font-weight: 650; text-align: left; display: flex; justify-content: space-between; align-items: center;
+}
+.slot-btn:hover { border-color: var(--accent); background: var(--accent-50); color: var(--accent); }
+
+/* Modal & Toast */
+.modal-bg { position: fixed; inset: 0; z-index: 150; background: rgba(14,18,34,.46); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; animation: mo-pop .16s var(--ease-out) both; }
+.modal { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; display: grid; }
+.modal__hd { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal__bd { padding: 16px 20px; display: grid; gap: 12px; max-height: 75vh; overflow-y: auto; }
+.modal__ft { padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.toast { position: fixed; bottom: 20px; right: 20px; z-index: 200; background: #14192b; color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .2s; }
+.toast.is-on { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="mock-bar">
+  <span class="mock-badge">PR #5 · Partner Branch Recruiting · v1</span>
+  <div class="mock-tabs" role="tablist">
+    <button type="button" class="mock-tab is-on" data-tab="pods">1. Andrew · Partner Pods &amp; Spin-Up</button>
+    <button type="button" class="mock-tab" data-tab="lists">2. Andrew · MMI Drop-In &amp; Collisions</button>
+    <button type="button" class="mock-tab" data-tab="lead">3. Branch Lead View (Non-Admin)</button>
+    <button type="button" class="mock-tab" data-tab="setter">4. Setter Key Contacts &amp; Book Call</button>
+  </div>
+  <div class="mock-right">
+    <span class="mock-chip">Made-up data only</span>
+    <button type="button" class="mock-theme" id="theme-toggle">Dark</button>
+  </div>
+</nav>
+
+<!-- ========================================================================
+     TAB 1: ANDREW (RECRUITING ADMIN) — PARTNER PODS & GUIDED SPIN-UP
+     ======================================================================== -->
+<section id="scr-pods" class="app-shell">
+  <aside class="side-rail">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <div class="nav-it">Key contacts <span class="cnt">184</span></div>
+    <div class="nav-it">Meetings <span class="cnt">9</span></div>
+    <div class="nav-it is-on">Partner pods <span class="cnt" id="rail-pod-cnt">2</span></div>
+    <div class="nav-it">MMI / Lists</div>
+    <div class="nav-it">Collision queue <span class="cnt" id="rail-col-cnt">2</span></div>
+    <div class="nav-it">Scoreboard</div>
+    <div class="nav-it">Settings</div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <b style="font-size:14.5px;">Recruiting · Partner Branch Pods</b>
+      <span class="chip chip--lock">🔒 In-tenant M365 Roster users only · Zero CSV export</span>
+      <span class="sp"></span>
+      <button type="button" class="btn btn--pri btn--sm" id="btn-new-pod">+ New Partner Pod</button>
+      <span class="acct"><span class="av">AM</span>Recruiting Admin</span>
+    </header>
+    <main class="page" id="pods-root"></main>
+  </div>
+</section>
+
+<!-- ========================================================================
+     TAB 2: ANDREW — DAILY MMI MOVERS DROP-IN & ADMIN COLLISION QUEUE
+     ======================================================================== -->
+<section id="scr-lists" class="app-shell" hidden>
+  <aside class="side-rail">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <div class="nav-it">Key contacts <span class="cnt">184</span></div>
+    <div class="nav-it">Meetings <span class="cnt">9</span></div>
+    <div class="nav-it">Partner pods <span class="cnt">2</span></div>
+    <div class="nav-it is-on">MMI / Lists</div>
+    <div class="nav-it">Collision queue <span class="cnt" id="rail-col-cnt-2">2</span></div>
+    <div class="nav-it">Scoreboard</div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <b style="font-size:14.5px;">Recruiting · Daily MMI Movers Drop-In &amp; Collision Queue</b>
+      <span class="chip chip--ok">1-Owner Lock active · Partner pods never enter Corporate round-robin</span>
+      <span class="sp"></span>
+      <span class="acct"><span class="av">AM</span>Recruiting Admin</span>
+    </header>
+    <main class="page" id="lists-root"></main>
+  </div>
+</section>
+
+<!-- ========================================================================
+     TAB 3: BRANCH RECRUITING LEAD VIEW (NON-ADMIN · STRICTLY POD-ISOLATED)
+     ======================================================================== -->
+<section id="scr-lead" class="app-shell" hidden>
+  <aside class="side-rail">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <div class="nav-it is-on">Pod overview</div>
+    <div class="nav-it">My 15-min calls <span class="cnt">4</span></div>
+    <div class="nav-it">Pod Key contacts <span class="cnt">42</span></div>
+    <div class="nav-it">Upload my list</div>
+    <div class="nav-it">Pod templates</div>
+    <div style="margin-top:auto;padding:10px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:11px;color:var(--fg-muted);line-height:1.4;">
+      🔒 <b>Branch Lead view</b><br/>No Admin Settings · No CSV export · Corporate &amp; other branches hidden.
+    </div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <b style="font-size:14.5px;">Summit Home Lending · Branch Recruiting Lead</b>
+      <span class="chip chip--domain">🌐 @summithl.example</span>
+      <span class="chip chip--lock">🔒 Export disabled</span>
+      <span class="sp"></span>
+      <span class="acct"><span class="av" style="background:#0f766e;">JM</span>Jordan Mercer (Branch Lead)</span>
+    </header>
+    <main class="page" id="lead-root"></main>
+  </div>
+</section>
+
+<!-- ========================================================================
+     TAB 4: SETTER VIEW — KEY CONTACTS & BOOK 15-MIN CALL ON LEAD'S CALENDAR
+     ======================================================================== -->
+<section id="scr-setter" class="app-shell" hidden>
+  <aside class="side-rail">
+    <span class="ease-logo">Ease<i>OS</i></span>
+    <div class="nav-it is-on">Key contacts <span class="cnt">42</span></div>
+    <div class="nav-it">Booked calls <span class="cnt" id="setter-bk-cnt">4</span></div>
+    <div class="nav-it">My phone <span class="cnt" style="background:var(--success-bg);color:var(--success-fg);">✓</span></div>
+    <div style="margin-top:auto;padding:10px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:11px;color:var(--fg-muted);line-height:1.4;">
+      🔒 <b>Setter view (Summit)</b><br/>Calls/texts from local Quo line · Books onto Jordan Mercer's Outlook · No export · No Model Match lookups.
+    </div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <b style="font-size:14.5px;">Summit Home Lending · Setter Key Contacts</b>
+      <span class="chip chip--ok">Local Quo: (469) 555-0148</span>
+      <span class="chip chip--lock">🔒 No CSV export · Production read-only</span>
+      <span class="sp"></span>
+      <span class="acct"><span class="av" style="background:#6d28d9;">RG</span>Riley Gomez (Setter)</span>
+    </header>
+    <main class="page" id="setter-root"></main>
+  </div>
+</section>
+
+<div class="modal-bg" id="modal-root" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("#toast"); el.textContent = msg; el.classList.add("is-on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("is-on"), 2800);
+  }
+
+  $$(".mock-tab").forEach((b) => b.addEventListener("click", () => {
+    $$(".mock-tab").forEach((x) => x.classList.toggle("is-on", x === b));
+    ["pods","lists","lead","setter"].forEach((k) => { $(`#scr-${k}`).hidden = b.dataset.tab !== k; });
+  }));
+  $("#theme-toggle").addEventListener("click", () => {
+    const d = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = d;
+    $("#theme-toggle").textContent = d === "dark" ? "Light" : "Dark";
+  });
+
+  // ========================================================================
+  // SHARED STATE (100% MADE-UP DATA)
+  // ========================================================================
+  const S = {
+    selPod: "p1",
+    pods: [
+      {
+        id: "p1", name: "Summit Home Lending", domain: "summithl.example", area: "Dallas / TX (469)", path: "Self-Gen Onboarding",
+        leadCanUpload: true, leadCanEditTemplates: true, activeLeads: 42, callsWeek: 118, bookedWeek: 4, onboardingInProc: 2,
+        members: [
+          { id:"m1", role:"Branch Lead", name:"Jordan Mercer", email:"jmercer@summithl.example", rosterOk:true, quo:"(469) 555-0112", quoOk:true, webhookOk:true, calOk:true, testOk:true, invited:true },
+          { id:"m2", role:"Setter", name:"Riley Gomez", email:"rgomez@summithl.example", rosterOk:true, quo:"(469) 555-0148", quoOk:true, webhookOk:true, calOk:null, testOk:true, invited:true },
+        ],
+        templates: [
+          { id:"tp1", name:"Intro Text (Mover)", body:"Hi {{firstName}}, this is {{setterName}} with {{branchName}} — noticed you're active in TX and wanted to see if you're open to a quick 15-min chat with {{leadName}}?" },
+          { id:"tp2", name:"15-Min Call Confirmation", body:"Confirmed! {{leadName}} ({{branchName}}) is looking forward to talking with you at {{meetingTime}}. Reply here anytime if you need to shift." }
+        ]
+      },
+      {
+        id: "p2", name: "Harbor Branch Team", domain: "harborbranch.example", area: "Tampa / FL (813)", path: "Harbor Branch Path",
+        leadCanUpload: true, leadCanEditTemplates: false, activeLeads: 19, callsWeek: 64, bookedWeek: 2, onboardingInProc: 1,
+        members: [
+          { id:"m3", role:"Branch Lead", name:"Elena Vance", email:"evance@harborbranch.example", rosterOk:true, quo:"(813) 555-0190", quoOk:true, webhookOk:true, calOk:true, testOk:true, invited:true },
+          { id:"m4", role:"Setter", name:"Sam Okafor", email:"sokafor@harborbranch.example", rosterOk:true, quo:"", quoOk:false, webhookOk:false, calOk:null, testOk:false, invited:false },
+        ],
+        templates: [
+          { id:"tp3", name:"Intro Text (Corporate Default)", body:"Hi {{firstName}}, reaching out from {{branchName}} — open to a quick 15-min call with {{leadName}} this week?" }
+        ]
+      }
+    ],
+    collisions: [
+      { id:"col1", prospect:"Devon Carter", nmls:"1842910", state:"TX", vol:"$18.4M / 46 units", currentOwner:"Corporate Pool (Eric)", requestedBy:"Summit Home Lending (MMI Drop-In)", lastTouch:"2 days ago", resolved:null },
+      { id:"col2", prospect:"Priya Nair", nmls:"2019442", state:"FL", vol:"$24.1M / 61 units", currentOwner:"Harbor Branch Team", requestedBy:"Summit Home Lending (Branch Lead CSV)", lastTouch:"Yesterday", resolved:null },
+    ],
+    uploadTarget: "p1",
+    uploadDone: false,
+    leadSub: "overview",
+    leadUploadDone: false,
+    setterSel: "l1",
+    setterOkCall: false,
+    setterTab: "activity",
+    setterBooked: 4,
+    setterLeads: [
+      { id:"l1", name:"Taylor Keller", init:"TK", nmls:"1984201", company:"Oakridge Lending", state:"TX", vol:"$14.2M", units:38, source:"MMI Daily Movers (Dec 18)", callReq:true, okToCall:true, badge:"Not touched", phone:"(469) 555-0184", bookedSlot:null,
+        msgs:[ { dir:"in", at:"No texts yet", text:"Ready for initial outreach from Riley's local (469) Quo line." } ] },
+      { id:"l2", name:"Marcus Holloway", init:"MH", nmls:"2041188", company:"Lone Star Home Loans", state:"TX", vol:"$21.6M", units:52, source:"Jordan Mercer CSV Upload", callReq:true, okToCall:true, badge:"Replied", phone:"(469) 555-0162", bookedSlot:null,
+        msgs:[
+          { dir:"out", at:"Yesterday 3:14 PM · (469) 555-0148", text:"Hi Marcus, this is Riley with Summit Home Lending — open to a quick 15-min chat with Jordan Mercer?" },
+          { dir:"in", at:"Today 9:42 AM", text:"Sure, I have a window after 1 PM today if Jordan is free." }
+        ] },
+      { id:"l3", name:"Hannah Lin", init:"HL", nmls:"2119044", company:"Metro Capital", state:"TX", vol:"$11.8M", units:29, source:"MMI Daily Movers (Dec 17)", callReq:false, okToCall:false, badge:"15-min call · 2:30 PM", phone:"(469) 555-0133", bookedSlot:"Today · 2:30 PM CT",
+        msgs:[ { dir:"out", at:"Yesterday 4:05 PM · (469) 555-0148", text:"Confirmed! Jordan Mercer (Summit Home Lending) is looking forward to talking with you today at 2:30 PM CT." } ] },
+    ]
+  };
+
+  // ========================================================================
+  // TAB 1: ANDREW — PARTNER PODS & GUIDED SPIN-UP
+  // ========================================================================
+  function renderPods() {
+    $("#rail-pod-cnt").textContent = String(S.pods.length);
+    const openCols = S.collisions.filter((c) => !c.resolved).length;
+    $("#rail-col-cnt").textContent = String(openCols);
+    $("#rail-col-cnt-2").textContent = String(openCols);
+    const cur = S.pods.find((p) => p.id === S.selPod) || S.pods[0];
+    const allReady = cur.members.every((m) => m.rosterOk && m.quoOk && m.webhookOk && (m.role !== "Branch Lead" || m.calOk));
+
+    $("#pods-root").innerHTML = `
+      <div class="hero">
+        <div>
+          <span class="chip" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff;">Plug-and-Play Partner Branch Recruiting</span>
+          <h1>Partner Branch Pods</h1>
+          <p>Spin up branch-isolated Recruiting Lead + Setter pods for active in-tenant users, assign local Quo numbers, and drop daily MMI Movers cleanly.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--mint" id="hero-new-pod">+ Spin up Partner Pod</button>
+        </div>
+      </div>
+
+      <div class="pods-split">
+        <div style="display:grid;gap:10px;">
+          <div style="font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-subtle);padding:0 2px;">Active Partner Pods (${S.pods.length})</div>
+          ${S.pods.map((p) => {
+            const needQuo = p.members.filter((m) => !m.quoOk).length;
+            return `<div class="pod-tile${p.id === cur.id ? " is-on" : ""}" data-pod-sel="${p.id}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div>
+                  <b style="font-size:14.5px;">${esc(p.name)}</b>
+                  <div style="font-size:11.5px;color:var(--fg-muted);margin-top:1px;">${esc(p.area)}</div>
+                </div>
+                <span class="chip ${needQuo ? "chip--warn" : "chip--ok"}">${needQuo ? `${needQuo} needs Quo` : "✓ Live"}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="chip chip--domain" style="font-size:10.5px;">🌐 @${esc(p.domain)}</span>
+                <span class="chip" style="font-size:10.5px;">${p.activeLeads} leads · ${p.bookedWeek} calls wk</span>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+
+        <div style="display:grid;gap:14px;">
+          <section class="card" style="padding:18px 20px;display:grid;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h2 style="margin:0;font-size:19px;">${esc(cur.name)}</h2>
+                <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">Onboarding auto-handoff → Path: <b>${esc(cur.path)}</b> · Partner Domain: <b>@${esc(cur.domain)}</b> · Excluded from Corporate round-robin &amp; Setter bonus</div>
+              </div>
+              <button type="button" class="btn btn--sm btn--pri" id="btn-add-member">+ Add Tenant User to Pod</button>
+            </div>
+
+            <div style="display:grid;gap:9px;">
+              <div style="font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-subtle);">Guided Readiness Card (Roster · Local Quo · Calendar · Ready Invite)</div>
+              ${cur.members.map((m) => `
+                <div class="ready-row">
+                  <div style="display:grid;gap:5px;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <b style="font-size:13.5px;">${esc(m.name)}</b>
+                      <span class="chip ${m.role === "Branch Lead" ? "chip--info" : "chip--domain"}">${esc(m.role)}</span>
+                      <span class="mono" style="font-size:11.5px;color:var(--fg-muted);">${esc(m.email)}</span>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <span class="chip chip--ok">✓ In-tenant Roster SSO</span>
+                      ${m.quoOk
+                        ? `<span class="chip chip--ok">✓ Local Quo: ${esc(m.quo)} (webhook OK)</span>`
+                        : `<span class="chip chip--warn">⚠ Needs local Quo line (${esc(cur.area)})</span>`}
+                      ${m.role === "Branch Lead" ? `<span class="chip ${m.calOk ? "chip--ok" : "chip--warn"}">${m.calOk ? "✓ Outlook calendar connected" : "⚠ Connect Outlook calendar"}</span>` : ""}
+                      <span class="chip ${m.testOk ? "chip--ok" : ""}">${m.testOk ? "✓ 30s Test Call passed" : "Pending 30s Test Call"}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    ${!m.quoOk ? `<button type="button" class="btn btn--sm btn--mint" data-quo-refresh="${m.id}">↻ Refresh Quo &amp; Assign</button>` : ""}
+                    <button type="button" class="btn btn--sm ${m.invited ? "" : "btn--pri"}" data-send-invite="${m.id}">${m.invited ? "Resend Ready Invite" : "✉ Send Ready Invite"}</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:12px;display:grid;gap:10px;">
+              <div style="font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-subtle);">Pod Guardrails &amp; Andrew's Controls</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="padding:11px 13px;border-radius:11px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div><b style="font-size:12.5px;">Branch Lead can upload own lists</b><div style="font-size:11.5px;color:var(--fg-muted);">1-way IN only · 1-Owner collision lock enforced</div></div>
+                  <button type="button" class="sw ${cur.leadCanUpload ? "is-on" : ""}" id="tog-upload"></button>
+                </div>
+                <div style="padding:11px 13px;border-radius:11px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div><b style="font-size:12.5px;">Allow Lead to edit pod SMS/email templates</b><div style="font-size:11.5px;color:var(--fg-muted);">Or Andrew configures custom copy for them</div></div>
+                  <button type="button" class="sw ${cur.leadCanEditTemplates ? "is-on" : ""}" id="tog-tpl"></button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">
+                <span class="chip chip--lock">🔒 CSV / Excel Export: HARD-BLOCKED (403)</span>
+                <span class="chip chip--lock">🔒 Model Match manual lookups: OFF (read-only production shown)</span>
+                <span class="chip chip--info">Quo lines tagged for optional Partner Bills tracking</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+
+  // ========================================================================
+  // TAB 2: ANDREW — MMI MOVERS DROP-IN & ADMIN COLLISION QUEUE
+  // ========================================================================
+  function renderLists() {
+    const openCols = S.collisions.filter((c) => !c.resolved);
+    $("#lists-root").innerHTML = `
+      <section class="card" style="padding:18px 20px;display:grid;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">Drop In Daily MMI Movers / Prospect List</h2>
+            <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">Your scheduled morning task (or manual CSV/XLSX upload) dumps directly into any Partner Branch name — or splits automatically via a <code>Branch</code> column.</div>
+          </div>
+          <span class="chip chip--ok">Partner pods NEVER leak into Corporate round-robin</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);">
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:5px;">Target Pod / Branch Name</label>
+            <select class="inp" id="mmi-target">
+              <option value="p1" ${S.uploadTarget === "p1" ? "selected" : ""}>Summit Home Lending → Riley Gomez (Setter)</option>
+              <option value="p2" ${S.uploadTarget === "p2" ? "selected" : ""}>Harbor Branch Team → Sam Okafor (Setter)</option>
+              <option value="col" ${S.uploadTarget === "col" ? "selected" : ""}>Read "Target Branch" column inside CSV/XLSX (Auto-split)</option>
+              <option value="corp" ${S.uploadTarget === "corp" ? "selected" : ""}>Corporate Recruiting Pool (Default)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:5px;">Morning List File (Mock Sample)</label>
+            <input class="inp mono" style="font-size:12px;" readonly value="MMI-Movers-TX-2026-12-18.xlsx (45 rows · NMLS + Production)" />
+          </div>
+          <button type="button" class="btn btn--pri" id="btn-run-mmi">⬆ Upload &amp; Route List</button>
+        </div>
+
+        ${S.uploadDone ? `<div style="padding:12px 14px;border-radius:11px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success-fg);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span><b>✓ 43 new movers dropped straight into Summit Home Lending (Riley Gomez's Key Contacts)</b> with production attached (read-only). <b>2 overlaps held</b> in your Collision Queue below — zero leak to branch.</span>
+        </div>` : ""}
+      </section>
+
+      <section class="card">
+        <div style="padding:15px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <b style="font-size:15px;">Admin Collision Queue (Andrew Only — Invisible to Partner Branches)</b>
+            <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">Matched by NMLS #, phone, or email. Active Corporate or sibling-branch leads are silently held so two pods never double-call the same LO.</div>
+          </div>
+          <span class="chip ${openCols.length ? "chip--warn" : "chip--ok"}">${openCols.length} open collision${openCols.length === 1 ? "" : "s"}</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Prospect (NMLS)</th><th>Production</th><th>Currently Owned By</th><th>Attempted By</th><th>Action (1-Click)</th></tr></thead>
+          <tbody>
+            ${S.collisions.map((c) => `<tr>
+              <td><b>${esc(c.prospect)}</b> <span class="mono" style="font-size:11px;color:var(--fg-muted);">#${c.nmls}</span><div style="font-size:11.5px;color:var(--fg-muted);">${c.state} · Last touch: ${c.lastTouch}</div></td>
+              <td><span class="chip">${esc(c.vol)}</span></td>
+              <td><span class="chip chip--info">${esc(c.currentOwner)}</span></td>
+              <td><span style="font-size:12.5px;">${esc(c.requestedBy)}</span></td>
+              <td>
+                ${c.resolved
+                  ? `<span class="chip chip--ok">✓ ${esc(c.resolved)}</span>`
+                  : `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn--sm" data-col-keep="${c.id}">Keep current owner</button>
+                      <button type="button" class="btn btn--sm btn--pri" data-col-move="${c.id}">Reassign to Summit →</button>
+                    </div>`}
+              </td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  // ========================================================================
+  // TAB 3: BRANCH RECRUITING LEAD VIEW (NON-ADMIN)
+  // ========================================================================
+  function renderLead() {
+    const pod = S.pods[0];
+    $("#lead-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h1 style="margin:0;font-size:22px;letter-spacing:-.02em;">Summit Home Lending — Pod Recruiting</h1>
+          <p style="margin:3px 0 0;font-size:13px;color:var(--fg-muted);">Branch Lead workspace (non-admin). Only Summit Home Lending leads, Riley's calls, your 15-min calls, and your branch scoreboard appear here.</p>
+        </div>
+        <div class="seg">
+          <button type="button" class="${S.leadSub === "overview" ? "is-on" : ""}" data-l-sub="overview">Scoreboard &amp; Calls</button>
+          <button type="button" class="${S.leadSub === "upload" ? "is-on" : ""}" data-l-sub="upload">⬆ Upload My List</button>
+          <button type="button" class="${S.leadSub === "templates" ? "is-on" : ""}" data-l-sub="templates">✉ Pod Templates</button>
+        </div>
+      </div>
+
+      ${S.leadSub === "overview" ? `
+        <div class="kpis">
+          <div class="kpi"><small>Active pod leads</small><b>${pod.activeLeads}</b><small>Zero Corporate overlap</small></div>
+          <div class="kpi"><small>Setter calls this week</small><b style="color:var(--blue);">${pod.callsWeek}</b><small>Riley Gomez · recorded in Quo</small></div>
+          <div class="kpi"><small>Your 15-min calls booked</small><b style="color:var(--mint);">${S.setterBooked}</b><small>On your Outlook calendar</small></div>
+          <div class="kpi"><small>Sent to Onboarding</small><b>${pod.onboardingInProc}</b><small>Auto-tagged 🌐 @summithl.example</small></div>
+        </div>
+        <section class="card">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <b style="font-size:14.5px;">Upcoming 15-Min Calls &amp; Active Pod Recruits</b>
+            <span class="chip chip--lock">🔒 No export button · Strictly Summit Home Lending</span>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>Recruit (Read-Only Production)</th><th>Source</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>Hannah Lin</b> <span class="mono" style="font-size:11px;color:var(--fg-muted);">#2119044</span><div style="font-size:12px;color:var(--fg-muted);">Metro Capital · $11.8M / 29 units (TX)</div></td>
+                <td><span class="chip">MMI Daily Movers</span></td>
+                <td><span class="chip chip--ok">15-min call · Today 2:30 PM</span></td>
+                <td><button type="button" class="btn btn--sm btn--mint" id="btn-convert-ob">Convert to Summit Onboarding →</button></td>
+              </tr>
+              <tr>
+                <td><b>Marcus Holloway</b> <span class="mono" style="font-size:11px;color:var(--fg-muted);">#2041188</span><div style="font-size:12px;color:var(--fg-muted);">Lone Star Home Loans · $21.6M / 52 units (TX)</div></td>
+                <td><span class="chip chip--info">Uploaded by Jordan Mercer</span></td>
+                <td><span class="chip chip--warn">Replied to Riley — booking today</span></td>
+                <td><button type="button" class="btn btn--sm" data-listen="Marcus Holloway">▶ Listen to Riley's call</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>` : S.leadSub === "upload" ? `
+        <section class="card" style="padding:20px 22px;display:grid;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 style="margin:0;font-size:17px;">Upload Your Own Branch Prospect List (1-Way IN)</h2>
+              <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">Leads drop directly into <b>Riley Gomez's (Setter) Key Contacts</b> inside Summit Home Lending — alongside lists dropped in by Corporate Recruiting.</div>
+            </div>
+            <span class="chip chip--lock">🔒 Upload only · Export permanently blocked</span>
+          </div>
+          <div style="padding:24px;border:2px dashed var(--border-strong);border-radius:14px;background:var(--bg-subtle);text-align:center;display:grid;gap:10px;justify-items:center;">
+            <b style="font-size:14px;">Drop CSV or Excel (.xlsx) here</b>
+            <span style="font-size:12.5px;color:var(--fg-muted);">Auto-maps Name, Phone, Email, NMLS #, Company &amp; Production · Checks 1-Owner Lock automatically</span>
+            <button type="button" class="btn btn--pri" id="btn-lead-upload">⬆ Simulate Uploading “Dallas-Referrals-Dec18.csv” (15 rows)</button>
+          </div>
+          ${S.leadUploadDone ? `<div style="padding:12px 14px;border-radius:11px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success-fg);font-size:13px;">
+            <b>✓ 13 prospects added to Riley Gomez's Key Contacts!</b><br/>
+            <span style="color:var(--warning-fg);">ℹ 2 rows were held (“Not available to add”) and queued quietly for Recruiting Admin review — zero owner info exposed.</span>
+          </div>` : ""}
+        </section>` : `
+        <section class="card" style="padding:20px 22px;display:grid;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 style="margin:0;font-size:17px;">Summit Home Lending — Custom SMS &amp; Email Templates</h2>
+              <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">${pod.leadCanEditTemplates ? "Editing enabled by Recruiting Admin — supports {{firstName}}, {{branchName}}, {{leadName}}, {{setterName}}." : "Read-only (managed by Recruiting Admin — toggle in Tab 1 to grant Branch Lead edit access!)."}</div>
+            </div>
+            <span class="chip ${pod.leadCanEditTemplates ? "chip--ok" : "chip--warn"}">${pod.leadCanEditTemplates ? "✓ Editable by Branch Lead" : "🔒 Admin-managed only"}</span>
+          </div>
+          ${pod.templates.map((t) => `<div style="padding:12px 14px;border-radius:11px;border:1px solid var(--border);background:var(--bg-subtle);display:grid;gap:6px;">
+            <b style="font-size:13px;">${esc(t.name)}</b>
+            <textarea class="inp" rows="2" ${pod.leadCanEditTemplates ? "" : "readonly"}>${esc(t.body)}</textarea>
+          </div>`).join("")}
+          ${pod.leadCanEditTemplates ? `<div><button type="button" class="btn btn--pri btn--sm" id="btn-save-tpl">Save pod templates</button></div>` : ""}
+        </section>`}
+    `;
+  }
+
+  // ========================================================================
+  // TAB 4: SETTER VIEW — EXACT KEY CONTACTS + BOOK ON LEAD'S OUTLOOK CALENDAR
+  // ========================================================================
+  function renderSetter() {
+    $("#setter-bk-cnt").textContent = String(S.setterBooked);
+    const list = S.setterLeads.filter((l) => !S.setterOkCall || l.okToCall);
+    const cur = list.find((l) => l.id === S.setterSel) || list[0] || S.setterLeads[0];
+
+    $("#setter-root").innerHTML = `
+      <div class="kc-grid">
+        <section class="card">
+          <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:grid;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:14px;">Key contacts (Summit)</b>
+              <span class="chip">✓ = Call required</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--sm ${!S.setterOkCall ? "btn--pri" : ""}" id="s-all">All (${S.setterLeads.length})</button>
+              <button type="button" class="btn btn--sm ${S.setterOkCall ? "btn--pri" : ""}" id="s-ok">+ OK to call now</button>
+            </div>
+          </div>
+          <div>
+            ${list.map((l) => `<div class="kc-row${l.id === cur.id ? " is-on" : ""}" data-s-lead="${l.id}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <b style="font-size:13.5px;">${l.callReq ? '<span style="color:var(--blue);margin-right:4px;" title="Call required">✓</span>' : ""}${esc(l.name)}</b>
+                <span class="chip ${l.bookedSlot ? "chip--ok" : "chip--warn"}" style="font-size:10.5px;">${esc(l.bookedSlot || l.badge)}</span>
+              </div>
+              <div style="font-size:12px;color:var(--fg-muted);">${esc(l.company)} · ${esc(l.vol)} · ${l.units} units</div>
+              <div style="font-size:11px;color:var(--fg-subtle);">${esc(l.source)}</div>
+            </div>`).join("")}
+          </div>
+        </section>
+
+        <section class="card" style="padding:18px 20px;display:grid;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:20px;">${esc(cur.name)}</h2>
+              <div style="font-size:12.5px;color:var(--fg-muted);margin-top:2px;">${esc(cur.company)} · ${cur.state} · NMLS #${cur.nmls} · ${esc(cur.phone)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${cur.callReq ? `<span class="chip chip--info">✓ Call required</span>` : ""}
+              <span class="chip chip--domain">${esc(cur.vol)} / ${cur.units} units (read-only)</span>
+            </div>
+          </div>
+
+          <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12px;color:var(--fg-muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span><b>Source:</b> ${esc(cur.source)} · Production pre-loaded from list</span>
+            <span class="chip chip--lock" style="font-size:10.5px;">Model Match manual lookup off</span>
+          </div>
+
+          <div class="seg" style="width:fit-content;">
+            <button type="button" class="${S.setterTab === "activity" ? "is-on" : ""}" data-s-tab="activity">Activity timeline</button>
+            <button type="button" class="${S.setterTab === "messages" ? "is-on" : ""}" data-s-tab="messages">Messages (${cur.msgs.length})</button>
+          </div>
+
+          <div style="display:grid;gap:8px;">
+            ${cur.msgs.map((m) => `<div style="padding:10px 13px;border-radius:11px;border:1px solid var(--border);background:${m.dir === "out" ? "var(--info-bg)" : "var(--bg-subtle)"};font-size:13px;">
+              <div>${esc(m.text)}</div>
+              <div style="font-size:11px;color:var(--fg-subtle);margin-top:4px;">${esc(m.at)}</div>
+            </div>`).join("")}
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <input class="inp" id="s-sms-in" placeholder="Text ${esc(cur.name.split(" ")[0])} from Riley's local Quo (469) 555-0148…" />
+            <button type="button" class="btn btn--pri" id="s-sms-send">Send text</button>
+          </div>
+        </section>
+
+        <section class="card" style="padding:16px;display:grid;gap:11px;">
+          <b style="font-size:13.5px;">Next step</b>
+          <button type="button" class="btn btn--blue" id="s-call-quo">📞 Call via Quo ((469) 555-0148)</button>
+          <button type="button" class="btn btn--mint" id="s-book-btn">📅 Book 15-min call w/ Jordan Mercer</button>
+          <div style="padding:10px 11px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:11.5px;color:var(--fg-muted);line-height:1.45;">
+            Books straight onto <b>Jordan Mercer's connected Outlook calendar</b> and sends Summit Home Lending's branded confirmation text automatically.
+          </div>
+          ${cur.bookedSlot ? `<div class="chip chip--ok" style="justify-content:center;padding:6px;">✓ Booked: ${esc(cur.bookedSlot)}</div>` : ""}
+        </section>
+      </div>`;
+  }
+
+  // Modals
+  function openNewPodModal() {
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd"><div><h3 style="margin:0;font-size:16px;">Spin Up New Partner Branch Recruiting Pod</h3><small style="color:var(--fg-muted);">Picks active in-tenant Roster users only — zero outside accounts</small></div><button type="button" class="btn btn--ghost btn--sm" data-m-close>✕</button></div>
+      <div class="modal__bd">
+        <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Partner Branch / Team (from Partner Bills &amp; Branches)</label>
+          <select class="inp" id="np-branch"><option value="Apex Home Loans|apexhl.example">Apex Home Loans (@apexhl.example)</option><option value="Crestview Mortgage|crestview.example">Crestview Mortgage (@crestview.example)</option></select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Branch Recruiting Lead (Active Roster)</label><input class="inp" id="np-lead" value="Alex Rivera (arivera@apexhl.example)" /></div>
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Setter (Active Roster, optional)</label><input class="inp" id="np-setter" value="Casey Vance (cvance@apexhl.example)" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Desired Local Quo Area Code</label><input class="inp" id="np-area" value="Phoenix / AZ (480)" /></div>
+          <div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Auto-Onboarding Path</label><select class="inp"><option>Self-Gen Onboarding</option><option>Branch Custom Path</option></select></div>
+        </div>
+      </div>
+      <div class="modal__ft"><button type="button" class="btn btn--ghost btn--sm" data-m-close>Cancel</button><button type="button" class="btn btn--pri" id="np-create">Create Pod &amp; Open Readiness Card</button></div>
+    </div>`;
+  }
+
+  function openBookModal(lead) {
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd"><div><h3 style="margin:0;font-size:16px;">Book 15-Min Intro Call — ${esc(lead.name)}</h3><small style="color:var(--fg-muted);">Live availability from Jordan Mercer's Outlook calendar (Summit Home Lending)</small></div><button type="button" class="btn btn--ghost btn--sm" data-m-close>✕</button></div>
+      <div class="modal__bd">
+        <div style="display:grid;gap:8px;">
+          ${["Today · 1:15 PM CT","Today · 3:00 PM CT","Tomorrow · 10:30 AM CT","Tomorrow · 2:00 PM CT"].map((slot) => `
+            <button type="button" class="slot-btn" data-pick-slot="${esc(slot)}"><span>📅 ${esc(slot)} (15 min · Jordan Mercer)</span><span style="color:var(--accent);">Book →</span></button>`).join("")}
+        </div>
+        <div style="font-size:11.5px;color:var(--fg-muted);">Sends Outlook invite to Jordan Mercer + ${esc(lead.name)}, tags Setter attribution (Riley Gomez), and fires Summit Home Lending's confirmation text from (469) 555-0148.</div>
+      </div>
+      <div class="modal__ft"><button type="button" class="btn btn--ghost btn--sm" data-m-close>Cancel</button></div>
+    </div>`;
+  }
+
+  // Event listeners
+  $("#scr-pods").addEventListener("click", (e) => {
+    if (e.target.id === "btn-new-pod" || e.target.id === "hero-new-pod") { openNewPodModal(); return; }
+    const ps = e.target.closest("[data-pod-sel]"); if (ps) { S.selPod = ps.dataset.podSel; renderPods(); return; }
+    const qr = e.target.closest("[data-quo-refresh]");
+    if (qr) {
+      const pod = S.pods.find((p) => p.id === S.selPod);
+      const m = pod?.members.find((x) => x.id === qr.dataset.quoRefresh);
+      if (m) { m.quo = "(813) 555-0177"; m.quoOk = true; m.webhookOk = true; renderPods(); toast(`Detected & assigned local Quo line ${m.quo} (webhook verified!)`); }
+      return;
+    }
+    const si = e.target.closest("[data-send-invite]");
+    if (si) {
+      const pod = S.pods.find((p) => p.id === S.selPod);
+      const m = pod?.members.find((x) => x.id === si.dataset.sendInvite);
+      if (m) { m.invited = true; renderPods(); toast(`Sent Ready Invite email to ${m.name} (${m.email})`); }
+      return;
+    }
+    if (e.target.id === "tog-upload") { const p = S.pods.find((x) => x.id === S.selPod); p.leadCanUpload = !p.leadCanUpload; renderPods(); renderLead(); toast(`Branch Lead list upload ${p.leadCanUpload ? "enabled" : "disabled"}`); return; }
+    if (e.target.id === "tog-tpl") { const p = S.pods.find((x) => x.id === S.selPod); p.leadCanEditTemplates = !p.leadCanEditTemplates; renderPods(); renderLead(); toast(`Branch Lead template editing ${p.leadCanEditTemplates ? "enabled" : "locked to Admin"}`); return; }
+    if (e.target.id === "btn-add-member") { toast("Opens active in-tenant Roster picker (Branch Lead or Setter)"); }
+  });
+
+  $("#scr-lists").addEventListener("change", (e) => { if (e.target.id === "mmi-target") S.uploadTarget = e.target.value; });
+  $("#scr-lists").addEventListener("click", (e) => {
+    if (e.target.id === "btn-run-mmi") { S.uploadDone = true; renderLists(); toast("43 movers routed to Summit Setter · 2 overlaps held in Collision Queue!"); return; }
+    const ck = e.target.closest("[data-col-keep]"); if (ck) { const c = S.collisions.find((x) => x.id === ck.dataset.colKeep); c.resolved = "Kept with " + c.currentOwner; renderLists(); renderPods(); toast("Kept with current owner"); return; }
+    const cm = e.target.closest("[data-col-move]"); if (cm) { const c = S.collisions.find((x) => x.id === cm.dataset.colMove); c.resolved = "Reassigned to Summit Home Lending"; renderLists(); renderPods(); toast("Reassigned to Summit Home Lending!"); }
+  });
+
+  $("#scr-lead").addEventListener("click", (e) => {
+    const ls = e.target.closest("[data-l-sub]"); if (ls) { S.leadSub = ls.dataset.lSub; renderLead(); return; }
+    if (e.target.id === "btn-lead-upload") { S.leadUploadDone = true; renderLead(); toast("Uploaded 13 leads to Riley Gomez (2 overlaps silently held for Admin)!"); return; }
+    if (e.target.id === "btn-save-tpl") { toast("Saved Summit Home Lending SMS/email templates!"); return; }
+    if (e.target.id === "btn-convert-ob") { toast("Sent Hannah Lin to Self-Gen Onboarding · Auto-tagged Summit Home Lending + 🌐 @summithl.example + Referrer: Jordan Mercer!"); return; }
+    const li = e.target.closest("[data-listen]"); if (li) toast(`Plays Riley's Quo call recording & transcript for ${li.dataset.listen}`);
+  });
+
+  $("#scr-setter").addEventListener("click", (e) => {
+    const sl = e.target.closest("[data-s-lead]"); if (sl) { S.setterSel = sl.dataset.sLead; renderSetter(); return; }
+    const st = e.target.closest("[data-s-tab]"); if (st) { S.setterTab = st.dataset.sTab; renderSetter(); return; }
+    if (e.target.id === "s-all") { S.setterOkCall = false; renderSetter(); return; }
+    if (e.target.id === "s-ok") { S.setterOkCall = !S.setterOkCall; renderSetter(); return; }
+    if (e.target.id === "s-call-quo") { toast("Dials via Riley's local Quo line (469) 555-0148 & logs call/recording!"); return; }
+    if (e.target.id === "s-book-btn") { const cur = S.setterLeads.find((l) => l.id === S.setterSel) || S.setterLeads[0]; openBookModal(cur); return; }
+    if (e.target.id === "s-sms-send") {
+      const inp = $("#s-sms-in"); const v = (inp?.value || "").trim(); if (!v) return;
+      const cur = S.setterLeads.find((l) => l.id === S.setterSel);
+      cur.msgs.push({ dir:"out", at:"Just now · (469) 555-0148", text:v });
+      S.setterTab = "messages"; renderSetter(); toast("Sent from Riley's local Quo line!");
+    }
+  });
+
+  $("#modal-root").addEventListener("click", (e) => {
+    if (e.target.id === "modal-root" || e.target.closest("[data-m-close]")) { $("#modal-root").hidden = true; return; }
+    if (e.target.id === "np-create") {
+      const [name, domain] = ($("#np-branch")?.value || "Apex Home Loans|apexhl.example").split("|");
+      const area = $("#np-area")?.value || "Phoenix / AZ (480)";
+      const id = "p" + Date.now();
+      S.pods.push({ id, name, domain, area, path:"Self-Gen Onboarding", leadCanUpload:true, leadCanEditTemplates:false, activeLeads:0, callsWeek:0, bookedWeek:0, onboardingInProc:0,
+        members:[
+          { id:"m"+Date.now(), role:"Branch Lead", name:"Alex Rivera", email:"arivera@" + domain, rosterOk:true, quo:"", quoOk:false, webhookOk:false, calOk:false, testOk:false, invited:false },
+          { id:"m"+(Date.now()+1), role:"Setter", name:"Casey Vance", email:"cvance@" + domain, rosterOk:true, quo:"", quoOk:false, webhookOk:false, calOk:null, testOk:false, invited:false },
+        ], templates:[] });
+      S.selPod = id; $("#modal-root").hidden = true; renderPods(); toast(`Created Partner Pod "${name}" (audit emailed to Platform Admins)!`); return;
+    }
+    const slot = e.target.closest("[data-pick-slot]");
+    if (slot) {
+      const cur = S.setterLeads.find((l) => l.id === S.setterSel);
+      if (cur) { cur.bookedSlot = slot.dataset.pickSlot; cur.callReq = false; S.setterBooked++; }
+      $("#modal-root").hidden = true; renderSetter(); renderLead(); toast(`Booked 15-min call on Jordan Mercer's Outlook (${slot.dataset.pickSlot})!`);
+    }
+  });
+
+  renderPods(); renderLists(); renderLead(); renderSetter();
+})();
+</script>
+</body>
+</html>
