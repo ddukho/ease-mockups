@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Ease OS — PR #5 Partner Branch Recruiting &amp; Growth Oversight Mock-up (v3 · 100% Desk Parity · Made-up Data)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" />
+<style>
+/* ============================================================================
+   EXACT EASE OS DESIGN SYSTEM TOKENS (verbatim from PR #1 Locked Recruiting
+   MOCKUP-DEC17-v7-APPROVED.html + live board.mjs + growth-page.css)
+   100% made-up sample data only.
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  --accent: #2F3C89; --accent-fg: #ffffff;
+  --accent-secondary: #96D7A8; --accent-secondary-fg: #14361f;
+  --accent-50: color-mix(in oklab, var(--accent), white 94%);
+  --accent-100: color-mix(in oklab, var(--accent), white 88%);
+  --accent-200: color-mix(in oklab, var(--accent), white 76%);
+  --accent-600: color-mix(in oklab, var(--accent), black 14%);
+  --accent-700: color-mix(in oklab, var(--accent), black 28%);
+  --success: #14a06b; --success-bg: #ecfdf5; --success-border: #bbf3d4; --success-fg: #166534;
+  --warning: #b45309; --warning-bg: #fffbeb; --warning-border: #fde68a; --warning-fg: #92400e;
+  --danger: #c8324a;  --danger-bg: #fff1f2;  --danger-border: #fecdd3;  --danger-fg: #9f1d3a;
+  --info: var(--accent-600); --info-bg: var(--accent-50); --info-border: var(--accent-200);
+  --bg: #eceff6; --bg-subtle: #f5f7fb; --surface: #ffffff; --surface-hover: #f2f5fb;
+  --fg: #151b35; --fg-muted: #5b6580; --fg-subtle: #747e91;
+  --border: #dfe5ef; --border-strong: #cdd5e5;
+  --link: #2456d6;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Exact PR #1 Key Contacts tokens */
+  --kc-hero-accent: #ffd28a; --kc-band-good: #96d7a8;
+  --kc-type-0: #3366d6; --kc-type-1: #b07a08; --kc-type-2: #6d35d6;
+  --kc-bg: #eceff6; --kc-surface: #ffffff; --kc-surface2: #f5f7fb;
+  --kc-ink: #151b35; --kc-ink2: #3a4562; --kc-mut: #5b6580; --kc-line: #dfe5ef; --kc-track: #e4e9f3;
+  --kc-blue: #2456d6; --kc-nav: #dbe4f8; --kc-navfg: #1d3a8f; --kc-navy: #1b2560; --kc-navy2: #2f3c89;
+  --kc-good: #11743f; --kc-good-bg: #e2f3e9; --kc-warn: #8a4b00; --kc-warn-bg: #fdf1da;
+  --kc-bad: #b42318; --kc-bad-bg: #fde8e6; --kc-info: #1d4fb8; --kc-info-bg: #e8effd;
+  --kc-shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+
+  /* Exact Growth Page (.gp) tokens */
+  --gp-band: #2F3C89; --gp-band-soft: #d5daf4; --gp-band-line: rgba(255,255,255,.17);
+  --gp-band-fill: rgba(255,255,255,.08); --gp-band-dot: rgba(255,255,255,.08);
+  --gp-mint: #96D7A8; --gp-wheat: #f4d9a0;
+  --gp-gain: #0f7a4c; --gp-gain-soft: #e1f4e9; --gp-gain-fill: #2fae74;
+  --gp-loss: #b4233c; --gp-loss-soft: #fde8ec; --gp-warn: #8a4f00; --gp-warn-soft: #fff1d4; --gp-warn-fill: #e8a33a;
+
+  --shadow-sm: 0 1px 2px rgba(20,22,27,.06);
+  --shadow-md: 0 4px 16px -2px rgba(20,22,27,.1), 0 1px 2px rgba(20,22,27,.06);
+  --shadow-lg: 0 20px 50px -14px rgba(20,24,60,.28);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1120; --bg-subtle: #141a2e; --surface: #161c30; --surface-hover: #1e2640;
+  --fg: #eef1f8; --fg-muted: #9fa9c2; --fg-subtle: #78829e;
+  --border: #2a3350; --border-strong: #39456b; --link: #9cb8ff;
+  --kc-bg: #0d1120; --kc-surface: #161c30; --kc-surface2: #1b2239; --kc-ink: #eef1f8; --kc-ink2: #c8cfe0;
+  --kc-mut: #9fa9c2; --kc-line: #2a3350; --kc-track: #252e4a; --kc-blue: #3f6cf0; --kc-nav: #22305c; --kc-navfg: #c9d6ff;
+  --kc-navy: #18214f; --kc-navy2: #2b387f; --kc-good: #6fdba2; --kc-good-bg: #153527;
+  --kc-warn: #f2c46d; --kc-warn-bg: #352a10; --kc-bad: #ff958c; --kc-bad-bg: #3d1b1a; --kc-info: #a3beff; --kc-info-bg: #1c2a52;
+  --gp-band: #1d2560; --gp-band-soft: #c6cbef; --gp-band-line: rgba(255,255,255,.14); --gp-band-fill: rgba(255,255,255,.06);
+  --gp-gain: #5fcf98; --gp-gain-soft: #10281d; --gp-loss: #ff8fa3; --gp-loss-soft: #2e1218; --gp-warn: #f5c56b; --gp-warn-soft: #2a1f0a;
+  --success-bg: #0f2a1f; --success-border: #1f5a3f; --success-fg: #8fe0b5;
+  --warning-bg: #2a1f0a; --warning-border: #5a4210; --warning-fg: #f5d17a;
+  --danger-bg: #2e1218; --danger-border: #5a2230; --danger-fg: #ffaebb;
+  --info-bg: #1a2040; --info-border: #2e3a70;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--fg); background: var(--kc-bg); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+.linkbtn { border: 0; background: none; color: var(--link); font-weight: 650; padding: 0; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; }
+
+/* Motion Keyframes (Exact Ease OS signature motion) */
+.mo-rise { animation: mo-rise .34s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+.mo-grow { transform-origin: 50% 100%; animation: mo-grow .58s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 48ms); }
+.mo-pulse { animation: mo-pulse 1.9s ease-in-out infinite; }
+.mo-float { animation: mo-float 1.3s ease-out forwards; }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: none; } }
+@keyframes mo-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes mo-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.38); opacity: .52; } }
+@keyframes mo-float { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-28px); } }
+@keyframes mo-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mo-rise, .mo-grow, .mo-pulse, .mo-float { animation: none !important; } }
+
+/* Top Mock-up Preview Switcher Bar */
+.mockbar {
+  position: sticky; top: 0; z-index: 100; background: #14182a; color: #eef1f8;
+  border-bottom: 1px solid rgba(255,255,255,.12); padding: 6px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.mockbar__badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(150,215,168,.16); border: 1px solid rgba(150,215,168,.42);
+  color: #96D7A8; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.mockbar__badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #96D7A8; }
+.mockbar__tabs { display: flex; gap: 4px; overflow-x: auto; flex: 1 1 auto; scrollbar-width: none; }
+.mockbar__tab { border: 1px solid transparent; background: rgba(255,255,255,.06); color: #cbd3ec; border-radius: 8px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: all .16s; }
+.mockbar__tab:hover { background: rgba(255,255,255,.14); color: #fff; }
+.mockbar__tab[aria-selected="true"] { background: #fff; color: #1b2560; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.22); }
+.mockbar__btn { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #eef1f8; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+.mockbar__btn:hover { background: rgba(255,255,255,.16); }
+
+/* Ease OS Wordmark & Shell (Exact PR #1 Recruiting shell) */
+.ease-wordmark { display: inline-flex; align-items: baseline; font-weight: 800; font-style: italic; font-size: 22px; letter-spacing: -0.03em; color: var(--accent); line-height: 1; user-select: none; }
+.ease-wordmark i { color: #12a36a; font-style: italic; }
+:root[data-theme="dark"] .ease-wordmark { color: #fff; }
+:root[data-theme="dark"] .ease-wordmark i { color: #96D7A8; }
+
+.rec-view { background: var(--kc-bg); color: var(--kc-ink); min-height: calc(100vh - 44px); }
+.rec-shell { max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 192px minmax(0,1fr); min-height: calc(100vh - 44px); }
+.rec-rail { background: color-mix(in oklab, var(--kc-surface) 80%, var(--kc-bg)); border-right: 1px solid var(--kc-line); padding: 16px 10px; display: flex; flex-direction: column; gap: 2px; }
+.rec-rail .logo { padding: 4px 10px 16px; }
+.rec-rail .it { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 9px; color: var(--kc-ink2); font-weight: 500; font-size: 13.5px; cursor: pointer; transition: background .12s; }
+.rec-rail .it:hover { background: var(--kc-surface2); }
+.rec-rail .it.on { background: var(--kc-nav); color: var(--kc-navfg); font-weight: 650; }
+.rec-rail .pill { background: var(--accent-secondary); color: #0e3a22; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 7px; }
+.rec-rail .lock-box { margin-top: auto; padding: 10px 11px; border-radius: 11px; background: var(--kc-surface); border: 1px solid var(--kc-line); font-size: 11.5px; color: var(--kc-mut); line-height: 1.45; }
+
+.rec-page { padding: 18px 24px 60px; display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; align-content: start; }
+.rec-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+.rec-head h1 { margin: 0; font-size: 24px; letter-spacing: -.025em; font-weight: 800; }
+.rec-head p { margin: 2px 0 0; color: var(--kc-mut); font-size: 13.5px; }
+.rec-acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+/* Exact PR #1 Buttons, Tabs & Badges */
+.kbtn {
+  border: 1px solid var(--kc-line); background: var(--kc-surface); color: var(--kc-ink);
+  border-radius: 10px; padding: 7px 13px; font-weight: 600; font-size: 13px; min-height: 35px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s var(--ease-out);
+}
+.kbtn:hover { background: var(--kc-surface2); border-color: color-mix(in oklab, var(--kc-blue) 40%, var(--kc-line)); transform: translateY(-1px); }
+.kbtn.pri { background: var(--kc-blue); border-color: var(--kc-blue); color: #fff; box-shadow: 0 4px 14px -4px rgba(36,86,214,.45); }
+.kbtn.pri:hover { filter: brightness(1.07); }
+.kbtn.mint { background: #149e66; border-color: #149e66; color: #fff; box-shadow: 0 4px 14px -4px rgba(20,158,102,.45); }
+.kbtn.mint:hover { background: #108656; }
+.kbtn.ok { background: var(--kc-good-bg); color: var(--kc-good); border-color: transparent; }
+.kbtn.ghost { border-color: transparent; background: transparent; color: var(--kc-ink2); }
+.kbtn.ghost:hover { background: var(--kc-surface2); border-color: transparent; }
+.kbtn.sm { min-height: 30px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
+
+.rec-tabs {
+  display: flex; gap: 2px; overflow-x: auto; background: var(--kc-surface);
+  border: 1px solid var(--kc-line); border-radius: 14px; padding: 5px; width: max-content; max-width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.rec-tab { flex: none; border: 0; background: none; border-radius: 10px; padding: 7px 14px; font-weight: 550; font-size: 13.5px; color: var(--kc-ink2); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all .14s; }
+.rec-tab:hover { background: var(--kc-surface2); }
+.rec-tab.on { background: var(--kc-blue); color: #fff; font-weight: 650; }
+.rec-tab .tbadge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--kc-info-bg); color: var(--kc-info); }
+.rec-tab.on .tbadge { background: rgba(255,255,255,.22); color: #fff; }
+
+/* Exact PR #1 Animated Navy Call Band */
+.band {
+  display: grid; grid-template-columns: 1.05fr 1.3fr .9fr 1.15fr;
+  background: linear-gradient(115deg, var(--kc-navy), var(--kc-navy2) 55%, #3d4fb0);
+  color: #fff; border-radius: 16px; box-shadow: var(--kc-shadow); position: relative; overflow: hidden;
+}
+.band::after { content: ""; position: absolute; right: -80px; top: -110px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(150,215,168,.18), transparent 65%); pointer-events: none; }
+.band > div { padding: 13px 18px; border-left: 1px solid rgba(255,255,255,.15); display: flex; gap: 13px; align-items: center; position: relative; z-index: 1; }
+.band > div:first-child { border-left: 0; }
+.band b { font-size: 17px; font-weight: 750; display: block; line-height: 1.2; }
+.band small { color: #cdd5f6; font-size: 12.5px; display: block; }
+.band-ring { width: 52px; height: 52px; flex: none; position: relative; }
+.band-ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+.band-ring circle { fill: none; stroke-width: 6; }
+.band-ring .tr { stroke: rgba(255,255,255,.18); }
+.band-ring .fi { stroke: var(--kc-band-good); stroke-linecap: round; transition: stroke-dashoffset .8s var(--ease-out); }
+.band-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 13.5px; }
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 38px; flex: 1; }
+.bars i { flex: 1; background: rgba(255,255,255,.24); border-radius: 4px 4px 0 0; min-height: 5px; }
+.bars i.now { background: var(--kc-hero-accent); }
+.pts-float { position: absolute; right: 16px; top: 4px; color: #96D7A8; font-weight: 800; font-size: 14px; pointer-events: none; }
+
+/* Exact PR #1 Collapsible STOP & Alerts Bar */
+.stop-bar { background: var(--kc-surface); border: 1px solid var(--kc-line); border-radius: 13px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.stop-bar__head {
+  width: 100%; border: 0; background: none; padding: 9px 14px; text-align: left;
+  display: flex; align-items: center; gap: 10px; font-size: 13px;
+}
+.stop-bar__head:hover { background: var(--kc-surface2); }
+.stop-bar__pill { background: var(--kc-bad-bg); color: var(--kc-bad); border-radius: 999px; font-size: 11px; font-weight: 800; padding: 2px 8px; }
+.stop-drawer { border-top: 1px solid var(--kc-line); padding: 10px 14px; display: grid; gap: 8px; background: var(--kc-surface2); }
+.stop-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 10px; background: var(--kc-surface); border: 1px solid var(--kc-line); font-size: 13px; }
+
+/* Exact PR #1 Filter Bar & Key Contacts 3-Column Desk */
+.kcard { background: var(--kc-surface); border: 1px solid var(--kc-line); border-radius: 16px; box-shadow: var(--kc-shadow); }
+.filt { padding: 12px 14px; display: grid; gap: 9px; }
+.f1 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; background: var(--kc-surface2); border: 1px solid var(--kc-line); border-radius: 11px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; border-radius: 8px; padding: 6px 11px; font-weight: 600; font-size: 13px; color: var(--kc-ink2); transition: all .14s; }
+.seg button[aria-pressed="true"] { background: var(--kc-nav); color: var(--kc-navfg); box-shadow: 0 1px 3px rgba(16,24,40,.14); }
+.search-wrap { flex: 1 1 240px; position: relative; display: flex; align-items: center; }
+.search { border: 1px solid var(--kc-line); background: var(--kc-surface2); border-radius: 10px; padding: 8px 34px 8px 12px; width: 100%; font-size: 13.5px; outline: none; }
+.search:focus { border-color: var(--kc-blue); background: var(--kc-surface); }
+.search-wrap kbd { position: absolute; right: 10px; font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--kc-line); background: var(--kc-surface); border-radius: 5px; padding: 0 5px; color: var(--kc-mut); }
+.tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.tool { border: 1px solid var(--kc-line); background: var(--kc-surface); border-radius: 9px; padding: 6px 11px; font-weight: 600; font-size: 13px; color: var(--kc-ink2); }
+.tool[aria-expanded="true"] { background: var(--kc-nav); color: var(--kc-navfg); border-color: var(--kc-blue); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kchip { border: 1px solid var(--kc-line); background: var(--kc-surface); border-radius: 999px; padding: 4px 11px; font-weight: 600; font-size: 12.5px; color: var(--kc-ink2); transition: all .14s; }
+.kchip:hover { border-color: var(--kc-blue); }
+.kchip[aria-pressed="true"] { background: var(--kc-nav); border-color: var(--kc-blue); color: var(--kc-navfg); }
+.tierrow { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 6px; border-top: 1px dashed var(--kc-line); }
+.tier { border: 1px solid var(--kc-line); background: var(--kc-surface2); border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 600; color: var(--kc-ink2); }
+.tier[aria-pressed="true"] { background: var(--kc-navy2); border-color: var(--kc-navy2); color: #fff; }
+.kpanel { border: 1px solid var(--kc-line); border-radius: 12px; background: var(--kc-surface2); padding: 11px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 9px; }
+.kpanel label { display: grid; gap: 3px; font-size: 12px; font-weight: 600; color: var(--kc-ink2); }
+.kpanel select { border: 1px solid var(--kc-line); border-radius: 8px; background: var(--kc-surface); padding: 6px 8px; font-size: 13px; }
+.kdays { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--kc-mut); background: var(--kc-surface2); border: 1px solid var(--kc-line); border-radius: 10px; padding: 5px 10px; width: max-content; }
+.kdays button { border: 1px solid var(--kc-line); background: var(--kc-surface); border-radius: 7px; width: 28px; height: 28px; font-weight: 700; }
+
+.rec-grid { display: grid; grid-template-columns: 344px minmax(0,1fr) 292px; gap: 14px; align-items: start; }
+.list-hdr { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--kc-line); font-size: 11.5px; font-weight: 700; color: var(--kc-mut); }
+.rows { max-height: 700px; overflow-y: auto; padding: 4px 6px 10px; }
+.gh { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: var(--kc-mut); padding: 12px 10px 5px; }
+.gh .act { border: 0; background: none; color: var(--kc-navfg); font-weight: 700; font-size: 11.5px; text-transform: none; padding: 0; }
+.gh .tog { border: 0; background: none; font: inherit; color: inherit; font-weight: 700; text-transform: uppercase; padding: 0; }
+.qrow { width: 100%; border: 0; background: none; text-align: left; border-radius: 11px; padding: 9px 10px; display: grid; grid-template-columns: 10px minmax(0,1fr) auto 22px; gap: 10px; align-items: center; transition: background .12s; }
+.qrow:hover { background: var(--kc-surface2); }
+.qrow[aria-current="true"] { background: var(--kc-info-bg); }
+.qrow.pick { grid-template-columns: 18px 10px minmax(0,1fr) auto 22px; }
+.qrow .bx { width: 16px; height: 16px; border: 1.5px solid var(--kc-mut); border-radius: 4px; display: inline-block; }
+.qrow.on .bx { background: var(--kc-blue); border-color: var(--kc-blue); }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.dot.l { background: var(--kc-type-0); } .dot.b { background: var(--kc-type-1); } .dot.r { background: var(--kc-type-2); }
+.qrow b { font-weight: 650; font-size: 14px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--kc-ink); }
+.qrow small { display: block; font-size: 12px; color: var(--kc-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qrow .r { text-align: right; }
+.qrow .r b { font-size: 16.5px; font-weight: 800; line-height: 1.1; }
+.qrow .r.late b { color: var(--kc-warn); } .qrow .r.done b { color: var(--kc-good); }
+.qrow .r small { font-size: 11px; }
+.tchip { font-size: 10.5px; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-left: 5px; background: #fff0cf; color: #7a4a00; }
+.tchip.hof { background: #ece6fd; color: #5626b8; }
+:root[data-theme="dark"] .tchip { background: #3a2c0d; color: #f6cf86; }
+:root[data-theme="dark"] .tchip.hof { background: #2c2150; color: #cbb6ff; }
+.ck { width: 22px; height: 22px; border-radius: 50%; background: var(--kc-warn-bg); color: var(--kc-warn); display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 800; font-style: normal; }
+.ck.done { background: var(--kc-good-bg); color: var(--kc-good); }
+.ck.no { visibility: hidden; }
+.hand { border: 1px solid var(--kc-line); background: var(--kc-surface); color: var(--kc-ink2); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 600; margin: 3px 0 6px 30px; }
+.hand:hover { background: var(--kc-good-bg); color: var(--kc-good); border-color: transparent; }
+.leg { display: flex; flex-wrap: wrap; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--kc-line); font-size: 11.5px; color: var(--kc-mut); align-items: center; }
+.leg span { display: inline-flex; gap: 5px; align-items: center; }
+
+/* Center Lead Card (Exact PR #1 + Live board.mjs Manual Call Log Row) */
+.lead { padding: 18px 20px; display: grid; gap: 13px; }
+.lt { display: flex; gap: 13px; align-items: flex-start; }
+.av { width: 46px; height: 46px; border-radius: 50%; background: var(--kc-info-bg); color: var(--kc-info); font-weight: 800; font-size: 16px; display: grid; place-items: center; flex: none; }
+.lt h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; color: var(--kc-mut); font-size: 12.5px; }
+.ktag { border: 1px solid var(--kc-line); background: var(--kc-surface2); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; color: var(--kc-ink2); display: inline-flex; align-items: center; gap: 4px; }
+.ktag.b { background: var(--kc-info-bg); color: var(--kc-info); border-color: transparent; }
+.ktag.g { background: var(--kc-good-bg); color: var(--kc-good); border-color: transparent; }
+.ktag.w { background: var(--kc-warn-bg); color: var(--kc-warn); border-color: transparent; }
+.ktag.dom { background: linear-gradient(135deg, #eef2ff, #e7f8ef); border-color: #b5c6f7; color: #1e337f; font-weight: 700; }
+.ktag.lock { background: #182147; border-color: #2d3c7a; color: #d8e2ff; }
+.action-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 9px 11px; border-radius: 13px; background: var(--kc-surface2); border: 1px solid var(--kc-line); }
+.phone-pill { border: 1px solid var(--kc-line); background: var(--kc-surface); border-radius: 10px; padding: 3px 4px 3px 11px; display: inline-flex; gap: 9px; align-items: center; font-weight: 650; font-size: 13px; }
+.recq-composer-row {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 9px 12px; border-radius: 12px; background: color-mix(in oklab, var(--kc-info-bg) 35%, var(--kc-surface2));
+  border: 1px dashed color-mix(in oklab, var(--kc-blue) 35%, var(--kc-line));
+}
+.composer { border: 1.5px solid var(--kc-blue); border-radius: 13px; padding: 13px 14px; background: color-mix(in oklab, var(--kc-info-bg) 35%, var(--kc-surface)); display: grid; gap: 9px; animation: mo-rise .18s var(--ease-out) both; }
+.composer textarea, .composer input[type="text"], .composer input[type="date"], .composer select { width: 100%; border: 1px solid var(--kc-line); border-radius: 9px; background: var(--kc-surface); padding: 8px 11px; font-size: 13px; }
+.outs { display: flex; flex-wrap: wrap; gap: 6px; }
+.outs button { border: 1px solid var(--kc-line); background: var(--kc-surface); border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 12.5px; transition: all .13s; }
+.outs button[aria-pressed="true"] { background: var(--kc-nav); border-color: var(--kc-blue); color: var(--kc-navfg); }
+
+.recq-kc__strip { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 15px; border-radius: 14px; background: var(--kc-surface2); border: 1px solid var(--kc-line); transition: all .3s; }
+.recq-kc__strip.is-fresh { background: color-mix(in oklab, var(--kc-good-bg) 65%, var(--kc-surface)); border-color: var(--success-border); }
+.recq-kc__ring { width: 62px; height: 62px; position: relative; flex: none; }
+.recq-kc__ring svg { width: 62px; height: 62px; transform: rotate(-90deg); }
+.recq-kc__ring circle { fill: none; stroke-width: 7; }
+.recq-kc__track { stroke: var(--kc-track); }
+.recq-kc__val { stroke: var(--success); stroke-linecap: round; transition: stroke-dashoffset .8s var(--ease-out), stroke .3s; }
+.recq-kc__ring.is-over .recq-kc__val { stroke: var(--warning); }
+.recq-kc__ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 19px; font-weight: 800; }
+.recq-kc__strip h3 { margin: 0; font-size: 15px; }
+.recq-kc__strip p { margin: 2px 0 0; font-size: 12.5px; color: var(--kc-mut); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.fact { background: var(--kc-surface2); border: 1px solid var(--kc-line); border-radius: 11px; padding: 8px 11px; }
+.fact small { color: var(--kc-mut); font-size: 11px; display: block; margin-bottom: 2px; }
+.fact b { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.mm-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--kc-good-bg); color: var(--kc-good); }
+.lead-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--kc-line); padding-bottom: 8px; flex-wrap: wrap; }
+.lead-tab { border: 1px solid transparent; background: none; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--kc-mut); display: inline-flex; align-items: center; gap: 6px; }
+.lead-tab:hover { background: var(--kc-surface2); color: var(--kc-ink); }
+.lead-tab[aria-selected="true"] { background: var(--kc-nav); color: var(--kc-navfg); font-weight: 700; }
+.lead-tab .cnt { font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--kc-surface2); color: var(--kc-ink2); }
+.lead-tab[aria-selected="true"] .cnt { background: rgba(36,86,214,.16); color: var(--kc-navfg); }
+.msg-stream { display: grid; gap: 9px; padding: 12px; border-radius: 13px; background: var(--kc-surface2); border: 1px solid var(--kc-line); }
+.bubble { max-width: 84%; padding: 9px 13px; border-radius: 13px; font-size: 13.5px; line-height: 1.4; display: grid; gap: 3px; }
+.bubble.in { justify-self: start; background: var(--kc-surface); border: 1px solid var(--kc-line); border-bottom-left-radius: 4px; }
+.bubble.out { justify-self: end; background: var(--kc-navy2); color: #fff; border-bottom-right-radius: 4px; }
+.bubble__meta { font-size: 11px; opacity: .75; display: flex; gap: 8px; }
+.tl-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 11px; border-radius: 10px; background: var(--kc-surface2); font-size: 13px; color: var(--kc-ink2); }
+.tl-item.is-new { background: color-mix(in oklab, var(--kc-good-bg) 55%, var(--kc-surface2)); }
+.tl-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--kc-surface); border: 1px solid var(--kc-line); color: var(--kc-ink); flex: none; }
+.tl-time { margin-left: auto; font-size: 11.5px; color: var(--kc-mut); white-space: nowrap; }
+
+/* Right Rail (Exact PR #1 + Approved 1-Click Call Routing + Full More Accordion!) */
+.next { padding: 16px; display: grid; gap: 11px; position: sticky; top: 56px; }
+.next .k { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--kc-mut); }
+.next h3 { margin: 2px 0 0; font-size: 16px; }
+.nd { display: flex; justify-content: space-between; align-items: center; background: var(--kc-info-bg); color: var(--kc-info); border-radius: 10px; padding: 8px 11px; font-weight: 700; font-size: 13px; }
+.stg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 5px 0 4px; }
+.stg i { height: 6px; border-radius: 3px; background: var(--kc-track); }
+.stg i.on { background: var(--kc-blue); }
+.next p { margin: 0; color: var(--kc-mut); font-size: 12px; }
+.route-box {
+  padding: 11px; border-radius: 13px; border: 1px solid var(--kc-line); background: var(--kc-surface2);
+  display: grid; gap: 8px;
+}
+.closer-btn {
+  width: 100%; border: 1px solid color-mix(in oklab, var(--accent) 35%, var(--kc-line));
+  background: linear-gradient(135deg, #1b2560, #2f3c89); color: #fff;
+  border-radius: 11px; padding: 10px 12px; text-align: left; display: grid; gap: 2px;
+  box-shadow: 0 8px 20px -10px rgba(27,37,96,.65); transition: transform .16s var(--ease-out), filter .16s;
+}
+.closer-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.closer-btn b { font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
+.closer-btn small { font-size: 11.5px; color: #cfd6f7; }
+
+/* Exact PR #1 Meetings Sub-Tab */
+.mtg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; }
+.mtg-row { display: grid; grid-template-columns: 124px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 13px 16px; border-radius: 14px; background: var(--kc-surface); border: 1px solid var(--kc-line); }
+.mtg-row.is-today { border-left: 4px solid var(--success); }
+.mtg-row.is-resolved { opacity: .68; background: var(--kc-surface2); }
+
+/* ============================================================================
+   TAB 2: GROWTH & PARTNER BRANCH OVERSIGHT DASHBOARD (EXACT .gp-band INFOGRAPHIC)
+   ============================================================================ */
+.gp-band {
+  position: relative; border-radius: 24px; background-color: var(--gp-band);
+  background-image: radial-gradient(var(--gp-band-dot) 1px, transparent 1.5px); background-size: 22px 22px;
+  color: #fff; padding: 24px 26px 22px; overflow: hidden; box-shadow: 0 30px 60px -32px rgba(20,24,60,.62);
+}
+.gp-band::after {
+  content: ""; position: absolute; right: -160px; top: -200px; width: 620px; height: 620px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(150,215,168,.18), transparent 62%); pointer-events: none;
+}
+.gp-band > * { position: relative; z-index: 1; }
+.gp-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--gp-mint); }
+.gp-h1 { font-size: clamp(24px, 3.2vw, 38px); line-height: 1.08; font-weight: 900; letter-spacing: -.035em; margin: 8px 0 0; max-width: 960px; color: #fff; }
+.gp-h1 .m { color: var(--gp-mint); } .gp-h1 .w { color: var(--gp-wheat); }
+.gp-lede { color: var(--gp-band-soft); font-size: 14px; margin: 10px 0 0; max-width: 780px; }
+.gp-ctrls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.gp-bseg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--gp-band-fill); border: 1px solid var(--gp-band-line); }
+.gp-bseg button { height: 30px; padding: 0 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--gp-band-soft); background: none; border: 0; transition: all .14s; }
+.gp-bseg button:hover { color: #fff; }
+.gp-bseg button.on { background: #fff; color: #2F3C89; font-weight: 700; }
+.gp-bbtn { height: 34px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--gp-band-line); background: var(--gp-band-fill); color: #fff; font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+.gp-bbtn:hover { background: rgba(255,255,255,.15); }
+.gp-bbtn--w { background: #fff; color: #2F3C89; border-color: #fff; }
+.gp-pulse { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 11px; margin-top: 16px; }
+.gp-pt {
+  position: relative; border-radius: 16px; background: var(--gp-band-fill); border: 1px solid var(--gp-band-line);
+  padding: 13px 15px 9px; display: flex; flex-direction: column; gap: 3px; color: #fff; text-align: left;
+  transition: background .2s, transform .2s;
+}
+.gp-pt:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+.gp-pt .l { font-size: 11.5px; font-weight: 700; color: var(--gp-band-soft); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.gp-pt .v { font-size: 27px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+.gp-pt .s { font-size: 11.5px; color: var(--gp-band-soft); }
+.gp-dl { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+.gp-dl.up { background: rgba(150,215,168,.22); color: var(--gp-mint); }
+.gp-dl.dn { background: rgba(255,143,163,.22); color: #ffc2cd; }
+.gp-needs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.gp-nd {
+  display: flex; gap: 11px; align-items: center; text-align: left; padding: 11px 14px; border-radius: 14px;
+  background: rgba(255,255,255,.97); color: #14161b; box-shadow: 0 10px 26px rgba(10,14,40,.22); border: 0;
+  transition: transform .18s var(--ease-out);
+}
+.gp-nd:hover { transform: translateY(-2px); }
+.gp-nd .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; font-weight: 900; font-size: 13px; }
+.gp-nd.w .ic { background: #fff1d4; color: #8a4f00; }
+.gp-nd.l .ic { background: #fde8ec; color: #b4233c; }
+.gp-nd.g .ic { background: #e1f4e9; color: #0f7a4c; }
+.gp-nd b { display: block; font-size: 13px; line-height: 1.25; }
+.gp-nd span span { font-size: 11.5px; color: #545a66; }
+.gp-nd .go { margin-left: auto; color: #2F3C89; font-weight: 800; }
+:root[data-theme="dark"] .gp-nd { background: #1c2238; color: #eef1f8; }
+:root[data-theme="dark"] .gp-nd span span { color: #9fa9c2; }
+:root[data-theme="dark"] .gp-nd .go { color: #b5c3ff; }
+
+.branch-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.b-card {
+  background: var(--kc-surface); border: 1px solid var(--kc-line); border-radius: 20px; padding: 18px 20px;
+  box-shadow: var(--kc-shadow); display: grid; gap: 14px; position: relative; transition: transform .18s var(--ease-out), box-shadow .18s;
+}
+.b-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.b-card.is-cold { border-color: var(--danger-border); box-shadow: 0 0 0 1px color-mix(in oklab, var(--danger) 28%, transparent), var(--kc-shadow); }
+.b-ring { width: 64px; height: 64px; position: relative; flex: none; }
+.b-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.b-ring circle { fill: none; stroke-width: 7; }
+.b-ring .tr { stroke: var(--kc-track); }
+.b-ring .va { stroke-linecap: round; transition: stroke-dashoffset .9s var(--ease-out); }
+.b-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 16px; font-weight: 800; }
+.b-bars { display: flex; align-items: flex-end; gap: 5px; height: 42px; padding-top: 4px; }
+.b-bars i { flex: 1; border-radius: 4px 4px 0 0; min-height: 4px; background: color-mix(in oklab, var(--kc-blue) 30%, var(--kc-track)); }
+.b-bars i.hi { background: var(--kc-blue); }
+.b-bars i.cold { background: var(--danger); opacity: .65; }
+.stale-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 650; }
+.stale-bar.ok { background: var(--gp-gain-soft); color: var(--gp-gain); }
+.stale-bar.warn { background: var(--gp-warn-soft); color: var(--gp-warn); }
+.stale-bar.cold { background: var(--gp-loss-soft); color: var(--gp-loss); }
+
+/* Toggle Switch, Tables & Modals */
+.sw { position: relative; width: 38px; height: 22px; border-radius: 999px; border: 0; background: var(--border-strong); padding: 0; transition: background .16s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.22); transition: transform .16s; }
+.sw.is-on { background: #149e66; }
+.sw.is-on::after { transform: translateX(16px); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--kc-mut); background: var(--kc-surface2); border-bottom: 1px solid var(--kc-line); }
+.tbl td { padding: 11px 14px; border-bottom: 1px solid color-mix(in oklab, var(--kc-line) 75%, transparent); vertical-align: middle; }
+.inp { width: 100%; border: 1px solid var(--kc-line); border-radius: 9px; background: var(--kc-surface2); padding: 8px 11px; font-size: 13px; outline: none; }
+.inp:focus { border-color: var(--kc-blue); background: var(--kc-surface); }
+
+.modal-bg { position: fixed; inset: 0; z-index: 160; background: rgba(14,18,34,.5); backdrop-filter: blur(5px); display: grid; place-items: center; padding: 16px; animation: mo-pop .18s var(--ease-out) both; }
+.modal { width: 100%; max-width: 570px; background: var(--kc-surface); border: 1px solid var(--kc-line); border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; display: grid; }
+.modal__hd { padding: 16px 20px; border-bottom: 1px solid var(--kc-line); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.modal__bd { padding: 16px 20px; display: grid; gap: 12px; max-height: 76vh; overflow-y: auto; }
+.modal__ft { padding: 12px 20px; border-top: 1px solid var(--kc-line); background: var(--kc-surface2); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.slot-btn { padding: 10px 13px; border-radius: 11px; border: 1px solid var(--kc-line); background: var(--kc-surface); font-size: 13px; font-weight: 650; display: flex; justify-content: space-between; align-items: center; transition: all .14s; }
+.slot-btn:hover { border-color: var(--kc-blue); background: var(--kc-info-bg); color: var(--kc-navfg); transform: translateX(2px); }
+
+.portal-toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 200;
+  background: #14182a; color: #fff; border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 14px 36px rgba(0,0,0,.38); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all .22s;
+}
+.portal-toast.is-on { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1240px) { .rec-grid { grid-template-columns: 320px minmax(0,1fr); } .next { grid-column: 1 / -1; position: static; } .branch-cards { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .rec-shell { grid-template-columns: 1fr; } .rec-rail { display: none; } .band, .gp-pulse, .gp-needs, .facts { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="mockbar" aria-label="PR #5 Mock-up Switcher">
+  <span class="mockbar__badge">PR #5 · Partner Branch Recruiting · v3 Exact Desk Parity</span>
+  <div class="mockbar__tabs" role="tablist">
+    <button type="button" class="mockbar__tab" role="tab" data-screen="desk" aria-selected="true">1 · Partner Branch Desk (100% Identical + Book Andrew)</button>
+    <button type="button" class="mockbar__tab" role="tab" data-screen="growth" aria-selected="false">2 · Growth &amp; Branch Oversight Dashboard</button>
+    <button type="button" class="mockbar__tab" role="tab" data-screen="pods" aria-selected="false">3 · Andrew · Pod Spin-Up &amp; Routing</button>
+    <button type="button" class="mockbar__tab" role="tab" data-screen="lists" aria-selected="false">4 · Andrew · MMI Drop-In &amp; Collisions</button>
+  </div>
+  <button type="button" class="mockbar__btn" id="btn-replay">↻ Replay Motion</button>
+  <button type="button" class="mockbar__btn" id="btn-theme">☾ Dark</button>
+</nav>
+
+<!-- ==========================================================================
+     TAB 1: 100% IDENTICAL PR #1 + LIVE PORTAL RECRUITING DESK (POD-LOCKED)
+     ========================================================================== -->
+<section class="rec-view" id="screen-desk">
+  <div class="rec-shell">
+    <aside class="rec-rail">
+      <div class="logo"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+      <div class="it on" data-d-sub="kc">Recruiting <span class="pill">42</span></div>
+      <div class="it" data-d-sub="meetings">Meetings <span class="pill" id="d-rail-mtgs">4</span></div>
+      <div class="it" data-d-toast="Opens My set-up (Local Quo line + Outlook calendar)">My set-up <span class="pill">✓</span></div>
+      <div class="lock-box">
+        🔒 <b id="d-rail-role">Setter view · Summit</b><br/>
+        100% identical to Recruiting desk · Strictly walled to <b>Summit Home Lending</b> · Zero CSV export · Zero Admin settings.
+      </div>
+    </aside>
+    <main class="rec-page" id="desk-root"></main>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     TAB 2: GROWTH DASHBOARD ("Partner branches") + RECRUITING DASHBOARD
+     ========================================================================== -->
+<section class="rec-view" id="screen-growth" hidden>
+  <div class="rec-shell">
+    <aside class="rec-rail" id="growth-rail">
+      <div class="logo"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+      <div class="it">Dashboard</div>
+      <div class="it on" id="g-nav-growth" data-g-surf="growth">Growth <span class="pill">NEW</span></div>
+      <div class="it">Paths</div>
+      <div class="it">Queue <span class="pill">24</span></div>
+      <div class="it" id="g-nav-rec" data-g-surf="recruiting">Recruiting</div>
+      <div class="it">Interviews</div>
+      <div class="it">Roster</div>
+      <div class="it">Settings</div>
+    </aside>
+    <main class="rec-page" id="growth-root"></main>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     TAB 3: ANDREW — PARTNER PODS, GUIDED QUO SPIN-UP & CALL ROUTING
+     ========================================================================== -->
+<section class="rec-view" id="screen-pods" hidden>
+  <div class="rec-shell">
+    <aside class="rec-rail">
+      <div class="logo"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+      <div class="it">Dashboard</div>
+      <div class="it">Growth</div>
+      <div class="it on">Recruiting <span class="pill">3 pods</span></div>
+      <div class="it">Interviews</div>
+      <div class="it">Roster</div>
+      <div class="it">Settings</div>
+    </aside>
+    <main class="rec-page" id="pods-root"></main>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     TAB 4: ANDREW — DAILY MMI MOVERS DROP-IN & ADMIN COLLISION QUEUE
+     ========================================================================== -->
+<section class="rec-view" id="screen-lists" hidden>
+  <div class="rec-shell">
+    <aside class="rec-rail">
+      <div class="logo"><span class="ease-wordmark">Ease<i>OS</i></span></div>
+      <div class="it">Dashboard</div>
+      <div class="it">Growth</div>
+      <div class="it on">Recruiting</div>
+      <div class="it">Interviews</div>
+      <div class="it">Roster</div>
+      <div class="it">Settings</div>
+    </aside>
+    <main class="rec-page" id="lists-root"></main>
+  </div>
+</section>
+
+<div class="modal-bg" id="modal-root" hidden></div>
+<div class="portal-toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("#toast"); el.textContent = msg; el.classList.add("is-on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("is-on"), 3100);
+  }
+
+  $$(".mockbar__tab").forEach((b) => b.addEventListener("click", () => {
+    $$(".mockbar__tab").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    ["desk","growth","pods","lists"].forEach((k) => { $(`#screen-${k}`).hidden = b.dataset.screen !== k; });
+  }));
+  $("#btn-theme").addEventListener("click", () => {
+    const d = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = d;
+    $("#btn-theme").textContent = d === "dark" ? "☀ Light" : "☾ Dark";
+  });
+  $("#btn-replay").addEventListener("click", () => { renderDesk(); renderGrowth(); renderPods(); renderLists(); toast("Replayed entrance & chart animations!"); });
+
+  // ========================================================================
+  // SHARED STATE (100% MADE-UP DATA — EXACT PR #1 + LIVE BOARD.MJS PARITY)
+  // ========================================================================
+  const K = { l: "Loan officer", b: "Branch manager", r: "Referral source" };
+  const TR = [["legend","Legend"],["hof","Hall of Famer"],["star","All-Star"],["starter","Starter"],["role","Role Player"],["rookie","Rookie"],["none","Unrated"]];
+  const ST = ["New","Attempting","Connected","In Conversation","Committed","Converted"];
+  const CALL_OUTCOMES = ["Reached them","Voicemail","No answer","Bad number"];
+  const REACHED_STEPS = [
+    ["book","Book a meeting"],
+    ["follow","Follow up on a date"],
+    ["ni","Not interested"],
+    ["dec","Declined"],
+    ["onb","Ready to onboard"]
+  ];
+
+  const S = {
+    persona: "setter", // "setter" (Riley) | "lead" (Jordan)
+    deskSub: "kc",     // "kc" | "meetings" | "upload" | "templates"
+    avail: true,
+    stopOpen: false,
+    stopItems: [
+      { id:"st1", title:"Morgan Ash texted STOP", sub:"Messaging paused automatically inside Summit Home Lending" },
+      { id:"st2", title:"Taylor Keller (Hall of Famer · $51.4M) overdue 12 business days", sub:"Top priority in Play of the day", jumpId:"l3" }
+    ],
+    // Exact PR #1 Key Contacts state
+    who: "mine", // "mine" | "pod"
+    f: "now",
+    okOnly: false,
+    days: 10,
+    q: "",
+    tiers: new Set(),
+    showTiers: false,
+    pan: "",
+    sel: false,
+    picked: new Set(),
+    coming: false,
+    play: "",
+    flt: { type:"", status:"", source:"", info:"" },
+    selLead: "l2",
+    leadTab: "messages",
+    compose: "", // "" | "manualCall" | "contact" | "email" | "later" | "emailReply" | "note"
+    callOut: "",
+    reachedStep: "",
+    callsToday: 14,
+    callGoal: 25,
+    ptsToday: 215,
+    bars: [3, 4, 2, 3, 2],
+    leadUploadDone: false,
+    mwho: "all",
+    mview: "upcoming",
+    leads: [
+      { id:"l2", name:"Marcus Holloway", init:"MH", k:"l", tr:"legend", ow:"Riley Gomez", co:"Lone Star Home Loans", state:"TX", nmls:"2041188",
+        vol:"$34.2M", units:78, src:"Branch Lead CSV", ph:"(469) 555-0162", em:"mholloway@example.test", tz:"1:40 PM",
+        d:9, st:3, re:"Free after 1 PM today if either Jordan or Andrew is around!", mm:true, pod:0,
+        msgs:[
+          { dir:"out", ch:"SMS", at:"Yesterday 3:14 PM · Riley (469) 555-0148", text:"Hi Marcus, this is Riley with Summit Home Lending — open to a quick 15-min chat with Jordan Mercer or our VP of Recruiting Andrew?" },
+          { dir:"in", ch:"SMS", at:"Today 9:42 AM", text:"Actually yes — I've got questions about platform tech & comp splits. Free after 1 PM today if either Jordan or Andrew is around!" }
+        ],
+        tl:[
+          { tag:"Reply", txt:'SMS reply: "Free after 1 PM today if either Jordan or Andrew is around!"', at:"Today 9:42 AM" },
+          { tag:"Text", txt:"Intro text sent via Summit Home Lending template", at:"Yesterday 3:14 PM" },
+          { tag:"Import", txt:"Uploaded by Jordan Mercer (1-way IN · 1-Owner Lock cleared)", at:"Dec 16" }
+        ] },
+      { id:"l3", name:"Taylor Keller", init:"TK", k:"b", tr:"hof", ow:"Riley Gomez", co:"Oakridge Lending", state:"TX", nmls:"1984201",
+        vol:"$51.4M", units:112, src:"MMI Daily Movers", ph:"(469) 555-0184", em:"tkeller@example.test", tz:"1:40 PM",
+        d:12, st:1, mm:true, pod:1,
+        msgs:[
+          { dir:"out", ch:"SMS", at:"Dec 14 · Riley (469) 555-0148", text:"Hi Taylor — left a quick voicemail on how branch leaders run correspondent pricing inside Ease OS." }
+        ],
+        tl:[
+          { tag:"Call", txt:"Voicemail (0:38) · Play recording · AI summary saved", at:"12 bus. days ago" },
+          { tag:"MMI List", txt:"Dropped into Summit Home Lending ($51.4M / 112 units · Read-only)", at:"Dec 10" }
+        ] },
+      { id:"l1", name:"Hannah Lin", init:"HL", k:"l", tr:"star", ow:"Riley Gomez", co:"Metro Capital", state:"TX", nmls:"2119044",
+        vol:"$18.6M", units:44, src:"MMI Daily Movers", ph:"(469) 555-0133", em:"hlin@example.test", tz:"1:40 PM",
+        d:1, st:3, later:"2:30 PM", booked:"Today · 2:30 PM", host:"Jordan Mercer (Branch Lead)", mm:true,
+        msgs:[
+          { dir:"out", ch:"SMS", at:"Yesterday 4:05 PM · Riley (469) 555-0148", text:"Confirmed! Jordan Mercer (Summit Home Lending) is looking forward to talking with you today at 2:30 PM CT." },
+          { dir:"in", ch:"SMS", at:"Today 9:12 AM", text:"Looking forward to it — talk at 2:30!" }
+        ],
+        tl:[
+          { tag:"Meeting", txt:"15-min Intro Call booked on Jordan Mercer's Outlook calendar", at:"Yesterday 4:04 PM" },
+          { tag:"Call", txt:"Reached them · 3m 42s · Recording & transcript saved", at:"Yesterday 3:58 PM" }
+        ] },
+      { id:"l5", name:"Casey North", init:"CN", k:"l", tr:"legend", ow:"Riley Gomez", co:"Summit Creek Loans", state:"TX", nmls:"",
+        vol:"$44.0M", units:96, src:"MMI Daily Movers", ph:"(469) 555-0163", em:"cnorth@example.test", tz:"12:40 PM",
+        d:11, st:1, mm:true, pod:1,
+        msgs:[], tl:[{ tag:"Call", txt:"No answer · auto intro text sent", at:"11 bus. days ago" }] },
+      { id:"l6", name:"Drew Salas", init:"DS", k:"l", tr:"role", ow:"Riley Gomez", co:"Blue Oak Lending", state:"TX", nmls:"2290117",
+        vol:"$8.4M", units:22, src:"MMI Daily Movers", ph:"(469) 555-0155", em:"dsalas@example.test", tz:"7:40 AM",
+        d:8, st:1, isnew:1, mm:false,
+        msgs:[{ dir:"out", ch:"Email", at:"8 bus. days ago", text:"Sent Summit Home Lending platform overview" }],
+        tl:[{ tag:"Email", txt:"Sent Summit Home Lending overview", at:"8 bus. days ago" }] },
+      { id:"l7", name:"Robin Hale", init:"RH", k:"r", tr:"starter", ow:"Jordan Mercer", co:"Brazos Realty Group", state:"TX", nmls:"2011873",
+        vol:"$14.5M", units:36, src:"Branch Lead CSV", ph:"(469) 555-0134", em:"rhale@example.test", tz:"1:40 PM",
+        d:2, st:2, coming:"Mon, Dec 21", mm:false,
+        msgs:[], tl:[{ tag:"Call", txt:"Reached them — follow up Mon, Dec 21", at:"2 days ago" }] },
+      { id:"l8", name:"Morgan Ash", init:"MA", k:"l", tr:"rookie", ow:"Riley Gomez", co:"Lakeside Loans", state:"TX", nmls:"2310044",
+        vol:"$3.1M", units:9, src:"MMI Daily Movers", ph:"(469) 555-0149", em:"mash@example.test", tz:"1:40 PM",
+        d:15, st:1, bad:1, mm:false,
+        msgs:[{ dir:"in", ch:"SMS", at:"Today 9:12 AM", text:"STOP" }],
+        tl:[{ tag:"STOP", txt:"Replied STOP — texting paused automatically", at:"Today 9:12 AM" }] },
+      { id:"l4", name:"Noah Reyes", init:"NR", k:"l", tr:"starter", ow:"Riley Gomez", co:"Trinity Mortgage", state:"TX", nmls:"2190814",
+        vol:"$12.1M", units:31, src:"MMI Daily Movers", ph:"(469) 555-0199", em:"nreyes@example.test", tz:"1:40 PM",
+        d:0, st:2, touchedToday:true, touchedKind:"text", mm:true,
+        msgs:[{ dir:"out", ch:"SMS", at:"Today 10:05 AM · Riley (469) 555-0148", text:"Left a quick voicemail — text me here whenever is easiest!" }],
+        tl:[{ tag:"Text", txt:"Outbound text reset overdue clock to 0 days", at:"Today 10:05 AM" }] },
+    ],
+    meetings: [
+      { id:"mt1", lead:"Hannah Lin", co:"Metro Capital", tier:"All-Star", whenDay:"Today", whenTime:"2:30 PM CT", sortKey:1, setter:"Riley Gomez", host:"Jordan Mercer (Branch Lead)", status:"upcoming", note:"15-min Intro · $18.6M TX LO from MMI Movers" },
+      { id:"mt2", lead:"Devon Brooks", co:"Alamo Home Loans", tier:"Legend", whenDay:"Tomorrow", whenTime:"11:00 AM ET", sortKey:2, setter:"Riley Gomez", host:"Andrew McLeod (Corporate Closer)", status:"upcoming", note:"🚀 Escalated to Andrew to help push narrative on tech & comp" },
+      { id:"mt3", lead:"Elena Park", co:"Trinity Mortgage", tier:"Starter", whenDay:"Yesterday", whenTime:"4:00 PM CT", sortKey:0, setter:"Riley Gomez", host:"Jordan Mercer (Branch Lead)", status:"needs", note:"Scheduled 15-min call — mark Held or No-show" },
+    ],
+
+    // Tab 2: Growth & Branch Oversight state
+    growthRange: "thisWeek",
+    growthSurface: "growth", // "growth" | "recruiting"
+    branches: [
+      { id:"p1", name:"Summit Home Lending", domain:"summithl.example", area:"Dallas / TX (469)", lead:"Jordan Mercer", setter:"Riley Gomez",
+        status:"healthy", lastCallLabel:"14 min ago", daysSinceLastCall:0, staleLeads:2, totalLeads:42,
+        callsWeek:146, callGoal:125, connectPct:24, bookedWeek:6, andrewAssists:2, onboarding:2, hires:2, volBrought:"$34.2M",
+        dailyCalls:[22, 28, 31, 26, 25, 14, 0], leadCanUpload:true, leadCanEditTemplates:true, routeAndrew:true, routeEric:false },
+      { id:"p2", name:"Harbor Branch Team", domain:"harborbranch.example", area:"Tampa / FL (813)", lead:"Elena Vance", setter:"Sam Okafor",
+        status:"warn", lastCallLabel:"2 days ago", daysSinceLastCall:2, staleLeads:9, totalLeads:31,
+        callsWeek:78, callGoal:100, connectPct:19, bookedWeek:3, andrewAssists:1, onboarding:1, hires:1, volBrought:"$19.8M",
+        dailyCalls:[24, 19, 18, 17, 0, 0, 0], leadCanUpload:true, leadCanEditTemplates:false, routeAndrew:true, routeEric:false },
+      { id:"p3", name:"Crestview Mortgage", domain:"crestview.example", area:"Phoenix / AZ (480)", lead:"Alex Rivera", setter:"Casey Vance",
+        status:"cold", lastCallLabel:"6 days ago", daysSinceLastCall:6, staleLeads:19, totalLeads:28,
+        callsWeek:12, callGoal:100, connectPct:8, bookedWeek:0, andrewAssists:0, onboarding:0, hires:0, volBrought:"$0",
+        dailyCalls:[12, 0, 0, 0, 0, 0, 0], leadCanUpload:true, leadCanEditTemplates:false, routeAndrew:true, routeEric:false },
+    ],
+
+    // Tab 3 & 4
+    selPod: "p1",
+    podMembers: {
+      p1: [
+        { id:"m1", role:"Branch Lead", name:"Jordan Mercer", email:"jmercer@summithl.example", quo:"(469) 555-0112", quoOk:true, calOk:true, testOk:true, invited:true },
+        { id:"m2", role:"Setter", name:"Riley Gomez", email:"rgomez@summithl.example", quo:"(469) 555-0148", quoOk:true, calOk:null, testOk:true, invited:true }
+      ],
+      p2: [
+        { id:"m3", role:"Branch Lead", name:"Elena Vance", email:"evance@harborbranch.example", quo:"(813) 555-0190", quoOk:true, calOk:true, testOk:true, invited:true },
+        { id:"m4", role:"Setter", name:"Sam Okafor", email:"sokafor@harborbranch.example", quo:"", quoOk:false, calOk:null, testOk:false, invited:false }
+      ],
+      p3: [
+        { id:"m5", role:"Branch Lead", name:"Alex Rivera", email:"arivera@crestview.example", quo:"(480) 555-0155", quoOk:true, calOk:true, testOk:true, invited:true },
+        { id:"m6", role:"Setter", name:"Casey Vance", email:"cvance@crestview.example", quo:"(480) 555-0161", quoOk:true, calOk:null, testOk:true, invited:true }
+      ]
+    },
+    templates: [
+      { id:"tp1", name:"Intro Text (Mover)", body:"Hi {{firstName}}, this is {{setterName}} with {{branchName}} — noticed you're active in TX and wanted to see if you're open to a quick 15-min chat with {{leadName}} or our VP of Recruiting Andrew?" },
+      { id:"tp2", name:"15-Min Call Confirmation", body:"Confirmed! {{hostName}} is looking forward to talking with you at {{meetingTime}}. Reply here anytime if you need to shift." }
+    ],
+    uploadDone: false,
+    collisions: [
+      { id:"col1", prospect:"Devon Carter", nmls:"1842910", state:"TX", vol:"$18.4M / 46 units", currentOwner:"Corporate Pool (Eric)", requestedBy:"Summit Home Lending (MMI Drop-In)", lastTouch:"2 days ago", resolved:null },
+      { id:"col2", prospect:"Priya Nair", nmls:"2019442", state:"FL", vol:"$24.1M / 61 units", currentOwner:"Harbor Branch Team", requestedBy:"Summit Home Lending (Branch Lead CSV)", lastTouch:"Yesterday", resolved:null },
+    ]
+  };
+
+  // Exact PR #1 Key Contacts filter predicates
+  const waits = (l) => !l.touchedToday && !l.later && !l.coming && !l.bad && l.d >= 7;
+  const awake = (l) => { const m = /^(\d+):\d+ (AM|PM)$/.exec(l.tz || "1:00 PM"); let h = Number(m[1]) % 12 + (m[2] === "PM" ? 12 : 0); return h >= 9 && h < 19; };
+  const mineOr = (l) => S.who === "pod" || l.ow === (S.persona === "lead" ? "Jordan Mercer" : "Riley Gomez") || S.persona === "lead";
+  const okPass = (l) => !S.okOnly || awake(l);
+  const F = {
+    now:["Call now", (l) => waits(l) || (l.re && !l.touchedToday && !l.bad)],
+    td:["Today's meetings", (l) => !!l.later && !l.touchedToday],
+    re:["Replied", (l) => !!l.re && !l.touchedToday],
+    un:["Not touched", (l) => !l.touchedToday && !l.bad && l.d >= S.days],
+    nw:["New this week", (l) => !!l.isnew],
+    dn:["Contacted today", (l) => !!l.touchedToday],
+    bad:["Bad number", (l) => !!l.bad],
+    all:["All", () => true],
+  };
+  const inFlt = (l) => (!S.flt.type || l.k === S.flt.type) && (!S.flt.source || l.src === S.flt.source) && (!S.flt.info || !l.nmls) && (!S.flt.status || ST[l.st] === S.flt.status);
+  const inTier = (l) => !S.tiers.size || S.tiers.has(l.tr);
+
+  // ========================================================================
+  // TAB 1: 100% IDENTICAL PR #1 + LIVE BOARD.MJS DESK + 1-CLICK CALL ROUTING
+  // ========================================================================
+  function renderDesk(floatPts = 0) {
+    const isLead = S.persona === "lead";
+    const pod = S.branches[0];
+    $("#d-rail-role").textContent = isLead ? "Branch Lead · Summit" : "Setter · Summit";
+    $("#d-rail-mtgs").textContent = S.meetings.filter((m) => m.status === "upcoming" || m.status === "needs").length;
+
+    const circBand = 138.2;
+    const bandOff = (circBand * (1 - Math.min(1, S.callsToday / S.callGoal))).toFixed(1);
+    const maxB = Math.max(...S.bars, 1);
+
+    // Filter rows
+    const q = (S.q || "").trim().toLowerCase();
+    let vis = S.leads.filter((l) => mineOr(l) && inFlt(l) && inTier(l) && okPass(l) && F[S.f][1](l));
+    if (S.play) vis = S.leads.filter((l) => mineOr(l) && okPass(l) && waits(l)).slice(0, 4);
+    if (q) vis = S.leads.filter((l) => mineOr(l) && okPass(l) && (l.name + " " + l.co + " " + l.ph + " " + l.nmls).toLowerCase().includes(q));
+
+    const cur = S.leads.find((l) => l.id === S.selLead) || vis[0] || S.leads[0];
+    const fn = cur.name.split(" ")[0];
+    const daysShown = cur.touchedToday ? 0 : cur.d;
+    const isOver = !cur.touchedToday && (cur.d >= 7 || cur.manualReq);
+    const circLead = 163.4;
+    const leadOff = (circLead * (1 - (cur.touchedToday ? 0.04 : Math.min(1, daysShown / 14)))).toFixed(1);
+
+    const rowHtml = (l) => {
+      const callReq = (l.d >= 7 || l.manualReq) && !l.touchedToday && !l.bad && !l.later;
+      const done = !!l.touchedToday;
+      const isTodayMtg = !!l.later && !done;
+      const sub = l.re && !done ? `"${esc(l.re)}"` : isTodayMtg ? `Intro meeting · ${esc(l.co)} · ${l.tz} there` : `${esc(l.co)} · ${l.bad ? "STOP / Bad number" : l.booked ? "Booked · " + l.booked : l.vol + " · " + l.tz}`;
+      const badge = done ? `<i class="ck done" title="Contacted today">✓</i>` : callReq ? `<i class="ck" title="Call required">✓</i>` : `<i class="ck no">✓</i>`;
+      const rightCell = isTodayMtg
+        ? `<span class="r"><b style="font-size:13.5px;color:var(--kc-good);">${esc(l.later)}</b><small>today's mtg</small></span>`
+        : `<span class="r ${done ? "done" : callReq ? "late" : ""}"><b class="num">${done ? "0" : l.d}</b><small>${done ? esc(l.touchedKind || "today") : l.coming ? esc(l.coming) : l.d === 1 ? "day" : "days"}</small></span>`;
+      return `<button type="button" class="qrow${S.sel ? " pick" : ""}${S.picked.has(l.id) ? " on" : ""}" data-d-lead="${l.id}" aria-current="${l.id === cur.id ? "true" : "false"}">
+        ${S.sel ? `<span class="bx"></span>` : ""}<span class="dot ${l.k}" title="${K[l.k]}"></span>
+        <span><b>${esc(l.name)}${l.tr === "legend" ? `<span class="tchip">Legend</span>` : l.tr === "hof" ? `<span class="tchip hof">Hall of Famer</span>` : ""}</b><small>${sub}</small></span>
+        ${rightCell}${badge}
+      </button>`;
+    };
+
+    const podList = S.f === "now" && !q && !S.play ? vis.filter((l) => l.pod && !l.touchedToday && !l.re) : [];
+    const rest = vis.filter((l) => !podList.includes(l));
+    const hd = (w, n) => `<div class="gh"><span>${w}</span><span class="num">${n}</span></div>`;
+    let rowsHtml = "";
+    if (S.play) rowsHtml += `<div class="gh"><span>Play: ${esc(S.play)}</span><button type="button" class="act" data-stop-play>Stop play</button></div>`;
+    if (podList.length) rowsHtml += `<div class="gh"><span>Play of the day: Legends first</span><button type="button" class="act" data-run-play>Work it</button></div>${podList.map(rowHtml).join("")}`;
+    const rep = rest.filter((l) => l.re && !l.touchedToday);
+    if (rep.length) rowsHtml += hd("Replied", rep.length) + rep.map((l) => rowHtml(l) + `<button type="button" class="hand" data-handled="${l.id}">Mark handled</button>`).join("");
+    const td = S.leads.filter((l) => mineOr(l) && inFlt(l) && inTier(l) && okPass(l) && l.later && !l.touchedToday && (S.f === "now" || S.f === "td" || S.f === "all"));
+    if (td.length) rowsHtml += hd("Today's meetings & results", td.length) + td.map(rowHtml).join("");
+    const due = rest.filter((l) => !l.re && !l.later && waits(l)).sort((x, y) => y.d - x.d);
+    if (due.length) rowsHtml += hd("Time to call", due.length) + due.map(rowHtml).join("");
+    const allPod = S.leads.filter((l) => mineOr(l) && inTier(l) && inFlt(l) && okPass(l));
+    const up = (S.f === "now" && !q && !S.play ? allPod : rest).filter((l) => l.coming && !l.touchedToday);
+    if (up.length) rowsHtml += `<div class="gh"><button type="button" class="tog" data-coming>${S.coming ? "▾" : "▸"} Coming up</button><span class="num">${up.length}</span></div>${S.coming || S.f !== "now" ? up.map(rowHtml).join("") : `<p style="margin:0;padding:0 10px 6px;font-size:12px;color:var(--kc-mut);">Mon, Dec 21 · ${up.length}</p>`}`;
+    const oth = rest.filter((l) => !l.re && !l.touchedToday && !waits(l) && !l.later && !l.coming);
+    if (oth.length) rowsHtml += hd(S.f === "bad" ? "Bad number" : "In touch", oth.length) + oth.map(rowHtml).join("");
+    const dn = rest.filter((l) => l.touchedToday);
+    if (dn.length) rowsHtml += hd("Contacted today", dn.length) + dn.map(rowHtml).join("");
+
+    // Inline Composer (EXACT live board.mjs Manual Call Log + Log Contact + Email + Follow up later + Log email reply + Note!)
+    let compHtml = "";
+    if (S.compose === "manualCall") {
+      compHtml = `<div class="composer" id="comp-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b>📞 Log a call made outside the Hub · ${esc(cur.name)}</b>
+          <button type="button" class="kbtn sm" data-comp-close>Cancel</button>
+        </div>
+        <div style="font-size:12px;color:var(--kc-mut);">Pick how the call went — counts toward Summit's daily call goal, points, and resets the outreach ring to 0 days.</div>
+        <div class="outs">${CALL_OUTCOMES.map((o) => `<button type="button" data-call-out="${esc(o)}" aria-pressed="${S.callOut === o ? "true" : "false"}">${esc(o)}</button>`).join("")}</div>
+        ${S.callOut === "Reached them" ? `
+          <div style="display:grid;gap:5px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--kc-mut);">Next step after reaching them:</span>
+            <div class="outs">${REACHED_STEPS.map(([id, lbl]) => `<button type="button" data-r-step="${id}" aria-pressed="${S.reachedStep === id ? "true" : "false"}">${esc(lbl)}</button>`).join("")}</div>
+          </div>` : ""}
+        <textarea id="comp-note" rows="2" placeholder="Recruiting call notes (who you spoke with, hot buttons, comp/tech questions)…"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="kbtn sm" data-save-call="stay">Save &amp; stay</button>
+          <button type="button" class="kbtn sm pri" data-save-call="next">Save &amp; next →</button>
+        </div>
+      </div>`;
+    } else if (S.compose === "contact") {
+      compHtml = `<div class="composer" id="comp-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><b>Log contact · ${esc(cur.name)}</b><button type="button" class="kbtn sm" data-comp-close>Cancel</button></div>
+        <div style="font-size:12px;color:var(--kc-mut);">A contact that wasn't a call (LinkedIn DM, in-person coffee, event). Logged on timeline, not counted as a dial.</div>
+        <select id="comp-ctype"><option>LinkedIn / Social DM</option><option>In-person / Coffee</option><option>External Text</option><option>Referral Intro</option></select>
+        <textarea id="comp-note" rows="2" placeholder="Quick summary of the contact…"></textarea>
+        <div style="display:flex;justify-content:flex-end;"><button type="button" class="kbtn sm pri" data-save-other="Contact">Save contact</button></div>
+      </div>`;
+    } else if (S.compose === "email") {
+      compHtml = `<div class="composer" id="comp-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><b>Email ${esc(cur.name)} (${esc(cur.em)})</b><button type="button" class="kbtn sm" data-comp-close>Cancel</button></div>
+        <input type="text" id="comp-subj" value="Quick question about your ${esc(cur.co)} pipeline" />
+        <textarea id="comp-note" rows="2">Hi ${esc(fn)}, wanted to share how Summit Home Lending is running on Ease OS. Free for a quick 15-min look with Jordan or Andrew?</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><small style="color:var(--kc-good);font-weight:600;">Resets outreach clock to 0 days</small><button type="button" class="kbtn sm pri" data-save-other="Email">Send email</button></div>
+      </div>`;
+    } else if (S.compose === "later") {
+      compHtml = `<div class="composer" id="comp-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><b>Follow up later · ${esc(cur.name)}</b><button type="button" class="kbtn sm" data-comp-close>Cancel</button></div>
+        <div style="font-size:12px;color:var(--kc-mut);">They come back to your Key contacts on that day. Logged on timeline, not counted as a call.</div>
+        <input type="date" id="comp-date" value="2026-12-23" />
+        <textarea id="comp-note" rows="2" placeholder="Optional note (e.g., finishing a big closing this week)…"></textarea>
+        <div style="display:flex;justify-content:flex-end;"><button type="button" class="kbtn sm pri" data-save-later>Set follow-up date</button></div>
+      </div>`;
+    } else if (S.compose === "emailReply") {
+      compHtml = `<div class="composer" id="comp-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><b>Log an email reply · ${esc(cur.name)}</b><button type="button" class="kbtn sm" data-comp-close>Cancel</button></div>
+        <textarea id="comp-note" rows="2" placeholder="Paste or summarize their email reply…"></textarea>
+        <div style="display:flex;justify-content:flex-end;"><button type="button" class="kbtn sm pri" data-save-other="Email reply">Log email reply</button></div>
+      </div>`;
+    } else if (S.compose === "note") {
+      compHtml = `<div class="composer" id="comp-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><b>Internal pod note · ${esc(cur.name)}</b><button type="button" class="kbtn sm" data-comp-close>Cancel</button></div>
+        <textarea id="comp-note" rows="2" placeholder="Visible to Summit Home Lending pod + Recruiting Admin only…"></textarea>
+        <div style="display:flex;justify-content:flex-end;"><button type="button" class="kbtn sm pri" data-save-other="Note">Save note</button></div>
+      </div>`;
+    }
+
+    // Center Lead 4 Sub-Tabs (EXACT PR #1: Messages | Activity timeline | Production & Situations | More about)
+    let tabPane = "";
+    if (S.leadTab === "messages") {
+      tabPane = `<div class="msg-stream">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <b style="font-size:13px;">SMS &amp; Email conversation</b>
+          ${cur.re && !cur.touchedToday ? `<button type="button" class="kbtn sm ok" data-handled="${cur.id}">Mark reply handled</button>` : `<span style="font-size:11.5px;color:var(--kc-mut);">Two-way local Quo (469) 555-0148 + Outlook replies</span>`}
+        </div>
+        ${cur.msgs.length ? cur.msgs.map((m) => `<div class="bubble ${m.dir}">
+          <div>${esc(m.text)}</div>
+          <div class="bubble__meta"><span>${m.dir === "in" ? esc(fn) : "Riley"} · ${esc(m.ch)}</span><span>${esc(m.at)}</span></div>
+        </div>`).join("") : `<div style="font-size:13px;color:var(--kc-mut);padding:6px 0;">No messages yet — send a quick text below (automatically resets the outreach clock to 0).</div>`}
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <input class="inp" id="d-sms-in" style="background:var(--kc-surface);" placeholder="Text ${esc(fn)} from (469) 555-0148 (resets clock to 0 days)…" />
+          <button type="button" class="kbtn pri sm" id="d-sms-send">Send text</button>
+        </div>
+      </div>`;
+    } else if (S.leadTab === "timeline") {
+      tabPane = `<div style="display:grid;gap:8px;">
+        <div class="chips" style="gap:4px;">${["All","Calls","Texts","Emails","Notes","Other contact","Status"].map((x, i) => `<button type="button" class="kchip" aria-pressed="${i === 0}" data-d-toast="Filtered timeline: ${x}">${x}</button>`).join("")}</div>
+        ${cur.tl.map((t) => `<div class="tl-item${t.fresh ? " is-new" : ""}"><span class="tl-tag">${esc(t.tag)}</span><span>${esc(t.txt)}</span><span class="tl-time">${esc(t.at)}</span></div>`).join("")}
+      </div>`;
+    } else if (S.leadTab === "production") {
+      tabPane = `<div style="display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--kc-surface2);border:1px solid var(--kc-line);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <b style="font-size:13.5px;">Production (Pre-loaded from MMI / Admin · Read-Only)</b>
+          <span class="ktag">🔒 Manual Model Match lookup disabled</span>
+        </div>
+        <div class="facts" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="fact"><small>Last 12 months</small><b>${esc(cur.vol)} · ${cur.units} loans</b></div>
+          <div class="fact"><small>Average loan</small><b>$438K</b></div>
+          <div class="fact"><small>Source list</small><b>${esc(cur.src)}</b></div>
+        </div>
+        <div style="font-size:12px;color:var(--kc-mut);">Which situations hit:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;">
+          <label><input type="checkbox" checked> Paying too much to Uncle Sam</label>
+          <label><input type="checkbox"> Lion's share of work, not money</label>
+          <label><input type="checkbox" checked> Tech and support behind</label>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12.5px;"><span style="color:var(--kc-mut);font-weight:600;">Referrer:</span><input type="text" value="Jordan Mercer (Auto-set on Convert)" style="flex:1;border:1px solid var(--kc-line);background:var(--kc-surface);border-radius:8px;padding:4px 9px;" /></div>
+      </div>`;
+    } else {
+      tabPane = `<div style="display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--kc-surface2);border:1px solid var(--kc-line);font-size:13px;">
+        <div><b>Status path (shared Corporate stages):</b> New · Attempting · Connected · In Conversation · Committed · Converted · Nurture · Not Interested · Declined</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12.5px;">
+          <div><span style="color:var(--kc-mut);">Goes by:</span> <b>none</b> <button type="button" class="linkbtn" data-d-toast="Edit preferred name">Edit</button></div>
+          <div><span style="color:var(--kc-mut);">Email:</span> <b>${esc(cur.em)}</b> <button type="button" class="linkbtn" data-d-toast="Edit email">Edit</button></div>
+          <div><span style="color:var(--kc-mut);">Source:</span> <b>${esc(cur.src)}</b></div>
+          <div><span style="color:var(--kc-mut);">Auto-Onboarding Domain:</span> <b>🌐 @summithl.example</b></div>
+          <div><span style="color:var(--kc-mut);">Texts policy:</span> <b>${cur.bad ? "Texted STOP (paused)" : "OK to text (B2B)"}</b></div>
+          <div><span style="color:var(--kc-mut);">Pod isolation:</span> <b>🔒 Summit Home Lending only</b></div>
+        </div>
+      </div>`;
+    }
+
+    const okCount = S.leads.filter((l) => mineOr(l) && inFlt(l) && inTier(l) && F[S.f][1](l) && awake(l)).length;
+    const baseTiers = S.leads.filter((l) => mineOr(l) && inFlt(l) && okPass(l) && F[S.f][1](l));
+    const pick = (k, w, opts) => `<label>${w}<select data-flt="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}"${S.flt[k] === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+
+    $("#desk-root").innerHTML = `
+      <div class="rec-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+            <span class="ktag dom">🌐 Summit Home Lending (@summithl.example)</span>
+            <span class="ktag lock">🔒 Export blocked · Pod-isolated</span>
+          </div>
+          <h1>${S.deskSub === "meetings" ? "Meetings" : S.deskSub === "upload" ? "Upload my branch list" : S.deskSub === "templates" ? "Branch templates" : "Key contacts"}</h1>
+          <p>Who to call next. Replies first, then whoever has waited longest — 100% identical to Recruiting desk.</p>
+        </div>
+        <div class="rec-acts">
+          <div class="seg" role="group" aria-label="Preview persona">
+            <button type="button" data-persona="setter" aria-pressed="${!isLead ? "true" : "false"}">Setter (Riley)</button>
+            <button type="button" data-persona="lead" aria-pressed="${isLead ? "true" : "false"}">Branch Lead (Jordan)</button>
+          </div>
+          ${isLead ? `<button type="button" class="kbtn" data-d-sub="upload">⬆ Upload list</button>` : ""}
+          <button type="button" class="kbtn" data-d-toast="Opens My set-up (Quo phone & Outlook calendar)">My set-up</button>
+          <button type="button" class="kbtn ${S.avail ? "ok" : ""}" id="d-avail">${S.avail ? "● Available" : "○ Away"}</button>
+          <button type="button" class="kbtn pri" id="d-add-p">+ Add prospect</button>
+        </div>
+      </div>
+
+      <div class="rec-tabs" role="tablist">
+        <button type="button" class="rec-tab ${S.deskSub === "kc" ? "on" : ""}" data-d-sub="kc">Key contacts <span class="tbadge">${S.leads.length}</span></button>
+        <button type="button" class="rec-tab ${S.deskSub === "meetings" ? "on" : ""}" data-d-sub="meetings">Meetings <span class="tbadge">${S.meetings.filter((m) => m.status !== "held" && m.status !== "noshow").length}</span></button>
+        ${isLead ? `<button type="button" class="rec-tab ${S.deskSub === "upload" ? "on" : ""}" data-d-sub="upload">⬆ Upload my list</button>` : ""}
+        <button type="button" class="rec-tab ${S.deskSub === "templates" ? "on" : ""}" data-d-sub="templates">Templates</button>
+      </div>
+
+      <!-- Exact PR #1 Animated Navy Call Band -->
+      <div class="band">
+        <div>
+          <div class="band-ring">
+            <svg viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="22"/><circle class="fi" cx="26" cy="26" r="22" stroke-dasharray="${circBand}" stroke-dashoffset="${bandOff}"/></svg>
+            <span class="num">${S.callsToday}</span>
+          </div>
+          <div><b>${S.callsToday} of ${S.callGoal} calls</b><small>${Math.max(0, S.callGoal - S.callsToday)} more hits your goal</small></div>
+        </div>
+        <div>
+          <div><b>Calls by hour</b><small>9 AM to now</small></div>
+          <div class="bars">${S.bars.map((b, i) => `<i class="mo-grow${i === S.bars.length - 1 ? " now" : ""}" style="--i:${i};height:${Math.max(16, (b / maxB) * 100)}%"></i>`).join("")}</div>
+        </div>
+        <div><div><b>4 days in a row</b><small>25 calls makes it 5</small></div></div>
+        <div id="d-pts-box"><div><b><span class="num">${S.ptsToday}</span> points</b><small>Call 10, talk 25, booked 100</small></div><div style="margin-left:auto;text-align:right"><b>Local Quo</b><small>(469) 555-0148</small></div></div>
+      </div>
+
+      <!-- Exact PR #1 Collapsible STOP & Alerts Bar (Pod-Scoped) -->
+      ${S.stopItems.length ? `
+        <div class="stop-bar">
+          <button type="button" class="stop-bar__head" id="d-stop-tog" aria-expanded="${S.stopOpen ? "true" : "false"}">
+            <span class="stop-bar__pill">${S.stopItems.length} ALERTS</span>
+            <span style="flex:1;color:var(--kc-ink2);font-weight:500;">${S.stopItems.map((x) => `<strong>${esc(x.title)}</strong>`).join(" · ")}</span>
+            <span style="color:var(--kc-mut);">${S.stopOpen ? "Hide ▴" : "Review ▾"}</span>
+          </button>
+          <div class="stop-drawer" ${S.stopOpen ? "" : "hidden"}>
+            ${S.stopItems.map((x) => `<div class="stop-item">
+              <div><b>${esc(x.title)}</b><small style="display:block;color:var(--kc-mut);">${esc(x.sub)}</small></div>
+              ${x.jumpId ? `<button type="button" class="kbtn sm pri" data-d-lead="${x.jumpId}">Open lead</button>` : `<button type="button" class="kbtn sm" data-stop-dismiss="${x.id}">Mark reviewed</button>`}
+            </div>`).join("")}
+          </div>
+        </div>` : ""}
+
+      ${S.deskSub === "kc" ? `
+        <!-- Exact PR #1 Full Filter Card -->
+        <section class="kcard filt">
+          <div class="f1">
+            <div class="seg" role="group">
+              <button type="button" data-who="mine" aria-pressed="${S.who === "mine" ? "true" : "false"}">Mine</button>
+              <button type="button" data-who="pod" aria-pressed="${S.who === "pod" ? "true" : "false"}">Summit Pod</button>
+            </div>
+            <div class="search-wrap">
+              <input class="search" id="d-q" value="${esc(S.q)}" placeholder="Find a name, company, state, phone, email or NMLS #" />
+              <kbd>/</kbd>
+            </div>
+            <div class="tools">
+              <button type="button" class="tool" data-p="filters" aria-expanded="${S.pan === "filters"}">Filters</button>
+              <button type="button" class="tool" data-p="plays" aria-expanded="${S.pan === "plays"}">Plays · 1</button>
+              <button type="button" class="tool" data-sel aria-expanded="${S.sel}">${S.sel ? "Done" : "Select"}</button>
+            </div>
+          </div>
+
+          <div class="chips">
+            ${Object.entries(F).map(([k, [w, fn]]) => {
+              const n = S.leads.filter((l) => mineOr(l) && inFlt(l) && inTier(l) && okPass(l) && fn(l)).length;
+              if (k === "bad" && !n && S.f !== "bad") return "";
+              return `<button type="button" class="kchip" data-f="${k}" aria-pressed="${S.f === k}">${w} <b class="num">${n}</b></button>`;
+            }).join("")}
+            <span style="width:1px;height:18px;background:var(--kc-line);margin:0 2px;"></span>
+            <button type="button" class="kchip" data-ok-only aria-pressed="${S.okOnly}">+ OK to call now (9a–7p) <b class="num">${okCount}</b></button>
+            <button type="button" class="kchip" data-toggle-tiers aria-pressed="${S.showTiers || S.tiers.size > 0}">Production tiers${S.tiers.size ? ` (${S.tiers.size})` : ""} ▾</button>
+          </div>
+
+          <div class="tierrow" ${!S.showTiers && !S.tiers.size ? "hidden" : ""}>
+            ${TR.map(([id, w]) => [id, w, baseTiers.filter((l) => l.tr === id).length]).filter(([id,, n]) => n || S.tiers.has(id)).map(([id, w, n]) =>
+              `<button type="button" class="tier" data-t="${id}" aria-pressed="${S.tiers.has(id)}">${w} <span class="num">${n}</span></button>`
+            ).join("")}${S.tiers.size ? `<button type="button" class="tier" data-t="*">Clear</button>` : ""}
+          </div>
+
+          <div class="kdays" ${S.f !== "un" ? "hidden" : ""}>
+            <span>Nobody's touched in</span>
+            <button type="button" data-days="-1">−</button>
+            <output class="num">${S.days}</output>
+            <button type="button" data-days="1">+</button>
+            <span>days</span>
+          </div>
+
+          ${S.pan === "filters" ? `<div class="kpanel">${pick("status","Stage",[["","Open leads"],...ST.map((x)=>[x,x])])}${pick("source","Source",[["","Any source"],["MMI Daily Movers","MMI Daily Movers"],["Branch Lead CSV","Branch Lead CSV"]])}${pick("info","Missing info",[["","Any"],["y","Missing NMLS #"]])}${pick("type","Lead type",[["","All types"],["l",K.l],["b",K.b],["r",K.r]])}</div>`
+            : S.pan === "plays" ? `<div class="kpanel"><div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;"><span><b>Friday follow-ups</b><small style="display:block;color:var(--kc-mut)">Top untouched Summit movers</small></span><button type="button" class="kbtn sm pri" data-run-play>Run</button></div></div>`
+            : S.sel ? `<div style="display:flex;gap:6px;align-items:center;background:var(--kc-info-bg);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;"><span>${S.picked.size} selected</span><button type="button" class="kbtn sm" data-d-toast="Reassigns inside Summit Home Lending pod only">Reassign in pod</button><button type="button" class="kbtn sm" data-d-toast="Archives selected Summit prospects">Archive</button><span style="margin-left:auto;font-size:11.5px;color:var(--kc-mut);">🔒 Export disabled</span></div>` : ""}
+        </section>
+
+        <!-- Exact PR #1 3-Column Desk -->
+        <div class="rec-grid">
+          <section class="kcard">
+            <div class="list-hdr">
+              <span>${S.who === "pod" ? "SUMMIT POD KEY CONTACTS" : "MY KEY CONTACTS"}</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;"><span>Days</span><span style="color:var(--kc-warn);">✓ Call required</span></span>
+            </div>
+            <div class="rows">${rowsHtml || `<div style="padding:26px 14px;text-align:center;color:var(--kc-mut);">Nobody matches these filters.</div>`}</div>
+            <div class="leg">
+              <span><i class="dot l"></i>Loan officer</span>
+              <span><i class="dot b"></i>Branch manager</span>
+              <span><i class="dot r"></i>Referral source</span>
+              <span style="margin-left:auto;font-weight:700;color:var(--kc-warn);"><i class="ck" style="width:16px;height:16px;font-size:10px;">✓</i>Call required</span>
+            </div>
+          </section>
+
+          <!-- CENTER LEAD CARD — 100% IDENTICAL TO PR #1 + LIVE BOARD.MJS -->
+          <section class="kcard lead">
+            <div class="lt">
+              <div class="av">${cur.init}</div>
+              <div style="flex:1;">
+                <h2>${esc(cur.name)}</h2>
+                <div class="meta">
+                  <span class="ktag b">${K[cur.k]}</span>
+                  <span class="ktag">${TR.find(([id]) => id === cur.tr)[1]}</span>
+                  <span>Owner: <b>${esc(cur.ow)}</b></span>
+                  <span>·</span>
+                  <span>Goes by: none <button type="button" class="linkbtn" data-d-toast="Edit preferred name">Edit</button></span>
+                  ${cur.booked ? `<span class="ktag g">Meeting booked · ${esc(cur.booked)}</span>` : ""}
+                </div>
+              </div>
+              ${isLead ? `<button type="button" class="kbtn mint sm" id="d-convert">Start Summit Onboarding →</button>` : ""}
+            </div>
+
+            <!-- Exact Live Action Strip (board.mjs:1597) -->
+            <div class="action-strip">
+              <span class="phone-pill num">${esc(cur.ph)} <button type="button" class="kbtn sm pri" id="d-call">Call</button></span>
+              <button type="button" class="kbtn sm" data-focus-msg>Text</button>
+              <button type="button" class="kbtn sm" data-open-comp="email">Email</button>
+              <button type="button" class="kbtn sm" data-open-comp="contact">Log contact</button>
+              <button type="button" class="kbtn sm" data-open-comp="later">Follow up later</button>
+              <button type="button" class="kbtn sm ghost" data-open-comp="emailReply">Log an email reply</button>
+            </div>
+
+            <!-- Exact Live Manual Call Log & Activity Row (board.mjs:1640) -->
+            ${S.compose ? compHtml : `
+              <div class="recq-composer-row">
+                <button type="button" class="kbtn sm" id="d-manual-call" data-open-comp="manualCall">📞 Log a call made outside the Hub</button>
+                <button type="button" class="kbtn sm ghost" data-open-comp="contact">Log contact</button>
+                <button type="button" class="kbtn sm ghost" data-focus-msg>Text</button>
+                <button type="button" class="kbtn sm ghost" data-open-comp="email">Email</button>
+                <button type="button" class="kbtn sm ghost" data-open-comp="note">Note</button>
+              </div>`}
+
+            <!-- Exact PR #1 Animated 62px SVG Days Ring -->
+            <div class="recq-kc__strip${cur.touchedToday ? " is-fresh" : ""}">
+              <div class="recq-kc__ring${isOver ? " is-over" : ""}">
+                <svg viewBox="0 0 62 62"><circle class="recq-kc__track" cx="31" cy="31" r="26"/><circle class="recq-kc__val" cx="31" cy="31" r="26" stroke-dasharray="${circLead}" stroke-dashoffset="${leadOff}"/></svg>
+                <b class="num">${daysShown}</b>
+              </div>
+              <div>
+                <h3>${cur.touchedToday ? `Contacted today (${esc(cur.touchedKind)})` : `${daysShown} business ${daysShown === 1 ? "day" : "days"} since last outreach`}</h3>
+                <p>${cur.touchedToday ? "Clock reset to 0 — back on your queue in 7 business days." : cur.booked ? "Meeting booked — no overdue warning shown." : isOver ? "Past the 7-day cadence. Calling, logging a call, texting, or emailing resets this ring to 0." : "On track — cadence is every 7 business days."}</p>
+              </div>
+              ${!cur.touchedToday && isOver ? `<span class="ktag w" style="font-weight:700;">✓ Call required</span>` : `<span class="ktag g">✓ Up to date</span>`}
+            </div>
+
+            <!-- Exact PR #1 4-Fact Strip -->
+            <div class="facts">
+              <div class="fact"><small>Current company</small><b>${esc(cur.co)}</b></div>
+              <div class="fact"><small>Last 12 months</small><b>${esc(cur.vol)}${cur.mm ? `<span class="mm-badge">Pre-loaded</span>` : ""}</b></div>
+              <div class="fact"><small>NMLS #</small><b class="num">${cur.nmls || "Add"}</b></div>
+              <div class="fact"><small>Local time · <button type="button" class="linkbtn" data-d-toast="Edit timezone">Edit</button></small><b>${esc(cur.tz)}</b></div>
+            </div>
+
+            <!-- Exact PR #1 4 Lead Sub-Tabs -->
+            <div class="lead-tabs" role="tablist">
+              <button type="button" class="lead-tab" data-d-ltab="messages" aria-selected="${S.leadTab === "messages"}">Messages <span class="cnt">${cur.msgs.length}</span></button>
+              <button type="button" class="lead-tab" data-d-ltab="timeline" aria-selected="${S.leadTab === "timeline"}">Activity timeline <span class="cnt">${cur.tl.length}</span></button>
+              <button type="button" class="lead-tab" data-d-ltab="production" aria-selected="${S.leadTab === "production"}">Production &amp; Situations</button>
+              <button type="button" class="lead-tab" data-d-ltab="more" aria-selected="${S.leadTab === "more"}">More about ${esc(fn)}</button>
+            </div>
+            ${tabPane}
+          </section>
+
+          <!-- RIGHT RAIL — APPROVED 1-CLICK CALL ROUTING + EXACT PR #1 MORE CONTROLS -->
+          <aside class="kcard next">
+            <div>
+              <span class="k">Next step</span>
+              <h3>${cur.touchedToday ? "Done for today" : cur.booked ? "Prep for meeting" : "Reach out to " + esc(fn)}</h3>
+            </div>
+            <div class="nd"><span>Next date</span><span>${cur.touchedToday ? "Mon, Dec 28" : cur.booked ? esc(cur.booked) : cur.coming || "Today"}</span></div>
+            <div>
+              <div class="k">Stage</div>
+              <div class="stg">${ST.map((_, i) => `<i class="${i <= cur.st ? "on" : ""}"></i>`).join("")}</div>
+              <p><b>${ST[cur.st]}</b> · stage ${cur.st + 1} of 6 · set by calls.</p>
+            </div>
+
+            <!-- Approved 1-Click Call Routing (Branch Lead OR Andrew McLeod) -->
+            <div class="route-box">
+              <span class="k">1-Click Call Routing</span>
+              <button type="button" class="kbtn mint" style="width:100%;" id="d-book-lead">📅 Book w/ Jordan (Branch Lead)</button>
+              ${pod.routeAndrew ? `
+                <button type="button" class="closer-btn" id="d-book-andrew">
+                  <b><span>🚀 Book w/ Andrew McLeod</span><span>→</span></b>
+                  <small>Corporate closer link · helps push the narrative</small>
+                </button>` : ""}
+              ${pod.routeEric ? `
+                <button type="button" class="closer-btn" id="d-book-eric" style="background:linear-gradient(135deg,#0f4c3a,#149e66);">
+                  <b><span>⚡ Book w/ Eric (Closer)</span><span>→</span></b>
+                  <small>Additional corporate routing enabled</small>
+                </button>` : ""}
+              <div style="font-size:11px;color:var(--kc-mut);line-height:1.38;">
+                Routes straight to connected Outlook calendar. <i>Future closer routing (Eric) toggles on per pod in Tab 3.</i>
+              </div>
+            </div>
+
+            ${cur.booked ? `<div style="padding:10px;border-radius:10px;background:var(--kc-good-bg);font-size:12px;display:grid;gap:6px;">
+              <b style="color:var(--kc-good);">Booked · ${esc(cur.booked)}</b>
+              <div style="font-size:11.5px;color:var(--kc-good);">Host: ${esc(cur.host || "Jordan Mercer")}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                <button type="button" class="kbtn sm" data-d-toast="Reschedule meeting">Reschedule</button>
+                <button type="button" class="kbtn sm" data-d-toast="Not now">Not now</button>
+                <button type="button" class="kbtn sm" data-d-toast="Cancel meeting">Cancel</button>
+              </div>
+            </div>` : ""}
+
+            <!-- Exact PR #1 More ▾ Accordion (Pod-Scoped) -->
+            <details open style="border-top:1px solid var(--kc-line);padding-top:9px;">
+              <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--kc-ink);margin-bottom:8px;">More ▾</summary>
+              <div style="display:grid;gap:7px;">
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                  <button type="button" class="kbtn sm" data-open-comp="manualCall">Log call</button>
+                  <button type="button" class="kbtn sm" data-toggle-req>${cur.manualReq ? "Clear Call required" : "✓ Call required"}</button>
+                  <button type="button" class="kbtn sm" data-d-toast="Snoozes lead">Snooze</button>
+                  ${isLead ? `<button type="button" class="kbtn sm" id="d-convert-side">Start onboarding</button>` : ""}
+                  <button type="button" class="kbtn sm" data-d-toast="Opens Cost of waiting calculator">Cost of waiting</button>
+                </div>
+                <label style="display:grid;gap:3px;font-size:11.5px;font-weight:600;color:var(--kc-mut);">Change next follow-up<input type="date" style="border:1px solid var(--kc-line);background:var(--kc-surface2);border-radius:8px;padding:4px 8px;font-size:12.5px;"></label>
+                <label style="display:grid;gap:3px;font-size:11.5px;font-weight:600;color:var(--kc-mut);">Latest update<input type="text" placeholder="One-line pod note…" style="border:1px solid var(--kc-line);background:var(--kc-surface2);border-radius:8px;padding:5px 8px;font-size:12.5px;"></label>
+                ${isLead ? `<div style="display:flex;gap:5px;"><select style="flex:1;border:1px solid var(--kc-line);background:var(--kc-surface2);border-radius:8px;padding:4px 7px;font-size:12px;"><option>Reassign in Summit…</option><option>Riley Gomez</option><option>Jordan Mercer</option></select><button type="button" class="kbtn sm" data-d-toast="Reassigned inside Summit pod">Reassign</button></div>` : ""}
+                <div style="display:flex;gap:5px;padding-top:4px;border-top:1px dashed var(--kc-line);"><button type="button" class="kbtn sm" data-d-toast="Archives lead inside Summit pod">Archive…</button></div>
+              </div>
+            </details>
+            <p style="font-size:11.5px;">${K[cur.k]} timer: follow up every 7 bus. days · no pickup → back in 2 bus. days.</p>
+            ${!cur.nmls ? `<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;"><span style="font-size:11.5px;color:var(--kc-mut);font-weight:600;">Missing info:</span><button type="button" class="kbtn sm" data-d-toast="Add NMLS #">+ NMLS #</button></div>` : ""}
+          </aside>
+        </div>`
+      : S.deskSub === "meetings" ? `
+        <!-- Exact PR #1 Meetings Sub-Tab (Soonest-First ↑) -->
+        <section class="kcard mtg-bar">
+          <div class="seg" role="group">
+            <button type="button" data-mview="upcoming" aria-pressed="${S.mview === "upcoming"}">Upcoming ↑</button>
+            <button type="button" data-mview="needs" aria-pressed="${S.mview === "needs"}">Needs outcome</button>
+            <button type="button" data-mview="done" aria-pressed="${S.mview === "done"}">Resolved</button>
+          </div>
+          <span class="ktag">Sorted soonest-first · Summit Home Lending only</span>
+        </section>
+        <div style="display:grid;gap:9px;">
+          ${S.meetings.filter((m) => S.mview === "upcoming" ? m.status === "upcoming" : S.mview === "needs" ? m.status === "needs" : m.status === "held" || m.status === "noshow").sort((a,b)=>a.sortKey-b.sortKey).map((m) => `
+            <div class="mtg-row${m.whenDay === "Today" ? " is-today" : ""}${m.status === "held" || m.status === "noshow" ? " is-resolved" : ""}">
+              <div><b style="font-size:15px;">${esc(m.whenTime)}</b><small style="display:block;color:var(--kc-mut);">${esc(m.whenDay)}</small></div>
+              <div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><b>${esc(m.lead)}</b><span class="ktag">${esc(m.tier)}</span><span style="font-size:12.5px;color:var(--kc-mut);">${esc(m.co)} · Host: <b>${esc(m.host)}</b></span></div><div style="font-size:13px;color:var(--kc-ink2);margin-top:2px;">${esc(m.note)}</div></div>
+              <div style="display:flex;gap:6px;">${m.status === "held" ? `<span class="ktag g">✓ Held</span>` : m.status === "noshow" ? `<span class="ktag" style="background:var(--kc-bad-bg);color:var(--kc-bad);">No-show</span>` : `<button type="button" class="kbtn sm ok" data-mtg-act="held" data-mid="${m.id}">✓ Held</button><button type="button" class="kbtn sm" data-mtg-act="noshow" data-mid="${m.id}">No-show</button><button type="button" class="kbtn sm" data-mtg-act="resched" data-mid="${m.id}">Reschedule</button>`}</div>
+            </div>`).join("") || `<div class="kcard" style="padding:28px;text-align:center;color:var(--kc-mut);">No meetings in this view.</div>`}
+        </div>`
+      : S.deskSub === "upload" ? `
+        <section class="kcard mo-rise" style="padding:22px 24px;display:grid;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div><h2 style="margin:0;font-size:18px;">Upload Your Own Branch List (1-Way IN)</h2><p style="margin:3px 0 0;font-size:13px;color:var(--kc-mut);">Drops straight into Riley Gomez's Key contacts inside Summit Home Lending alongside Andrew's daily MMI Movers.</p></div>
+            <span class="ktag lock">🔒 Upload only · CSV export blocked (403)</span>
+          </div>
+          <div style="padding:26px;border:2px dashed var(--kc-line);border-radius:14px;background:var(--kc-surface2);text-align:center;display:grid;gap:10px;justify-items:center;">
+            <b>Drop CSV or Excel (.xlsx) here</b>
+            <span style="font-size:12.5px;color:var(--kc-mut);">Auto-maps Name, Phone, Email, NMLS #, Company &amp; Production · Checks 1-Owner Collision Lock</span>
+            <button type="button" class="kbtn pri" id="d-sim-upload">⬆ Simulate Uploading "Dallas-Referrals-Dec18.csv" (15 rows)</button>
+          </div>
+          ${S.leadUploadDone ? `<div style="padding:12px 15px;border-radius:12px;background:var(--kc-good-bg);color:var(--kc-good);font-size:13px;font-weight:600;">✓ 13 prospects added to Riley's Key contacts! · 2 duplicates silently held ("Prospect not available to add") for Recruiting Admin review (zero owner info leaked).</div>` : ""}
+        </section>` : `
+        <section class="kcard mo-rise" style="padding:22px 24px;display:grid;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div><h2 style="margin:0;font-size:18px;">Summit Home Lending — Custom SMS &amp; Email Templates</h2><p style="margin:2px 0 0;font-size:13px;color:var(--kc-mut);">${pod.leadCanEditTemplates ? "Branch Lead editing enabled by Andrew — merge tags supported." : "Managed by Andrew (Recruiting Admin) — toggle in Tab 3 to delegate."}</p></div>
+            <span class="ktag ${pod.leadCanEditTemplates ? "g" : "w"}">${pod.leadCanEditTemplates ? "✓ Editable by Branch Lead" : "🔒 Admin-managed"}</span>
+          </div>
+          ${S.templates.map((t) => `<div style="padding:12px 14px;border-radius:12px;border:1px solid var(--kc-line);background:var(--kc-surface2);display:grid;gap:6px;"><b style="font-size:13px;">${esc(t.name)}</b><textarea class="inp" rows="2" ${pod.leadCanEditTemplates && isLead ? "" : "readonly"}>${esc(t.body)}</textarea></div>`).join("")}
+        </section>`}
+    `;
+
+    if (floatPts > 0) {
+      const box = $("#d-pts-box");
+      if (box) { const fl = document.createElement("span"); fl.className = "pts-float mo-float"; fl.textContent = `+${floatPts} pts`; box.appendChild(fl); setTimeout(() => fl.remove(), 1400); }
+    }
+    const qInput = $("#d-q");
+    if (qInput) qInput.addEventListener("input", () => { S.q = qInput.value; renderDesk(); $("#d-q")?.focus(); });
+  }
+
+  // ========================================================================
+  // TAB 2: GROWTH DASHBOARD ("Partner branches") + RECRUITING DASHBOARD
+  // ========================================================================
+  function sparkSvg(vals, stroke = "#96D7A8") {
+    const max = Math.max(...vals, 1), w = 180, h = 28;
+    const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * w).toFixed(1)},${(h - 3 - (v / max) * (h - 6)).toFixed(1)}`);
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:28px;display:block;margin-top:4px;overflow:visible;">
+      <path d="M0,${h} L${pts.join(" L")} L${w},${h} Z" fill="rgba(150,215,168,.14)"/>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="3.5" fill="#fff" stroke="${stroke}" stroke-width="2"/>
+    </svg>`;
+  }
+
+  function renderGrowth() {
+    const isRecSurf = S.growthSurface === "recruiting";
+    $("#g-nav-growth")?.classList.toggle("on", !isRecSurf);
+    $("#g-nav-rec")?.classList.toggle("on", isRecSurf);
+
+    const totCalls = S.branches.reduce((a, b) => a + b.callsWeek, 0);
+    const totBooked = S.branches.reduce((a, b) => a + b.bookedWeek, 0);
+    const totAssists = S.branches.reduce((a, b) => a + b.andrewAssists, 0);
+    const totHires = S.branches.reduce((a, b) => a + b.hires, 0);
+    const totOnb = S.branches.reduce((a, b) => a + b.onboarding, 0);
+    const coldCount = S.branches.filter((b) => b.daysSinceLastCall >= 4).length;
+
+    $("#growth-root").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="seg" role="group" aria-label="Preview placement">
+          <button type="button" data-g-surf="growth" aria-pressed="${!isRecSurf}">Placement A: Growth → Partner branches</button>
+          <button type="button" data-g-surf="recruiting" aria-pressed="${isRecSurf}">Placement B: Recruiting → Dashboard</button>
+        </div>
+        <span class="ktag dom">1 shared data engine · surfaced in BOTH places cleanly</span>
+      </div>
+
+      ${isRecSurf ? `
+        <div class="rec-tabs" role="tablist">
+          <button type="button" class="rec-tab" data-g-toast="Key contacts tab">Key contacts</button>
+          <button type="button" class="rec-tab" data-g-toast="Meetings tab">Meetings</button>
+          <button type="button" class="rec-tab on">Dashboard · Partner Branches</button>
+          <button type="button" class="rec-tab" data-g-toast="Partner Pods tab">Partner Pods (3)</button>
+          <button type="button" class="rec-tab" data-g-toast="Settings tab">Settings</button>
+        </div>` : ""}
+
+      <section class="gp-band mo-rise" style="--i:0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+          <div>
+            <div class="gp-eyebrow">${isRecSurf ? "Recruiting → Dashboard · Partner Branch Oversight · Live" : "Growth → Partner Branches · Live Executive Rollup"}</div>
+            <h1 class="gp-h1">This week: <span class="m">3 partner branches</span> placed <span class="m">${totCalls} calls</span>, booked <span class="m">${totBooked} meetings</span>, and brought on <span class="w">$54.0M</span>.</h1>
+            <p class="gp-lede">See every partner branch's calls, bookings, Andrew closer assists, volume brought in, and days since last call so you know exactly when to jump in.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="gp-bbtn gp-bbtn--w" id="g-send-report">✉ Email Weekly Branch Report</button>
+          </div>
+        </div>
+
+        <div class="gp-ctrls">
+          ${!isRecSurf ? `<div class="gp-bseg" role="group">
+            <button type="button" data-g-toast="Shows existing Growth Company Overview">Company overview</button>
+            <button type="button" data-g-toast="Shows existing Growth Team Members">Team members</button>
+            <button type="button" class="on">Partner branches (NEW)</button>
+          </div>` : ""}
+          <div class="gp-bseg" role="group">
+            ${[["thisWeek","This week"],["last30","Last 30 days"],["ytd","Year to date"]].map(([k,l]) => `<button type="button" class="${S.growthRange === k ? "on" : ""}" data-g-rng="${k}">${l}</button>`).join("")}
+          </div>
+          <span style="margin-left:auto;font-size:12px;color:var(--gp-band-soft);">Admin &amp; Executive view only · Branches never see sibling data</span>
+        </div>
+
+        <div class="gp-pulse">
+          <div class="gp-pt mo-rise" style="--i:1">
+            <span class="l">Partner branch calls <span class="gp-dl up">+18%</span></span>
+            <span class="v num">${totCalls}</span>
+            <span class="s">Across 3 active pods · 19% avg connect</span>
+            ${sparkSvg([140, 165, 190, 178, 210, 224, totCalls])}
+          </div>
+          <div class="gp-pt mo-rise" style="--i:2">
+            <span class="l">15-min meetings set <span class="gp-dl up">+22%</span></span>
+            <span class="v num">${totBooked}</span>
+            <span class="s">${totAssists} escalated to Andrew closer link</span>
+            ${sparkSvg([4, 5, 6, 5, 7, 8, totBooked])}
+          </div>
+          <div class="gp-pt mo-rise" style="--i:3">
+            <span class="l">Hires &amp; onboarding <span class="gp-dl up">${totOnb} in pipe</span></span>
+            <span class="v num">${totHires} <span style="font-size:15px;font-weight:700;color:var(--gp-mint);">$54.0M</span></span>
+            <span class="s">Auto-tagged to partner domains</span>
+            ${sparkSvg([1, 1, 2, 2, 2, 3, totHires + totOnb])}
+          </div>
+          <div class="gp-pt mo-rise" style="--i:4">
+            <span class="l">Branches needing jump-in <span class="gp-dl ${coldCount ? "dn" : "up"}">${coldCount ? `${coldCount} cold` : "All active"}</span></span>
+            <span class="v num" style="color:${coldCount ? "#ffc2cd" : "var(--gp-mint)"};">${coldCount}</span>
+            <span class="s">Crestview: 6 days since last call (19 stale)</span>
+            ${sparkSvg([1, 1, 0, 1, 2, 1, coldCount], "#ffc2cd")}
+          </div>
+        </div>
+
+        <div class="gp-needs">
+          <button type="button" class="gp-nd l mo-rise" style="--i:5" data-g-jump="Crestview Mortgage">
+            <span class="ic">!</span>
+            <span><b>Crestview Mortgage: 6 days since last call</b><span>19 hot MMI movers untouched — jump in now.</span></span>
+            <span class="go">→</span>
+          </button>
+          <button type="button" class="gp-nd w mo-rise" style="--i:6" data-g-jump="Harbor Branch Team">
+            <span class="ic">⏱</span>
+            <span><b>Harbor Branch: 2 days quiet (9 stale leads)</b><span>Setter Sam Okafor still waiting on local Quo line.</span></span>
+            <span class="go">→</span>
+          </button>
+          <button type="button" class="gp-nd g mo-rise" style="--i:7" data-g-jump="Summit Home Lending">
+            <span class="ic">★</span>
+            <span><b>Summit Home Lending: 117% of call goal</b><span>2 closer calls booked with Andrew · $34.2M brought in.</span></span>
+            <span class="go">→</span>
+          </button>
+        </div>
+      </section>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:6px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);">Branch-by-Branch Oversight</div>
+          <h2 style="margin:3px 0 0;font-size:22px;font-weight:850;letter-spacing:-.025em;">What each partner branch is doing — and who needs you to jump in</h2>
+        </div>
+        <span class="ktag">Coldest / quiet branches highlighted first</span>
+      </div>
+
+      <div class="branch-cards">
+        ${S.branches.map((b, idx) => {
+          const pct = Math.min(100, Math.round((b.callsWeek / b.callGoal) * 100));
+          const circ = 163.4;
+          const off = (circ * (1 - pct / 100)).toFixed(1);
+          const stroke = b.status === "cold" ? "#c8324a" : b.status === "warn" ? "#d97706" : "#14a06b";
+          const maxD = Math.max(...b.dailyCalls, 1);
+          return `<article class="b-card mo-rise${b.status === "cold" ? " is-cold" : ""}" style="--i:${idx}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div>
+                <h3 style="margin:0;font-size:17px;font-weight:800;">${esc(b.name)}</h3>
+                <div style="font-size:12px;color:var(--kc-mut);margin-top:2px;">Lead: <b>${esc(b.lead)}</b> · Setter: <b>${esc(b.setter)}</b></div>
+                <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;">
+                  <span class="ktag dom" style="font-size:10.5px;">🌐 @${esc(b.domain)}</span>
+                  <span class="ktag" style="font-size:10.5px;">${esc(b.area)}</span>
+                </div>
+              </div>
+              <div class="b-ring" title="${pct}% of weekly call goal">
+                <svg viewBox="0 0 64 64"><circle class="tr" cx="32" cy="32" r="26"/><circle class="va" cx="32" cy="32" r="26" stroke="${stroke}" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>
+                <b class="num" style="color:${stroke};">${pct}%</b>
+              </div>
+            </div>
+
+            <div class="stale-bar ${b.status === "cold" ? "cold" : b.status === "warn" ? "warn" : "ok"}">
+              <span>${b.status === "cold" ? '<span class="mo-pulse" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;"></span>' : ""}Last call: <b>${esc(b.lastCallLabel)}</b></span>
+              <span>${b.staleLeads} of ${b.totalLeads} untouched 3d+</span>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--kc-mut);margin-bottom:3px;">
+                <span>Daily call activity (7d)</span><b>${b.callsWeek} / ${b.callGoal} calls · ${b.connectPct}% connect</b>
+              </div>
+              <div class="b-bars">
+                ${b.dailyCalls.map((v, i) => `<i class="mo-grow ${b.status === "cold" && v > 0 ? "cold" : v >= 20 ? "hi" : ""}" style="--i:${i};height:${Math.max(10, Math.round((v / maxD) * 100))}%"></i>`).join("")}
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;padding:10px;border-radius:12px;background:var(--kc-surface2);border:1px solid var(--kc-line);">
+              <div><b class="num" style="font-size:16px;display:block;">${b.bookedWeek}</b><small style="font-size:10.5px;color:var(--kc-mut);">Booked</small></div>
+              <div><b class="num" style="font-size:16px;display:block;color:var(--accent);">${b.andrewAssists}</b><small style="font-size:10.5px;color:var(--kc-mut);">Andrew</small></div>
+              <div><b class="num" style="font-size:16px;display:block;color:var(--kc-good);">${b.hires}</b><small style="font-size:10.5px;color:var(--kc-mut);">Hires</small></div>
+              <div><b class="num" style="font-size:14.5px;display:block;">${esc(b.volBrought)}</b><small style="font-size:10.5px;color:var(--kc-mut);">Volume</small></div>
+            </div>
+
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="kbtn pri sm" style="flex:1;" data-g-jump="${esc(b.name)}">Jump into queue →</button>
+              <button type="button" class="kbtn sm" data-g-nudge="${esc(b.lead)}">Nudge lead</button>
+            </div>
+          </article>`;
+        }).join("")}
+      </div>`;
+  }
+
+  // ========================================================================
+  // TAB 3: ANDREW — PARTNER PODS, GUIDED QUO SPIN-UP & CALL ROUTING CONFIG
+  // ========================================================================
+  function renderPods() {
+    const cur = S.branches.find((b) => b.id === S.selPod) || S.branches[0];
+    const mems = S.podMembers[cur.id] || [];
+    $("#pods-root").innerHTML = `
+      <div class="rec-head mo-rise" style="--i:0">
+        <div>
+          <h1>Partner Branch Pods &amp; Call Routing</h1>
+          <p>Spin up active in-tenant Branch Lead + Setter accounts, assign local Quo numbers, and configure Corporate Closer routing.</p>
+        </div>
+        <button type="button" class="kbtn pri" id="p-new-btn">+ Spin up Partner Pod</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start;">
+        <div style="display:grid;gap:10px;">
+          ${S.branches.map((b) => `<button type="button" class="kcard" data-p-sel="${b.id}" style="padding:14px 16px;text-align:left;display:grid;gap:7px;border-color:${b.id === cur.id ? "var(--kc-blue)" : "var(--kc-line)"};box-shadow:${b.id === cur.id ? "0 0 0 1.5px var(--kc-blue), var(--kc-shadow)" : "var(--kc-shadow)"};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <b style="font-size:14.5px;">${esc(b.name)}</b>
+              <span class="ktag ${b.status === "cold" ? "w" : "g"}">${b.status === "cold" ? "6d quiet" : "Active"}</span>
+            </div>
+            <div style="font-size:12px;color:var(--kc-mut);">${esc(b.area)} · 🌐 @${esc(b.domain)}</div>
+          </button>`).join("")}
+        </div>
+
+        <section class="kcard mo-rise" style="padding:20px 22px;display:grid;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:20px;">${esc(cur.name)}</h2>
+              <div style="font-size:12.5px;color:var(--kc-mut);margin-top:2px;">In-tenant M365 Roster users only · Auto-Onboarding: <b>🌐 @${esc(cur.domain)}</b> · Excluded from Corporate round-robin &amp; Setter bonus</div>
+            </div>
+            <button type="button" class="kbtn sm" data-p-toast="Opens active in-tenant Roster picker">+ Add tenant user</button>
+          </div>
+
+          <div style="display:grid;gap:9px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kc-mut);">Guided Readiness Card (Roster · Local Quo · Calendar · Ready Invite)</div>
+            ${mems.map((m) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--kc-surface2);border:1px solid var(--kc-line);">
+              <div style="display:grid;gap:5px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <b>${esc(m.name)}</b><span class="ktag b">${esc(m.role)}</span><span class="mono" style="font-size:11.5px;color:var(--kc-mut);">${esc(m.email)}</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="ktag g">✓ In-tenant Roster SSO</span>
+                  ${m.quoOk ? `<span class="ktag g">✓ Local Quo: ${esc(m.quo)} (webhook OK)</span>` : `<span class="ktag w">⚠ Needs local Quo (${esc(cur.area)})</span>`}
+                  ${m.role === "Branch Lead" ? `<span class="ktag g">✓ Outlook calendar connected</span>` : ""}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                ${!m.quoOk ? `<button type="button" class="kbtn mint sm" data-p-quo="${m.id}">↻ Refresh Quo &amp; Assign</button>` : ""}
+                <button type="button" class="kbtn sm ${m.invited ? "" : "pri"}" data-p-inv="${m.id}">${m.invited ? "Resend Ready Invite" : "✉ Send Ready Invite"}</button>
+              </div>
+            </div>`).join("")}
+          </div>
+
+          <div style="border-top:1px solid var(--kc-line);padding-top:14px;display:grid;gap:10px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kc-mut);">1-Click Call Booking &amp; Closer Routing (Right Rail Buttons)</div>
+            <div style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:10px;">
+              <div style="padding:11px 13px;border-radius:12px;border:1px solid var(--success-border);background:var(--kc-good-bg);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div><b style="font-size:12.5px;">Branch Lead (${esc(cur.lead.split(" ")[0])})</b><div style="font-size:11px;color:var(--kc-good);">Always ON · 15-min calls</div></div>
+                <span class="ktag g">ON</span>
+              </div>
+              <div style="padding:11px 13px;border-radius:12px;border:1px solid var(--kc-line);background:var(--kc-surface2);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div><b style="font-size:12.5px;">Andrew McLeod (Corporate)</b><div style="font-size:11px;color:var(--kc-mut);">Closer calendar link</div></div>
+                <button type="button" class="sw ${cur.routeAndrew ? "is-on" : ""}" id="p-tog-andrew"></button>
+              </div>
+              <div style="padding:11px 13px;border-radius:12px;border:1px dashed var(--kc-line);background:var(--kc-surface2);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div><b style="font-size:12.5px;">Eric (Future Routing)</b><div style="font-size:11px;color:var(--kc-mut);">Off until ready to route</div></div>
+                <button type="button" class="sw ${cur.routeEric ? "is-on" : ""}" id="p-tog-eric"></button>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--kc-line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="padding:11px 13px;border-radius:12px;border:1px solid var(--kc-line);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><b style="font-size:12.5px;">Branch Lead can upload own lists</b><div style="font-size:11.5px;color:var(--kc-mut);">1-way IN only · 1-Owner collision lock enforced</div></div>
+              <button type="button" class="sw ${cur.leadCanUpload ? "is-on" : ""}" id="p-tog-up"></button>
+            </div>
+            <div style="padding:11px 13px;border-radius:12px;border:1px solid var(--kc-line);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><b style="font-size:12.5px;">Allow Lead to edit pod SMS/email templates</b><div style="font-size:11.5px;color:var(--kc-mut);">Or Andrew configures custom branch messaging</div></div>
+              <button type="button" class="sw ${cur.leadCanEditTemplates ? "is-on" : ""}" id="p-tog-tpl"></button>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  // ========================================================================
+  // TAB 4: ANDREW — DAILY MMI MOVERS DROP-IN & ADMIN COLLISION QUEUE
+  // ========================================================================
+  function renderLists() {
+    const openCols = S.collisions.filter((c) => !c.resolved).length;
+    $("#lists-root").innerHTML = `
+      <div class="rec-head mo-rise" style="--i:0">
+        <div><h1>Daily MMI Movers Drop-In &amp; Collision Queue</h1><p>Dump morning divvied-up MMI Movers straight into any Partner Branch name — 1-Owner Collision Lock prevents double-calling with zero leak.</p></div>
+      </div>
+
+      <section class="kcard mo-rise" style="--i:1;padding:18px 20px;display:grid;gap:13px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:14px;border-radius:12px;background:var(--kc-surface2);border:1px solid var(--kc-line);">
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:5px;">Target Branch / Pod Name</label>
+            <select class="inp" id="l-target">
+              <option value="p1">Summit Home Lending → Riley Gomez (Setter)</option>
+              <option value="p2">Harbor Branch Team → Sam Okafor (Setter)</option>
+              <option value="p3">Crestview Mortgage → Casey Vance (Setter)</option>
+              <option value="col">Auto-split via "Target Branch" column in CSV/XLSX</option>
+              <option value="corp">Corporate Recruiting Pool (Default)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;margin-bottom:5px;">Morning Scheduled MMI Movers File</label>
+            <input class="inp mono" style="font-size:12px;" readonly value="MMI-Movers-TX-2026-12-18.xlsx (45 rows · NMLS + Production)" />
+          </div>
+          <button type="button" class="kbtn pri" id="l-run">⬆ Upload &amp; Route</button>
+        </div>
+        ${S.uploadDone ? `<div style="padding:11px 14px;border-radius:11px;background:var(--kc-good-bg);color:var(--kc-good);font-size:13px;font-weight:600;">✓ 43 movers routed to Summit Home Lending (production pre-loaded read-only) · 2 active overlaps silently held in your Collision Queue below.</div>` : ""}
+      </section>
+
+      <section class="kcard mo-rise" style="--i:2">
+        <div style="padding:15px 18px;border-bottom:1px solid var(--kc-line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div><b style="font-size:15px;">Admin Collision Queue (Andrew Only — Never Shown to Branches)</b><div style="font-size:12.5px;color:var(--kc-mut);margin-top:2px;">Matched by NMLS #, phone, or email. 1-click keep or reassign.</div></div>
+          <span class="ktag ${openCols ? "w" : "g"}">${openCols} open</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Prospect (NMLS)</th><th>Production</th><th>Current Owner</th><th>Attempted By</th><th>Action</th></tr></thead>
+          <tbody>
+            ${S.collisions.map((c) => `<tr>
+              <td><b>${esc(c.prospect)}</b> <span class="mono" style="font-size:11px;color:var(--kc-mut);">#${c.nmls}</span><div style="font-size:11.5px;color:var(--kc-mut);">${c.state} · Last touch: ${c.lastTouch}</div></td>
+              <td><span class="ktag">${esc(c.vol)}</span></td>
+              <td><span class="ktag b">${esc(c.currentOwner)}</span></td>
+              <td>${esc(c.requestedBy)}</td>
+              <td>${c.resolved ? `<span class="ktag g">✓ ${esc(c.resolved)}</span>` : `<div style="display:flex;gap:6px;"><button type="button" class="kbtn sm" data-c-keep="${c.id}">Keep owner</button><button type="button" class="kbtn pri sm" data-c-move="${c.id}">Reassign to Summit →</button></div>`}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </section>`;
+  }
+
+  function openBookModal(lead, hostType) {
+    const isAndrew = hostType === "andrew";
+    const isEric = hostType === "eric";
+    const hostName = isAndrew ? "Andrew McLeod (Corporate Closer)" : isEric ? "Eric (Corporate Closer)" : "Jordan Mercer (Summit Branch Lead)";
+    const slots = isAndrew
+      ? ["Today · 1:30 PM ET (Andrew's Calendar)", "Today · 3:15 PM ET (Andrew's Calendar)", "Tomorrow · 10:00 AM ET (Andrew's Calendar)"]
+      : isEric
+        ? ["Today · 2:00 PM ET (Eric's Calendar)", "Tomorrow · 11:00 AM ET (Eric's Calendar)"]
+        : ["Today · 1:15 PM CT (Jordan's Calendar)", "Today · 3:00 PM CT (Jordan's Calendar)", "Tomorrow · 10:30 AM CT (Jordan's Calendar)"];
+    const m = $("#modal-root"); m.hidden = false;
+    m.innerHTML = `<div class="modal">
+      <div class="modal__hd">
+        <div>
+          <span class="ktag ${isAndrew || isEric ? "dom" : "g"}" style="margin-bottom:5px;">${isAndrew ? "🚀 Corporate Closer Assist" : isEric ? "⚡ Corporate Closer Assist" : "📅 Branch 15-Min Intro"}</span>
+          <h3 style="margin:0;font-size:17px;">Book ${esc(lead.name)} w/ ${esc(hostName)}</h3>
+          <small style="color:var(--kc-mut);">Live Outlook calendar link — sends invite, logs to timeline, and updates Andrew's Branch Oversight Dashboard.</small>
+        </div>
+        <button type="button" class="kbtn sm" data-m-close>✕</button>
+      </div>
+      <div class="modal__bd">
+        ${isAndrew || isEric ? `<div><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Quick context for ${isAndrew ? "Andrew" : "Eric"} (helps push the narrative)</label><input class="inp" value="High-producing TX LO (${esc(lead.vol)}) — interested in tech platform & comp splits" /></div>` : ""}
+        <div style="display:grid;gap:8px;">
+          ${slots.map((slot) => `<button type="button" class="slot-btn" data-slot="${esc(slot)}" data-host="${esc(hostName)}"><span>📅 ${esc(slot)}</span><span style="color:var(--kc-blue);">Confirm slot →</span></button>`).join("")}
+        </div>
+      </div>
+      <div class="modal__ft"><span style="font-size:11.5px;color:var(--kc-mut);">Auto-tracks Setter attribution (Riley Gomez) &amp; resets overdue clock to 0</span><button type="button" class="kbtn sm" data-m-close>Cancel</button></div>
+    </div>`;
+  }
+
+  function recordTouch(kind, txt, addCall = false, addPts = 10, goNext = false) {
+    const cur = S.leads.find((l) => l.id === S.selLead) || S.leads[0];
+    cur.touchedToday = true; cur.touchedKind = kind.toLowerCase(); cur.d = 0; delete cur.re;
+    cur.tl.unshift({ tag: kind, txt, at: "Just now", fresh: true });
+    if (kind === "Text" || kind === "Email") cur.msgs.push({ dir:"out", ch: kind === "Text" ? "SMS" : "Email", at: "Just now · (469) 555-0148", text: txt });
+    if (addCall) { S.callsToday++; S.bars[S.bars.length - 1]++; S.branches[0].callsWeek++; }
+    S.ptsToday += addPts; S.compose = ""; S.callOut = ""; S.reachedStep = "";
+    if (goNext) {
+      const nx = S.leads.find((x) => x.id !== cur.id && mineOr(x) && !x.touchedToday && !x.bad && (x.re || waits(x)));
+      if (nx) S.selLead = nx.id;
+    }
+    renderDesk(addPts); renderGrowth();
+    toast(`${kind} saved — outreach clock reset to 0 days (+${addPts} pts)!`);
+  }
+
+  // Event listeners — Tab 1
+  $("#screen-desk").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-persona]"); if (p) { S.persona = p.dataset.persona; if (S.persona === "setter" && S.deskSub === "upload") S.deskSub = "kc"; renderDesk(); return; }
+    const sub = e.target.closest("[data-d-sub]"); if (sub) { S.deskSub = sub.dataset.dSub; renderDesk(); return; }
+    if (e.target.closest("#d-avail")) { S.avail = !S.avail; renderDesk(); return; }
+    if (e.target.closest("#d-stop-tog")) { S.stopOpen = !S.stopOpen; renderDesk(); return; }
+    const sd = e.target.closest("[data-stop-dismiss]"); if (sd) { S.stopItems = S.stopItems.filter((x) => x.id !== sd.dataset.stopDismiss); renderDesk(); return; }
+    const who = e.target.closest("[data-who]"); if (who) { S.who = who.dataset.who; renderDesk(); return; }
+    const fk = e.target.closest("[data-f]"); if (fk) { S.f = fk.dataset.f; S.play = ""; renderDesk(); return; }
+    if (e.target.closest("[data-ok-only]")) { S.okOnly = !S.okOnly; renderDesk(); return; }
+    if (e.target.closest("[data-toggle-tiers]")) { S.showTiers = !S.showTiers; renderDesk(); return; }
+    const tr = e.target.closest("[data-t]"); if (tr) { if (tr.dataset.t === "*") S.tiers.clear(); else S.tiers.has(tr.dataset.t) ? S.tiers.delete(tr.dataset.t) : S.tiers.add(tr.dataset.t); renderDesk(); return; }
+    const dp = e.target.closest("[data-p]"); if (dp) { S.pan = S.pan === dp.dataset.p ? "" : dp.dataset.p; S.sel = false; renderDesk(); return; }
+    if (e.target.closest("[data-sel]")) { S.sel = !S.sel; S.pan = ""; S.picked.clear(); renderDesk(); return; }
+    if (e.target.closest("[data-run-play]")) { S.play = "Friday follow-ups"; S.pan = ""; renderDesk(); return; }
+    if (e.target.closest("[data-stop-play]")) { S.play = ""; renderDesk(); return; }
+    if (e.target.closest("[data-coming]")) { S.coming = !S.coming; renderDesk(); return; }
+    const dd = e.target.closest("[data-days]"); if (dd) { S.days = Math.min(60, Math.max(1, S.days + Number(dd.dataset.days))); renderDesk(); return; }
+    const hd = e.target.closest("[data-handled]"); if (hd) { const l = S.leads.find((x) => x.id === hd.dataset.handled); if (l) delete l.re; renderDesk(); toast("Marked reply handled."); return; }
+    const dl = e.target.closest("[data-d-lead]"); if (dl) {
+      if (S.sel) { S.picked.has(dl.dataset.dLead) ? S.picked.delete(dl.dataset.dLead) : S.picked.add(dl.dataset.dLead); renderDesk(); return; }
+      S.selLead = dl.dataset.dLead; S.deskSub = "kc"; S.compose = ""; renderDesk(); return;
+    }
+    const lt = e.target.closest("[data-d-ltab]"); if (lt) { S.leadTab = lt.dataset.dLtab; renderDesk(); return; }
+    if (e.target.closest("[data-focus-msg]")) { S.leadTab = "messages"; S.compose = ""; renderDesk(); $("#d-sms-in")?.focus(); return; }
+    const oc = e.target.closest("[data-open-comp]"); if (oc) { S.compose = S.compose === oc.dataset.openComp ? "" : oc.dataset.openComp; S.callOut = ""; S.reachedStep = ""; renderDesk(); return; }
+    if (e.target.closest("[data-comp-close]")) { S.compose = ""; renderDesk(); return; }
+    const co = e.target.closest("[data-call-out]"); if (co) { S.callOut = co.dataset.callOut; S.reachedStep = ""; renderDesk(); return; }
+    const rs = e.target.closest("[data-r-step]"); if (rs) { S.reachedStep = rs.dataset.rStep; renderDesk(); return; }
+    const sc = e.target.closest("[data-save-call]"); if (sc) {
+      if (!S.callOut) { toast("Pick how the call went first."); return; }
+      const note = ($("#comp-note")?.value || "").trim();
+      const cur = S.leads.find((l) => l.id === S.selLead) || S.leads[0];
+      if (S.callOut === "Reached them" && S.reachedStep === "book") { S.compose = ""; openBookModal(cur, "lead"); return; }
+      const stepLbl = S.reachedStep ? ` (${REACHED_STEPS.find(([k]) => k === S.reachedStep)?.[1] || S.reachedStep})` : "";
+      recordTouch("Call", `Manual call logged: ${S.callOut}${stepLbl}${note ? " — " + note : ""}`, true, S.callOut === "Reached them" ? 25 : 10, sc.dataset.saveCall === "next");
+      return;
+    }
+    const so = e.target.closest("[data-save-other]"); if (so) {
+      const note = ($("#comp-note")?.value || $("#comp-subj")?.value || so.dataset.saveOther).trim();
+      recordTouch(so.dataset.saveOther, note, false, 10, false); return;
+    }
+    if (e.target.closest("[data-save-later]")) {
+      const dt = $("#comp-date")?.value || "2026-12-23";
+      const cur = S.leads.find((l) => l.id === S.selLead);
+      if (cur) { cur.coming = dt; cur.d = 0; cur.tl.unshift({ tag:"Follow-up", txt:`Follow up later set for ${dt}`, at:"Just now", fresh:true }); }
+      S.compose = ""; renderDesk(); toast(`Follow up later set for ${dt}!`); return;
+    }
+    if (e.target.closest("[data-toggle-req]")) { const cur = S.leads.find((l) => l.id === S.selLead); if (cur) cur.manualReq = !cur.manualReq; renderDesk(); return; }
+    if (e.target.closest("#d-book-lead")) { openBookModal(S.leads.find((l) => l.id === S.selLead) || S.leads[0], "lead"); return; }
+    if (e.target.closest("#d-book-andrew")) { openBookModal(S.leads.find((l) => l.id === S.selLead) || S.leads[0], "andrew"); return; }
+    if (e.target.closest("#d-book-eric")) { openBookModal(S.leads.find((l) => l.id === S.selLead) || S.leads[0], "eric"); return; }
+    if (e.target.closest("#d-sms-send")) {
+      const v = ($("#d-sms-in")?.value || "").trim(); if (!v) return;
+      recordTouch("Text", v, false, 10, false); return;
+    }
+    if (e.target.closest("#d-call")) { recordTouch("Call", "Dialed via local Quo (469) 555-0148", true, 10, false); return; }
+    if (e.target.closest("#d-convert") || e.target.closest("#d-convert-side")) { toast("Converted to Summit Onboarding · Auto-tagged 🌐 @summithl.example + Referrer: Jordan Mercer!"); return; }
+    if (e.target.closest("#d-sim-upload")) { S.leadUploadDone = true; renderDesk(); toast("13 leads added to Riley · 2 overlaps silently held!"); return; }
+    if (e.target.closest("#d-add-p")) { toast("Opens Add Prospect (checks 1-Owner Collision Lock)"); return; }
+    const mv = e.target.closest("[data-mview]"); if (mv) { S.mview = mv.dataset.mview; renderDesk(); return; }
+    const ma = e.target.closest("[data-mtg-act]"); if (ma) {
+      const m = S.meetings.find((x) => x.id === ma.dataset.mid); if (!m) return;
+      m.status = ma.dataset.mtgAct === "resched" ? "upcoming" : ma.dataset.mtgAct;
+      if (ma.dataset.mtgAct === "resched") { m.whenDay = "Mon, Dec 21"; m.whenTime = "2:00 PM CT"; }
+      renderDesk(); toast(`Updated meeting for ${m.lead}.`); return;
+    }
+    const dt = e.target.closest("[data-d-toast]"); if (dt) toast(dt.dataset.dToast);
+  });
+  $("#screen-desk").addEventListener("change", (e) => {
+    const flt = e.target.closest("[data-flt]");
+    if (flt) { S.flt[flt.dataset.flt] = flt.value; renderDesk(); }
+  });
+
+  // Event listeners — Tab 2, 3, 4, Modal
+  $("#screen-growth").addEventListener("click", (e) => {
+    const sf = e.target.closest("[data-g-surf]"); if (sf) { S.growthSurface = sf.dataset.gSurf; renderGrowth(); return; }
+    const r = e.target.closest("[data-g-rng]"); if (r) { S.growthRange = r.dataset.gRng; renderGrowth(); return; }
+    if (e.target.closest("#g-send-report")) { toast("Sent Weekly Partner Branch Activity Report to Andrew & DeMarco!"); return; }
+    const j = e.target.closest("[data-g-jump]"); if (j) { $$(".mockbar__tab")[0].click(); toast(`Jumped straight into ${j.dataset.gJump}'s live Recruiting queue!`); return; }
+    const n = e.target.closest("[data-g-nudge]"); if (n) { toast(`Sent check-in nudge to ${n.dataset.gNudge}!`); return; }
+    const gt = e.target.closest("[data-g-toast]"); if (gt) toast(gt.dataset.gToast);
+  });
+
+  $("#screen-pods").addEventListener("click", (e) => {
+    const ps = e.target.closest("[data-p-sel]"); if (ps) { S.selPod = ps.dataset.pSel; renderPods(); return; }
+    const cur = S.branches.find((b) => b.id === S.selPod);
+    if (e.target.closest("#p-tog-andrew")) { cur.routeAndrew = !cur.routeAndrew; renderPods(); renderDesk(); toast(`Andrew closer routing ${cur.routeAndrew ? "ON" : "OFF"} for ${cur.name}`); return; }
+    if (e.target.closest("#p-tog-eric")) { cur.routeEric = !cur.routeEric; renderPods(); renderDesk(); toast(`Eric future routing ${cur.routeEric ? "ON" : "OFF"} for ${cur.name}`); return; }
+    if (e.target.closest("#p-tog-up")) { cur.leadCanUpload = !cur.leadCanUpload; renderPods(); toast(`Branch Lead uploads ${cur.leadCanUpload ? "ON" : "OFF"}`); return; }
+    if (e.target.closest("#p-tog-tpl")) { cur.leadCanEditTemplates = !cur.leadCanEditTemplates; renderPods(); renderDesk(); toast(`Branch Lead template editing ${cur.leadCanEditTemplates ? "ON" : "OFF"}`); return; }
+    const pq = e.target.closest("[data-p-quo]");
+    if (pq) {
+      const m = (S.podMembers[cur.id] || []).find((x) => x.id === pq.dataset.pQuo);
+      if (m) { m.quo = "(813) 555-0177"; m.quoOk = true; renderPods(); toast(`Assigned local Quo ${m.quo} (webhook verified!)`); }
+      return;
+    }
+    const pi = e.target.closest("[data-p-inv]");
+    if (pi) {
+      const m = (S.podMembers[cur.id] || []).find((x) => x.id === pi.dataset.pInv);
+      if (m) { m.invited = true; renderPods(); toast(`Sent Ready Invite to ${m.name}!`); }
+      return;
+    }
+    if (e.target.closest("#p-new-btn")) { toast("Opens Spin Up Partner Pod modal (in-tenant Roster users only)"); return; }
+    const pt = e.target.closest("[data-p-toast]"); if (pt) toast(pt.dataset.pToast);
+  });
+
+  $("#screen-lists").addEventListener("click", (e) => {
+    if (e.target.closest("#l-run")) { S.uploadDone = true; renderLists(); toast("43 movers routed · 2 overlaps held in Admin Collision Queue!"); return; }
+    const ck = e.target.closest("[data-c-keep]"); if (ck) { const c = S.collisions.find((x) => x.id === ck.dataset.cKeep); c.resolved = "Kept with " + c.currentOwner; renderLists(); toast("Kept with current owner"); return; }
+    const cm = e.target.closest("[data-c-move]"); if (cm) { const c = S.collisions.find((x) => x.id === cm.dataset.cMove); c.resolved = "Reassigned to Summit Home Lending"; renderLists(); toast("Reassigned to Summit Home Lending!"); }
+  });
+
+  $("#modal-root").addEventListener("click", (e) => {
+    if (e.target.id === "modal-root" || e.target.closest("[data-m-close]")) { $("#modal-root").hidden = true; return; }
+    const sl = e.target.closest("[data-slot]");
+    if (sl) {
+      const cur = S.leads.find((l) => l.id === S.selLead) || S.leads[0];
+      cur.booked = sl.dataset.slot.split(" (")[0]; cur.later = cur.booked.includes("Today") ? cur.booked.replace("Today · ", "") : null;
+      cur.host = sl.dataset.host; cur.d = 0; cur.touchedToday = true; cur.touchedKind = "booked"; cur.st = Math.max(cur.st, 4);
+      cur.tl.unshift({ tag:"Meeting", txt:`Booked 15-min call w/ ${sl.dataset.host} (${cur.booked})`, at:"Just now", fresh:true });
+      S.ptsToday += 100; S.branches[0].bookedWeek++;
+      if (sl.dataset.host.includes("Andrew")) S.branches[0].andrewAssists++;
+      $("#modal-root").hidden = true; renderDesk(100); renderGrowth();
+      toast(`Booked ${cur.name} w/ ${sl.dataset.host} · +100 pts!`);
+    }
+  });
+
+  renderDesk(); renderGrowth(); renderPods(); renderLists();
+})();
+</script>
+</body>
+</html>
