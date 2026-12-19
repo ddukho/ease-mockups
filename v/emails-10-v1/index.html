@@ -1,0 +1,2180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ease OS Emails · 10-Email Redraw Mock-up (Before vs. After)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   EASE OS PORTAL SHELL TOKENS (matches public/styles.css)
+   ========================================================================= */
+:root {
+  color-scheme: light;
+  --ui-bg: #F8F9FB;
+  --ui-surface: rgba(255, 255, 255, 0.88);
+  --ui-card: #FFFFFF;
+  --ui-card-soft: #F3F5FA;
+  --ui-fg: #141824;
+  --ui-muted: #525B70;
+  --ui-border: rgba(20, 24, 36, 0.09);
+  --ui-border-strong: rgba(20, 24, 36, 0.14);
+  --ui-navy: #2F3C89;
+  --ui-navy-hover: #25306F;
+  --ui-mint: #96D7A8;
+  --ui-mint-ink: #0F6A43;
+  --ui-mint-bg: #E5F6EE;
+  --ui-red: #B42339;
+  --ui-red-bg: #FDECEF;
+  --ui-amb: #9A5A05;
+  --ui-amb-bg: #FFF3DB;
+  --ui-shadow: 0 1px 2px rgba(20, 24, 36, 0.04), 0 10px 30px -12px rgba(47, 60, 137, 0.10);
+  --ui-shadow-lg: 0 20px 54px -18px rgba(20, 24, 36, 0.22);
+  --page-wash:
+    radial-gradient(960px 520px at 8% -6%, rgba(47, 60, 137, 0.10), transparent 62%),
+    radial-gradient(760px 440px at 94% 4%, rgba(150, 215, 168, 0.20), transparent 60%),
+    linear-gradient(180deg, #F8F9FB 0%, #F1F4F9 100%);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-bg: #0C0F17;
+  --ui-surface: rgba(21, 25, 37, 0.86);
+  --ui-card: #151925;
+  --ui-card-soft: #1B2030;
+  --ui-fg: #F1F3F8;
+  --ui-muted: #A3ACC2;
+  --ui-border: rgba(255, 255, 255, 0.09);
+  --ui-border-strong: rgba(255, 255, 255, 0.16);
+  --ui-navy: #586AE0;
+  --ui-navy-hover: #6C7DF0;
+  --ui-mint: #8FE0B5;
+  --ui-mint-ink: #8FE0B5;
+  --ui-mint-bg: rgba(18, 48, 31, 0.9);
+  --ui-red: #FF9DAE;
+  --ui-red-bg: rgba(58, 28, 37, 0.92);
+  --ui-amb: #F5C77A;
+  --ui-amb-bg: rgba(51, 39, 15, 0.92);
+  --ui-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+  --ui-shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.72);
+  --page-wash:
+    radial-gradient(960px 520px at 8% -6%, rgba(76, 92, 201, 0.18), transparent 60%),
+    radial-gradient(760px 440px at 94% 4%, rgba(143, 224, 181, 0.10), transparent 60%),
+    linear-gradient(180deg, #0C0F17 0%, #090B12 100%);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ui-bg);
+  background-image: var(--page-wash);
+  background-attachment: fixed;
+  color: var(--ui-fg);
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.28s var(--ease-spring), color 0.28s var(--ease-spring);
+}
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* Sticky Frosted Top Command Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.topbar-in {
+  max-width: 1620px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand-mark { display: inline-block; width: 92px; height: 21px; background-image: var(--os-navy); background-size: contain; background-repeat: no-repeat; background-position: left center; }
+:root[data-theme="dark"] .brand-mark { background-image: var(--os-white); }
+.brand-sep { width: 1px; height: 20px; background: var(--ui-border-strong); }
+.brand-sub { font-size: 13.5px; font-weight: 600; color: var(--ui-fg); letter-spacing: -0.01em; }
+.made-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--ui-amb-bg); color: var(--ui-amb);
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+}
+.made-pill::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 0 3px rgba(154, 90, 5, 0.18);
+}
+
+/* Segmented Controls with Spring Hover */
+.ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 12px;
+  background: var(--ui-card-soft);
+  border: 1px solid var(--ui-border);
+}
+.seg button {
+  min-height: 32px; padding: 0 12px; border-radius: 9px;
+  font-size: 12.5px; font-weight: 600; color: var(--ui-muted);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: background-color 0.22s var(--ease-spring), color 0.22s var(--ease-spring), transform 0.16s var(--ease-spring), box-shadow 0.22s var(--ease-spring);
+}
+.seg button:hover:not(.on) { color: var(--ui-fg); background: rgba(47, 60, 137, 0.06); }
+.seg button:active { transform: scale(0.97); }
+.seg button.on {
+  background: var(--ui-navy); color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(47, 60, 137, 0.45);
+}
+
+/* Main App Grid: Left Rail + Workspace */
+.shell {
+  max-width: 1620px;
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1120px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 18px 14px 64px; gap: 16px; }
+}
+
+/* Left Rail */
+.rail {
+  position: sticky;
+  top: 76px;
+  background: var(--ui-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ui-border);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--ui-shadow);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+@media (max-width: 1120px) {
+  .rail { position: static; max-height: none; overflow: visible; }
+}
+.rail-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ui-muted); padding: 4px 8px 8px;
+}
+.rail-filters {
+  display: flex; flex-wrap: wrap; gap: 5px; padding: 0 4px 10px;
+  border-bottom: 1px solid var(--ui-border); margin-bottom: 8px;
+}
+.f-pill {
+  font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+  background: var(--ui-card-soft); color: var(--ui-muted); border: 1px solid transparent;
+  transition: all 0.2s var(--ease-spring);
+}
+.f-pill:hover { color: var(--ui-fg); border-color: var(--ui-border-strong); }
+.f-pill.on { background: var(--ui-navy); color: #FFFFFF; }
+
+.nav-list { display: grid; gap: 3px; }
+@media (max-width: 1120px) {
+  .nav-list { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+  .nav-item { flex: 0 0 auto; min-width: 210px; }
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s var(--ease-spring), border-color 0.2s var(--ease-spring), transform 0.2s var(--ease-spring);
+}
+.nav-item:hover { background: var(--ui-card-soft); transform: translateX(2px); }
+.nav-item.active {
+  background: rgba(47, 60, 137, 0.09);
+  border-color: rgba(47, 60, 137, 0.22);
+}
+:root[data-theme="dark"] .nav-item.active {
+  background: rgba(88, 106, 224, 0.18);
+  border-color: rgba(139, 154, 240, 0.34);
+}
+.nav-item.pulse-nav {
+  background: var(--ui-mint-bg);
+  border-color: rgba(15, 122, 79, 0.18);
+  margin-bottom: 4px;
+}
+.nav-item.hidden-filter { display: none; }
+.nav-num {
+  flex: none; width: 24px; height: 24px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+  background: var(--ui-card-soft); color: var(--ui-muted);
+}
+.nav-item.active .nav-num { background: var(--ui-navy); color: #FFFFFF; }
+.nav-item.pulse-nav .nav-num { background: #0F7A4F; color: #FFFFFF; }
+.nav-copy { flex: 1; min-width: 0; }
+.nav-copy b { display: block; font-size: 12.5px; font-weight: 600; color: var(--ui-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-copy span { display: block; font-size: 11px; color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aud-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+.aud-dot.hire { background: #19A26B; }
+.aud-dot.staff { background: var(--ui-navy); }
+
+/* Hero & Standards Strip */
+.main { display: grid; gap: 22px; }
+.hero-panel {
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  border-radius: 22px;
+  padding: 24px 26px;
+  box-shadow: var(--ui-shadow);
+  display: grid;
+  gap: 18px;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ui-navy);
+}
+:root[data-theme="dark"] .hero-eyebrow { color: #B4C0FF; }
+.hero-panel h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 6px;
+}
+.hero-lead { color: var(--ui-muted); font-size: 14.5px; max-width: 820px; margin-top: 6px; }
+.standards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 900px) { .standards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .standards { grid-template-columns: 1fr; } }
+.std {
+  background: var(--ui-card-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.std b { display: block; font-size: 13px; font-weight: 700; color: var(--ui-fg); margin-bottom: 2px; }
+.std span { display: block; font-size: 12px; color: var(--ui-muted); line-height: 1.4; }
+.swatch-row { display: inline-flex; gap: 5px; align-items: center; margin-bottom: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.12); display: inline-block; }
+
+/* Benchmark Section (CEO Pulse) */
+.pulse-bench {
+  background: var(--ui-card);
+  border: 1.5px solid rgba(15, 122, 79, 0.28);
+  border-radius: 22px;
+  padding: 20px 22px 24px;
+  box-shadow: var(--ui-shadow);
+  display: grid;
+  gap: 14px;
+}
+.bench-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+}
+.bench-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 700; border-radius: 999px;
+  padding: 3px 10px; background: var(--ui-mint-bg); color: var(--ui-mint-ink);
+}
+.bench-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-top: 6px; }
+.bench-head p { font-size: 13.5px; color: var(--ui-muted); margin-top: 2px; max-width: 680px; }
+.pulse-frame-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 960px) { .pulse-frame-wrap { grid-template-columns: minmax(0, 1fr); } }
+.bench-notes {
+  background: var(--ui-card-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+.bench-notes h4 { margin: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ui-muted); }
+.bench-notes ul { margin: 0; padding-left: 16px; display: grid; gap: 7px; font-size: 13px; color: var(--ui-fg); }
+
+/* Section Divider Banner */
+.sec-divider {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 4px 0;
+}
+.sec-divider h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+.sec-divider span { font-size: 12.5px; color: var(--ui-muted); }
+
+/* Pair Comparison Cards */
+.pair-card {
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  border-radius: 22px;
+  padding: 20px 22px 22px;
+  box-shadow: var(--ui-shadow);
+  display: grid;
+  gap: 14px;
+  scroll-margin-top: 86px;
+  transition: transform 0.35s var(--ease-spring), opacity 0.35s var(--ease-spring), border-color 0.25s ease;
+}
+.pair-card:hover { border-color: var(--ui-border-strong); }
+.pair-card.hidden-filter { display: none; }
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.in { opacity: 1; transform: translateY(0); transition-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+
+.pair-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.pair-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.num-pill {
+  font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--ui-navy); color: #FFFFFF;
+}
+.aud-pill { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.aud-pill.hire { background: var(--ui-mint-bg); color: var(--ui-mint-ink); }
+.aud-pill.staff { background: rgba(47, 60, 137, 0.11); color: var(--ui-navy); }
+:root[data-theme="dark"] .aud-pill.staff { background: rgba(88, 106, 224, 0.22); color: #C2CCFF; }
+.id-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; padding: 2px 8px; border-radius: 7px;
+  background: var(--ui-card-soft); color: var(--ui-muted); border: 1px solid var(--ui-border);
+}
+.qa-pill {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--ui-red-bg); color: var(--ui-red);
+}
+.pair-head h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.pair-why { font-size: 13.5px; color: var(--ui-muted); margin-top: 3px; max-width: 720px; }
+
+.pair-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ghost-btn {
+  padding: 7px 11px; border-radius: 10px;
+  font-size: 12px; font-weight: 600; color: var(--ui-fg);
+  background: var(--ui-card-soft); border: 1px solid var(--ui-border);
+  transition: all 0.18s var(--ease-spring);
+}
+.ghost-btn:hover { border-color: var(--ui-navy); color: var(--ui-navy); transform: translateY(-1px); }
+:root[data-theme="dark"] .ghost-btn:hover { border-color: #8B9AF0; color: #C2CCFF; }
+.ghost-btn[aria-expanded="true"] { background: var(--ui-navy); color: #FFFFFF; border-color: var(--ui-navy); }
+
+/* Kit & Contrast Inspector Drawer */
+.spec-drawer {
+  background: var(--ui-card-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  animation: slideDown 0.22s var(--ease-spring);
+}
+@keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.spec-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .spec-grid { grid-template-columns: 1fr; } }
+.spec-lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ui-muted); margin-bottom: 6px; }
+.spec-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.spec-chips code {
+  font-size: 11.5px; padding: 3px 8px; border-radius: 7px;
+  background: var(--ui-card); border: 1px solid var(--ui-border); color: var(--ui-fg);
+}
+.spec-val { font-size: 13px; font-weight: 600; color: var(--ui-mint-ink); }
+
+/* Split Columns: Today vs New */
+.pair-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.only-new .pair-cols { grid-template-columns: minmax(0, 1fr); }
+.only-new .col-today { display: none; }
+.wide-mode .pair-cols { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1480px) {
+  .wide-mode .pair-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 880px) { .pair-cols { grid-template-columns: minmax(0, 1fr); } }
+
+.col {
+  background: var(--ui-card-soft);
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+.col-new { border-color: rgba(47, 60, 137, 0.20); }
+:root[data-theme="dark"] .col-new { border-color: rgba(139, 154, 240, 0.24); }
+.col-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.col-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.01em;
+}
+.col-badge i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.col-badge.today { color: var(--ui-red); }
+.col-badge.today i { background: var(--ui-red); }
+.col-badge.fresh { color: var(--ui-mint-ink); }
+.col-badge.fresh i { background: #19A26B; }
+.col-meta { font-size: 11.5px; color: var(--ui-muted); }
+
+/* Simulated Inbox Envelope Header */
+.env {
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+}
+.env-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.env-top b { font-weight: 700; color: var(--ui-fg); }
+.env-top span { font-size: 11.5px; color: var(--ui-muted); }
+.env-subj { font-size: 13.5px; font-weight: 600; color: var(--ui-fg); }
+.env-pre { font-size: 12px; color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chg-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.chip.bad { background: var(--ui-red-bg); color: var(--ui-red); }
+.chip.good { background: var(--ui-mint-bg); color: var(--ui-mint-ink); }
+
+.stage { display: flex; justify-content: center; }
+.inboxbg {
+  width: 100%;
+  max-width: 390px;
+  background: #EEF0F5;
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid rgba(20, 24, 36, 0.06);
+  transition: max-width 0.32s var(--ease-spring), padding 0.32s var(--ease-spring), background-color 0.25s ease;
+}
+.wide-mode .inboxbg { max-width: 620px; padding: 18px; }
+.dark .inboxbg { background: #0F1117; border-color: rgba(255, 255, 255, 0.06); }
+
+/* =========================================================================
+   TODAY'S OLD EMAIL STYLES (authentic before-state showing real issues)
+   ========================================================================= */
+.old-mail {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #1F2433;
+}
+.dark .old-mail { background: #171A24; border-color: #2B3040; color: #D8DCE6; }
+.old-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid #ECEEF3;
+}
+.dark .old-head { border-color: #2B3040; }
+.old-tag { font-size: 11.5px; color: #8A90A6; font-weight: 600; }
+.old-body { padding: 16px 18px; display: grid; gap: 9px; }
+.old-h1 { font-size: 20px; font-weight: 700; color: #18181B; line-height: 1.25; }
+.dark .old-h1 { color: #ECEEF4; }
+.old-dup-h1 { font-size: 21px; font-weight: 800; color: #18181B; line-height: 1.15; }
+.old-dup-h2 { font-size: 20px; font-weight: 800; color: #18181B; line-height: 1.15; margin-top: -4px; }
+.dark .old-dup-h1, .dark .old-dup-h2 { color: #ECEEF4; }
+.old-tight-gray { color: #6B7280; margin-top: -6px; font-size: 15px; }
+.old-gray { color: #6B7280; font-size: 14px; }
+.dark .old-gray { color: #8D95AA; }
+.old-ink-plain { color: #1F2433; font-size: 14.5px; }
+.dark .old-ink-plain { color: #ECEEF4; }
+.old-small-gray { color: #6B7280; font-size: 12.5px; }
+.old-muted-687 { color: #687087; font-size: 13px; }
+/* Authentic washed-out dark-card colors from live templates (QA E2!) */
+.old-pale-9aa3cf { color: #9AA3CF; font-size: 14.5px; }
+.old-pale-8a9 { color: #8A90A6; font-size: 12.5px; display: block; }
+.old-url { color: #3B5BDB; text-decoration: underline; word-break: break-all; font-size: 13px; }
+.dark .old-url { color: #9BB0FF; }
+.old-ul { margin: 0; padding-left: 20px; font-size: 14px; }
+.old-btn {
+  display: block; text-align: center; background: #2F3C89; color: #FFFFFF;
+  font-weight: 700; font-size: 14.5px; padding: 12px 16px; border-radius: 10px;
+  margin: 4px 0;
+}
+.old-soft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0; }
+.old-soft-cell { background: #F4F5F8; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #18181B; }
+.dark .old-soft-cell { background: #F4F5F8; color: #D4D9E6; } /* authentic dark-mode box washout */
+/* Authentic HR Exit dark-mode bug (QA E3!) */
+.old-light-box-trap {
+  background: #F4F5F8; border: 1px solid #E5E7EB; border-radius: 10px;
+  padding: 12px 14px; display: grid; gap: 5px; font-size: 13px; color: #1F2433;
+}
+.dark .old-light-box-trap {
+  background: #F4F5F8; /* light box stays bright while inbox text flips light! */
+  color: #D8DFEE;
+  border-color: #DCE0EA;
+}
+.trap-name { font-weight: 700; font-size: 15px; }
+.old-bug {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; background: rgba(180, 35, 57, 0.12); color: #B42339;
+  padding: 1px 5px; border-radius: 4px;
+}
+.old-foot {
+  padding: 12px 18px; border-top: 1px solid #ECEEF3;
+  font-size: 11.5px; color: #8A90A6; background: #FAFAFC;
+}
+.dark .old-foot { background: #141720; border-color: #2B3040; color: #7C849B; }
+
+/* =========================================================================
+   THE APPROVED EMAIL KIT (matches notifications/email-kit.mjs 100%)
+   — ZERO gray body copy: readable sentences use var(--ink), quiet --mute only for labels/footers >= 4.5:1
+   ========================================================================= */
+.e {
+  --page: #EEF0F5; --card: #FFFFFF; --line: #E3E6EE; --ink: #151821; --mute: #5A6072; --tile: #F7F8FB;
+  --navy: #2F3C89; --navy2: #26316F; --mint: #96D7A8; --bandink: #FFFFFF; --bandsoft: #D7DCF5; --eyebrow: #A8E3BA;
+  --up: #0F7A4F; --upbg: #E5F6EE; --dn: #B42339; --dnbg: #FDECEF; --amb: #9A5A05; --ambbg: #FFF3DB;
+  --link: #2F3C89; --btn: #2F3C89; --bar: #2F3C89; --bar2: #96D7A8; --track: #E6E9F1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.dark .e {
+  --card: #171A24; --line: #2B3040; --ink: #ECEEF4; --mute: #A6ADBD; --tile: #1E2230; --navy: #2F3C89;
+  --upbg: #12301F; --up: #7FD9A6; --dnbg: #3A1C25; --dn: #FF9DAE; --ambbg: #33270F; --amb: #F5C77A;
+  --link: #B4C0FF; --btn: #4C5CC9; --bar: #8B9AF0; --bar2: #8FE0B5; --track: #2A2F40;
+}
+.band { background: var(--navy); color: var(--bandink); padding: 16px 20px 20px; }
+.band-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.logo { display: block; height: 22px; width: 104px; background-repeat: no-repeat; background-size: contain; background-position: left center; }
+.logo.os-w { background-image: var(--os-white); }
+.logo.os { background-image: var(--os-navy); }
+.logo.co { background-image: var(--co-navy); height: 30px; width: 64px; }
+.dark .logo.os { background-image: var(--os-white); }
+.dark .logo.co { background-image: var(--co-white); }
+.band-lab { font-size: 12px; font-weight: 600; color: var(--bandsoft); }
+.band-lab-dark { font-size: 12px; font-weight: 700; color: var(--navy); background: #EEF0FB; padding: 3px 9px; border-radius: 999px; }
+.dark .band-lab-dark { background: #232A4B; color: #C6D0FF; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--eyebrow); }
+.band h2 { font-size: 22px; line-height: 1.25; font-weight: 700; margin-top: 6px; color: #FFFFFF; }
+.band p { font-size: 14px; color: var(--bandsoft); margin-top: 6px; }
+
+.whitehead {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 20px; border-bottom: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+}
+.dark .whitehead { border-top-color: #8FE0B5; }
+.body { padding: 18px 20px 8px; }
+.h-title { font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--ink); margin: 0 0 6px; }
+.p-ink { font-size: 15px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; }
+.p-ink-sm { font-size: 13.5px; line-height: 1.48; color: var(--ink); margin: 12px 0 0; }
+.ink-b { color: var(--ink); font-weight: 700; }
+.sub-ink { font-size: 13.5px; color: var(--ink); display: block; margin-top: 2px; }
+
+.sec { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin: 16px 0 8px; }
+.sec:first-child { margin-top: 2px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+.tile .l { font-size: 12px; color: var(--mute); }
+.tile .v { font-size: 20px; font-weight: 700; line-height: 1.2; margin-top: 2px; color: var(--ink); }
+.tile .v.v-sm { font-size: 16px; }
+.tile-sub { font-size: 12.5px; color: var(--ink); margin-top: 3px; }
+.d { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 7px; margin-top: 4px; }
+.d.up { background: var(--upbg); color: var(--up); }
+.d.dn { background: var(--dnbg); color: var(--dn); }
+.d.amb { background: var(--ambbg); color: var(--amb); }
+.d.eq { background: var(--track); color: var(--ink); }
+
+.month { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.m-ink { font-size: 13px; color: var(--ink); }
+.m-row { font-size: 13px; color: var(--ink); }
+.track { height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; margin: 8px 0 6px; }
+.track i { display: block; height: 100%; background: var(--bar); border-radius: 5px; }
+
+.rows { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.r { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-top: 1px solid var(--line); }
+.r:first-child { border-top: 0; }
+.av {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11.5px; font-weight: 700;
+  background: var(--tile); border: 1px solid var(--line); color: var(--navy);
+}
+.dark .av { color: #C9CFEF; }
+.av.sq { border-radius: 9px; }
+.r .t { flex: 1; min-width: 0; }
+.r .t b { display: block; font-weight: 700; font-size: 14.5px; color: var(--ink); }
+.r .t span { display: block; font-size: 13px; color: var(--ink); }
+.pill { flex: none; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: var(--track); color: var(--ink); }
+.pill.red { background: var(--dnbg); color: var(--dn); }
+.pill.amb { background: var(--ambbg); color: var(--amb); }
+.pill.grn { background: var(--upbg); color: var(--up); }
+.go { flex: none; font-size: 13px; font-weight: 700; color: var(--link); white-space: nowrap; }
+
+.note { border-radius: 12px; padding: 11px 13px; font-size: 13.5px; margin-top: 12px; border: 1px solid transparent; line-height: 1.45; }
+.note b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+.note.grn { background: var(--upbg); color: var(--up); }
+.note.amb { background: var(--ambbg); color: var(--amb); }
+.note.red { background: var(--dnbg); color: var(--dn); }
+.note.plain { background: var(--tile); border-color: var(--line); color: var(--ink); }
+
+.btn {
+  display: block; text-align: center; background: var(--btn); color: #FFFFFF;
+  font-weight: 700; font-size: 15px; padding: 13px 18px; border-radius: 10px;
+  margin: 16px 0 4px; text-decoration: none;
+}
+.btn2 {
+  display: block; text-align: center; border: 1.5px solid var(--btn); color: var(--link);
+  font-weight: 700; font-size: 14.5px; padding: 11px 18px; border-radius: 10px;
+  margin: 8px 0 4px; text-decoration: none;
+}
+.dark .btn2 { border-color: #8B9AF0; }
+
+.stepper { display: flex; gap: 4px; margin: 4px 0 6px; }
+.stepper i { flex: 1; height: 7px; border-radius: 4px; background: var(--track); }
+.stepper i.on { background: var(--bar2); }
+.stepper i.now { background: var(--navy); }
+.dark .stepper i.now { background: #8B9AF0; }
+.steplab { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--mute); }
+
+.list { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.list div { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink); }
+.list div:first-child { border-top: 0; }
+.list i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--navy); }
+.dark .list i { border-color: #8B9AF0; }
+
+.datebox { display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--tile); }
+.cal { flex: none; width: 58px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); text-align: center; background: var(--card); }
+.cal b { display: block; background: var(--dn); color: #FFFFFF; font-size: 11px; letter-spacing: 0.08em; padding: 2px 0; }
+.cal.navy b { background: var(--navy); }
+.cal span { display: block; font-size: 24px; font-weight: 800; padding: 3px 0 4px; color: var(--ink); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.opt { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 13.5px; color: var(--ink); background: var(--tile); }
+.opt b { display: block; font-size: 14px; margin-bottom: 3px; color: var(--ink); }
+
+.e table { border-collapse: collapse; width: 100%; }
+.rcpt td { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--ink); }
+.rcpt td.n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rcpt tr.tot td { border-bottom: 0; font-size: 16px; font-weight: 800; padding-top: 11px; }
+.stamp { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--upbg); color: var(--up); }
+
+.sig {
+  display: flex; gap: 12px; align-items: center;
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--mute); line-height: 1.45;
+}
+.sig b { color: var(--ink); }
+.foot {
+  display: flex; gap: 12px; align-items: center;
+  margin: 12px 20px 0; padding: 12px 0 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--mute); line-height: 1.5;
+}
+.foot.foot-block { display: block; }
+.foot .logo { height: 16px; width: 72px; flex: none; }
+.foot a { color: var(--link); text-decoration: underline; }
+
+/* Compare-with-Pulse Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(12, 15, 23, 0.58);
+  backdrop-filter: blur(8px);
+  display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.24s var(--ease-spring);
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal-sheet {
+  width: min(1040px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: 22px;
+  padding: 20px 22px 24px;
+  box-shadow: var(--ui-shadow-lg);
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.26s var(--ease-spring);
+}
+.modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.modal-head h3 { font-size: 18px; font-weight: 700; }
+.close-btn {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--ui-card-soft); border: 1px solid var(--ui-border); font-size: 18px;
+}
+.close-btn:hover { background: var(--ui-red-bg); color: var(--ui-red); }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 820px) { .modal-grid { grid-template-columns: 1fr; } }
+
+/* Footer Note */
+.page-foot {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ui-muted);
+  padding: 12px 16px 0;
+}
+</style>
+</head>
+<body>
+<div id="app" style="--os-white:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjggMTIgNTIyIDExNiI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzguOTgsMjcuNTdRODEuMDAsMjMuMDAgODYuMDAsMjMuMDBMMTY3LjE3LDIzLjAwUTE3MC4wMCwyMy4wMCAxNjguMDAsMjUuMDBMMTY3LjAwLDI2LjAwUTE2NS4wMCwyOC4wMCAxNjIuMzksMjkuMDhMMTQwLjYyLDM4LjA5UTEzNi4wMCw0MC4wMCAxMzEuMDAsNDAuMDBMMTA1LjAwLDQwLjAwUTEwMC4wMCw0MC4wMCA5Ny42MSw0NC4zOUw5Ni4zOSw0Ni42MVE5NC4wMCw1MS4wMCA4OS4xMSw1Mi4wNUw3MC44OSw1NS45NVE2Ni4wMCw1Ny4wMCA2OC4wMiw1Mi40M1pNMTQ3Ljg5LDYyLjUzUTE1MC4wMCw1OC4wMCAxNTUuMDAsNTguMTBMMTk0Ljg4LDU4LjkzUTE5OC4wMCw1OS4wMCAyMDAuNDAsNjEuMDBMMjAxLjYwLDYyLjAwUTIwNC4wMCw2NC4wMCAyMDQuMzQsNjcuMTBMMjA0LjYwLDY5LjQwUTIwNS4wMCw3My4wMCAyMDMuNzAsNzYuMzhMMTkxLjEyLDEwOS4wOFExOTAuMDAsMTEyLjAwIDE4OC4wMCwxMTQuNDBMMTg3LjAwLDExNS42MFExODUuMDAsMTE4LjAwIDE4MS44OCwxMTguMDBMMTQ3LjYyLDExOC4wMFExNDQuMDAsMTE4LjAwIDE0MC40MCwxMTcuNjBMMTM4LjYwLDExNy40MFExMzUuMDAsMTE3LjAwIDEzMi4yNSwxMTQuNjRMMTMwLjczLDExMy4zNFExMjguMDAsMTExLjAwIDEyOC4wMCwxMDcuNDBMMTI4LjAwLDEwNS42MFExMjguMDAsMTAyLjAwIDEyOS40Niw5OC43MUwxMzAuNDAsOTYuNjBRMTMyLjAwLDkzLjAwIDEzNC43OSw5MC4yMUwxMzYuMjEsODguNzlRMTM5LjAwLDg2LjAwIDE0Mi42MCw4NC40MEwxNDQuNDAsODMuNjBRMTQ4LjAwLDgyLjAwIDE1MS45NCw4MS44OEwxNzguMjEsODEuMDZRMTgwLjAwLDgxLjAwIDE4MC44MCw3OS40MEwxODEuMjAsNzguNjBRMTgyLjAwLDc3LjAwIDE4MS4yMCw3NS40MEwxODAuODAsNzQuNjBRMTgwLjAwLDczLjAwIDE3OC4yMSw3My4wMEwxNDguMDAsNzMuMDBRMTQzLjAwLDczLjAwIDE0NS4xMSw2OC40N1pNMjI1LjQ3LDYwLjExUTIzMC4wMCw1OC4wMCAyMzUuMDAsNTguMDBMMjcxLjAwLDU4LjAwUTI3Ni4wMCw1OC4wMCAyNzMuMjMsNjIuMTZMMjY4Ljc3LDY4Ljg0UTI2Ni4wMCw3My4wMCAyNjEuMDAsNzMuMTRMMjMzLjQwLDczLjkzUTIzMS4wMCw3NC4wMCAyMzEuMDAsNzYuNDBMMjMxLjAwLDc3LjYwUTIzMS4wMCw4MC4wMCAyMzMuNDAsODAuMDBMMjQ4LjA2LDgwLjAwUTI1Mi4wMCw4MC4wMCAyNTUuNjAsODEuNjBMMjU5LjM3LDgzLjI3UTI2MS4wMCw4NC4wMCAyNjEuODAsODUuNjBMMjYyLjIwLDg2LjQwUTI2My4wMCw4OC4wMCAyNjIuNzUsODkuNzdMMjYxLjYxLDk3LjcyUTI2MS4wMCwxMDIuMDAgMjU4LjYwLDEwNS42MEwyNTcuNDAsMTA3LjQwUTI1NS4wMCwxMTEuMDAgMjUwLjk3LDExMi41N0wyNDEuNjYsMTE2LjE5UTIzNy4wMCwxMTguMDAgMjMyLjAwLDExOC4wMEwxOTguMDAsMTE4LjAwUTE5My4wMCwxMTguMDAgMTk1Ljk2LDExMy45N0wyMDEuMDQsMTA3LjAzUTIwNC4wMCwxMDMuMDAgMjA4Ljk5LDEwMi43MkwyMzcuNjAsMTAxLjEzUTI0MC4wMCwxMDEuMDAgMjQwLjAwLDk4LjYwTDI0MC4wMCw5Ny40MFEyNDAuMDAsOTUuMDAgMjM3LjYwLDk0LjkxTDIxOC4yNSw5NC4xNlEyMTQuMDAsOTQuMDAgMjExLjIwLDkwLjgwTDIwOS4zOSw4OC43M1EyMDcuMDAsODYuMDAgMjA3LjQwLDgyLjQwTDIwNy42MCw4MC42MFEyMDguMDAsNzcuMDAgMjA5LjgzLDczLjg3TDIxMi40OCw2OS4zMlEyMTUuMDAsNjUuMDAgMjE5LjUzLDYyLjg5Wk0yOTAuNzYsNjAuNjVRMjk1LjAwLDU4LjAwIDMwMC4wMCw1OC4wMEwzMjYuNjcsNTguMDBRMzMxLjAwLDU4LjAwIDMzNC42MCw2MC40MEwzMzYuNDAsNjEuNjBRMzQwLjAwLDY0LjAwIDM0MC4wMCw2OC4zM0wzNDAuMDAsNzQuMDBRMzQwLjAwLDc5LjAwIDMzNi44MCw4Mi44NEwzMzIuNDMsODguMDhRMzMwLjAwLDkxLjAwIDMyNi40MCw5Mi4yMEwzMjQuNjAsOTIuODBRMzIxLjAwLDk0LjAwIDMxNy4yMSw5NC4xMkwyOTEuNDAsOTQuOTNRMjg5LjAwLDk1LjAwIDI4OS4wMCw5Ny40MEwyODkuMDAsOTguODVRMjg5LjAwLDEwMS4wMCAyOTEuMDAsMTAxLjgwTDI5Mi4wMCwxMDIuMjBRMjk0LjAwLDEwMy4wMCAyOTYuMTUsMTAyLjkzTDMyMC4zOCwxMDIuMTJRMzI0LjAwLDEwMi4wMCAzMjcuNjAsMTAyLjQwTDMzMi4yMCwxMDIuOTFRMzMzLjAwLDEwMy4wMCAzMzMuMDAsMTAzLjgwTDMzMy4wMCwxMDQuMjBRMzMzLjAwLDEwNS4wMCAzMzIuNDYsMTA1LjU5TDMyNC4zOSwxMTQuMzNRMzIxLjAwLDExOC4wMCAzMTYuMDAsMTE4LjAwTDI4NS4xOCwxMTguMDBRMjgxLjAwLDExOC4wMCAyNzcuMDAsMTE2LjgwTDI3My40NSwxMTUuNzRRMjcxLjAwLDExNS4wMCAyNjkuNDAsMTEzLjAwTDI2OC42MCwxMTIuMDBRMjY3LjAwLDExMC4wMCAyNjcuMDAsMTA3LjQ0TDI2Ny4wMCwxMDIuMDBRMjY3LjAwLDk3LjAwIDI2OC45MSw5Mi4zOEwyNzcuMDksNzIuNjJRMjc5LjAwLDY4LjAwIDI4My4yNCw2NS4zNVpNMTAwLjIwLDcxLjQxUTEwNS4wMCw3MC4wMCAxMTAuMDAsNzAuMDBMMTI4LjIwLDcwLjAwUTEyOS4wMCw3MC4wMCAxMjkuMDAsNzAuODBMMTI5LjAwLDcxLjIwUTEyOS4wMCw3Mi4wMCAxMjguNTksNzIuNjlMMTI1LjQwLDc4LjAwUTEyMy4wMCw4Mi4wMCAxMTguMzQsODIuMDBMODguMDAsODIuMDBRODMuMDAsODIuMDAgODEuMDYsODYuNjFMNzYuOTQsOTYuMzlRNzUuMDAsMTAxLjAwIDgwLjAwLDEwMS4wMEwxMTguMDAsMTAxLjAwUTEyMy4wMCwxMDEuMDAgMTIxLjAwLDEwNS41OEwxMTYuNTEsMTE1Ljg0UTExNi4wMCwxMTcuMDAgMTE0LjgwLDExNy40MEwxMTQuMjAsMTE3LjYwUTExMy4wMCwxMTguMDAgMTExLjc0LDExOC4wMEw0Ni4wMCwxMTguMDBRNDEuMDAsMTE4LjAwIDQyLjk5LDExMy40MUw1Mi4wMSw5Mi41OVE1NC4wMCw4OC4wMCA1OC41Miw4NS44N0w2Ni40OCw4Mi4xM1E3MS4wMCw4MC4wMCA3NS44MCw3OC41OVpNMzA1LjE0LDcyLjI3UTMwMy4wMCw3Mi4wMCAzMDEuMDAsNzIuODBMMzAwLjAwLDczLjIwUTI5OC4wMCw3NC4wMCAyOTcuNDEsNzYuMDdMMjk2LjgwLDc4LjIwUTI5Ni4wMCw4MS4wMCAyOTguOTEsODEuMDBMMzEwLjQwLDgxLjAwUTMxMi4wMCw4MS4wMCAzMTMuNjAsODEuMDBMMzE0LjQwLDgxLjAwUTMxNi4wMCw4MS4wMCAzMTYuNjMsNzkuNTNMMzE3LjgwLDc2LjgwUTMxOS4wMCw3NC4wMCAzMTUuOTgsNzMuNjJaTTE2MS41Myw5My4wMFExNTkuMDAsOTMuMDAgMTU2LjYwLDkzLjgwTDE1NS40MCw5NC4yMFExNTMuMDAsOTUuMDAgMTUyLjM5LDk3LjQ1TDE1MS44MCw5OS44MFExNTEuMDAsMTAzLjAwIDE1NC4yOSwxMDMuMjJMMTYzLjQ4LDEwMy44M1ExNjYuMDAsMTA0LjAwIDE2OC40MCwxMDMuMjBMMTY5LjYwLDEwMi44MFExNzIuMDAsMTAyLjAwIDE3Mi41NSw5OS41M0wxNzMuMjAsOTYuNjBRMTc0LjAwLDkzLjAwIDE3MC4zMSw5My4wMFoiLz48cGF0aCBmaWxsPSIjOTNkOGE4IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xODAuMjEsMjUuNDJRMTgxLjAwLDI1LjAwIDE4MS40MCwyNS44MEwxODEuNjAsMjYuMjBRMTgyLjAwLDI3LjAwIDE4MS4zMCwyNy41NkwxNzUuOTAsMzEuODhRMTcyLjAwLDM1LjAwIDE2Ny43MCwzNy41NUwxNDkuMzAsNDguNDVRMTQ1LjAwLDUxLjAwIDE0MC40MCw1Mi45NUwxMjMuNjAsNjAuMDVRMTE5LjAwLDYyLjAwIDExNC4yMSw2My40NUw3MC43OSw3Ni41NVE2Ni4wMCw3OC4wMCA2MS40Niw4MC4xMEw0NC41NCw4Ny45MFE0MC4wMCw5MC4wMCAzNS44MSw5Mi43MkwyNC4xOSwxMDAuMjhRMjAuMDAsMTAzLjAwIDIzLjI3LDk5LjIyTDI5LjczLDkxLjc4UTMzLjAwLDg4LjAwIDM2Ljk2LDg0Ljk1TDQyLjA0LDgxLjA1UTQ2LjAwLDc4LjAwIDUwLjM4LDc1LjYwTDcyLjYyLDYzLjQwUTc3LjAwLDYxLjAwIDgxLjgyLDU5LjY3TDE0OC4xOCw0MS4zM1ExNTMuMDAsNDAuMDAgMTU3LjQxLDM3LjY0Wk0zODUuMjYsMzcuNThRMzkwLjAwLDM2LjAwIDM5NS4wMCwzNi4xMkw0MjYuNzgsMzYuOTJRNDMwLjAwLDM3LjAwIDQzMi44MCwzOC42MEw0MzQuMjAsMzkuNDBRNDM3LjAwLDQxLjAwIDQzOC40NCw0My44OEw0MzkuNDAsNDUuODBRNDQxLjAwLDQ5LjAwIDQ0MC42OCw1Mi41Nkw0NDAuNDAsNTUuNjBRNDQwLjAwLDYwLjAwIDQzOC42Myw2NC4yMEw0MjYuNTUsMTAxLjI1UTQyNS4wMCwxMDYuMDAgNDIxLjQ2LDEwOS41NEw0MTkuNTQsMTExLjQ2UTQxNi4wMCwxMTUuMDAgNDExLjIyLDExNi40N0w0MDcuNzgsMTE3LjUzUTQwMy4wMCwxMTkuMDAgMzk4LjAwLDExOS4wMEwzNjkuNDIsMTE5LjAwUTM2Ni4wMCwxMTkuMDAgMzYyLjgwLDExNy44MEwzNjEuMjAsMTE3LjIwUTM1OC4wMCwxMTYuMDAgMzU2LjEwLDExMy4xNkwzNTMuNzgsMTA5LjY2UTM1Mi4wMCwxMDcuMDAgMzUyLjAwLDEwMy44MEwzNTIuMDAsMTAyLjIwUTM1Mi4wMCw5OS4wMCAzNTIuOTksOTUuOTZMMzY2LjQ1LDU0Ljc1UTM2OC4wMCw1MC4wMCAzNzEuNTQsNDYuNDZMMzc0LjQ2LDQzLjU0UTM3OC4wMCw0MC4wMCAzODIuNzQsMzguNDJaTTQ2Mi4zOCwzNy45MlE0NjcuMDAsMzYuMDAgNDcyLjAwLDM2LjAwTDUxNS4wMCwzNi4wMFE1MjAuMDAsMzYuMDAgNTE3LjY3LDQwLjQyTDUxMi4zMyw1MC41OFE1MTAuMDAsNTUuMDAgNTA1LjAwLDU1LjAwTDQ3Mi4wMCw1NS4wMFE0NzAuMDAsNTUuMDAgNDY4LjQwLDU2LjIwTDQ2Ny42MCw1Ni44MFE0NjYuMDAsNTguMDAgNDY2LjIyLDU5Ljk5TDQ2Ni42MCw2My40MFE0NjcuMDAsNjcuMDAgNDcwLjYyLDY3LjAwTDQ5Mi45NSw2Ny4wMFE0OTYuMDAsNjcuMDAgNDk4LjgwLDY4LjIwTDUwMC4yMCw2OC44MFE1MDMuMDAsNzAuMDAgNTA0LjY5LDcyLjUzTDUwNi43OCw3NS42N1E1MDkuMDAsNzkuMDAgNTA5LjAwLDgzLjAwTDUwOS4wMCw4NS4wMFE1MDkuMDAsODkuMDAgNTA3LjYyLDkyLjc1TDUwMy43MywxMDMuMzFRNTAyLjAwLDEwOC4wMCA0OTguMjgsMTExLjM0TDQ5NS42MiwxMTMuNzRRNDkyLjAwLDExNy4wMCA0ODcuMjAsMTE3LjgwTDQ4NC44MCwxMTguMjBRNDgwLjAwLDExOS4wMCA0NzUuMTMsMTE5LjAwTDQzMy4wMCwxMTkuMDBRNDI4LjAwLDExOS4wMCA0MzAuNzIsMTE0LjgxTDQzOC4yOCwxMDMuMTlRNDQxLjAwLDk5LjAwIDQ0Ni4wMCw5OS4xM0w0NzYuMTIsOTkuOTJRNDc5LjAwLDEwMC4wMCA0ODEuNDAsOTguNDBMNDgyLjYwLDk3LjYwUTQ4NS4wMCw5Ni4wMCA0ODQuNjgsOTMuMTNMNDg0LjQwLDkwLjYwUTQ4NC4wMCw4Ny4wMCA0ODAuMzgsODcuMDBMNDU4LjA1LDg3LjAwUTQ1NS4wMCw4Ny4wMCA0NTIuMjAsODUuODBMNDUwLjgwLDg1LjIwUTQ0OC4wMCw4NC4wMCA0NDYuMjMsODEuNTJMNDQ1LjAwLDc5LjgwUTQ0My4wMCw3Ny4wMCA0NDMuMDAsNzMuNTZMNDQzLjAwLDY5LjAwUTQ0My4wMCw2NC4wMCA0NDQuNTgsNTkuMjZMNDQ2LjY2LDUzLjAzUTQ0OC4wMCw0OS4wMCA0NTAuODAsNDUuODBMNDUyLjIwLDQ0LjIwUTQ1NS4wMCw0MS4wMCA0NTguOTIsMzkuMzZaTTM5Ni40NCw1NS4wMFEzOTMuMDAsNTUuMDAgMzkwLjIwLDU3LjAwTDM4OC44MCw1OC4wMFEzODYuMDAsNjAuMDAgMzg1LjE1LDYzLjMzTDM3Ny4yNCw5NC4xNlEzNzYuMDAsOTkuMDAgMzgxLjAwLDk5LjAwTDM5Ny45Niw5OS4wMFE0MDAuMDAsOTkuMDAgNDAyLjAwLDk4LjYwTDQwMy4wMCw5OC40MFE0MDUuMDAsOTguMDAgNDA2LjA1LDk2LjI1TDQwNi44MCw5NS4wMFE0MDguMDAsOTMuMDAgNDA4LjYyLDkwLjc1TDQxNy43MCw1OC4wOVE0MTguMDAsNTcuMDAgNDE3LjIwLDU2LjIwTDQxNi44MCw1NS44MFE0MTYuMDAsNTUuMDAgNDE0Ljg3LDU1LjAwWiIvPjwvc3ZnPgo=');--os-navy:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjggMTIgNTIyIDExNiI+PHBhdGggZmlsbD0iIzMxM2Y4YiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzguOTgsMjcuNTdRODEuMDAsMjMuMDAgODYuMDAsMjMuMDBMMTY3LjE3LDIzLjAwUTE3MC4wMCwyMy4wMCAxNjguMDAsMjUuMDBMMTY3LjAwLDI2LjAwUTE2NS4wMCwyOC4wMCAxNjIuMzksMjkuMDhMMTQwLjYyLDM4LjA5UTEzNi4wMCw0MC4wMCAxMzEuMDAsNDAuMDBMMTA1LjAwLDQwLjAwUTEwMC4wMCw0MC4wMCA5Ny42MSw0NC4zOUw5Ni4zOSw0Ni42MVE5NC4wMCw1MS4wMCA4OS4xMSw1Mi4wNUw3MC44OSw1NS45NVE2Ni4wMCw1Ny4wMCA2OC4wMiw1Mi40M1pNMTQ3Ljg5LDYyLjUzUTE1MC4wMCw1OC4wMCAxNTUuMDAsNTguMTBMMTk0Ljg4LDU4LjkzUTE5OC4wMCw1OS4wMCAyMDAuNDAsNjEuMDBMMjAxLjYwLDYyLjAwUTIwNC4wMCw2NC4wMCAyMDQuMzQsNjcuMTBMMjA0LjYwLDY5LjQwUTIwNS4wMCw3My4wMCAyMDMuNzAsNzYuMzhMMTkxLjEyLDEwOS4wOFExOTAuMDAsMTEyLjAwIDE4OC4wMCwxMTQuNDBMMTg3LjAwLDExNS42MFExODUuMDAsMTE4LjAwIDE4MS44OCwxMTguMDBMMTQ3LjYyLDExOC4wMFExNDQuMDAsMTE4LjAwIDE0MC40MCwxMTcuNjBMMTM4LjYwLDExNy40MFExMzUuMDAsMTE3LjAwIDEzMi4yNSwxMTQuNjRMMTMwLjczLDExMy4zNFExMjguMDAsMTExLjAwIDEyOC4wMCwxMDcuNDBMMTI4LjAwLDEwNS42MFExMjguMDAsMTAyLjAwIDEyOS40Niw5OC43MUwxMzAuNDAsOTYuNjBRMTMyLjAwLDkzLjAwIDEzNC43OSw5MC4yMUwxMzYuMjEsODguNzlRMTM5LjAwLDg2LjAwIDE0Mi42MCw4NC40MEwxNDQuNDAsODMuNjBRMTQ4LjAwLDgyLjAwIDE1MS45NCw4MS44OEwxNzguMjEsODEuMDZRMTgwLjAwLDgxLjAwIDE4MC44MCw3OS40MEwxODEuMjAsNzguNjBRMTgyLjAwLDc3LjAwIDE4MS4yMCw3NS40MEwxODAuODAsNzQuNjBRMTgwLjAwLDczLjAwIDE3OC4yMSw3My4wMEwxNDguMDAsNzMuMDBRMTQzLjAwLDczLjAwIDE0NS4xMSw2OC40N1pNMjI1LjQ3LDYwLjExUTIzMC4wMCw1OC4wMCAyMzUuMDAsNTguMDBMMjcxLjAwLDU4LjAwUTI3Ni4wMCw1OC4wMCAyNzMuMjMsNjIuMTZMMjY4Ljc3LDY4Ljg0UTI2Ni4wMCw3My4wMCAyNjEuMDAsNzMuMTRMMjMzLjQwLDczLjkzUTIzMS4wMCw3NC4wMCAyMzEuMDAsNzYuNDBMMjMxLjAwLDc3LjYwUTIzMS4wMCw4MC4wMCAyMzMuNDAsODAuMDBMMjQ4LjA2LDgwLjAwUTI1Mi4wMCw4MC4wMCAyNTUuNjAsODEuNjBMMjU5LjM3LDgzLjI3UTI2MS4wMCw4NC4wMCAyNjEuODAsODUuNjBMMjYyLjIwLDg2LjQwUTI2My4wMCw4OC4wMCAyNjIuNzUsODkuNzdMMjYxLjYxLDk3LjcyUTI2MS4wMCwxMDIuMDAgMjU4LjYwLDEwNS42MEwyNTcuNDAsMTA3LjQwUTI1NS4wMCwxMTEuMDAgMjUwLjk3LDExMi41N0wyNDEuNjYsMTE2LjE5UTIzNy4wMCwxMTguMDAgMjMyLjAwLDExOC4wMEwxOTguMDAsMTE4LjAwUTE5My4wMCwxMTguMDAgMTk1Ljk2LDExMy45N0wyMDEuMDQsMTA3LjAzUTIwNC4wMCwxMDMuMDAgMjA4Ljk5LDEwMi43MkwyMzcuNjAsMTAxLjEzUTI0MC4wMCwxMDEuMDAgMjQwLjAwLDk4LjYwTDI0MC4wMCw5Ny40MFEyNDAuMDAsOTUuMDAgMjM3LjYwLDk0LjkxTDIxOC4yNSw5NC4xNlEyMTQuMDAsOTQuMDAgMjExLjIwLDkwLjgwTDIwOS4zOSw4OC43M1EyMDcuMDAsODYuMDAgMjA3LjQwLDgyLjQwTDIwNy42MCw4MC42MFEyMDguMDAsNzcuMDAgMjA5LjgzLDczLjg3TDIxMi40OCw2OS4zMlEyMTUuMDAsNjUuMDAgMjE5LjUzLDYyLjg5Wk0yOTAuNzYsNjAuNjVRMjk1LjAwLDU4LjAwIDMwMC4wMCw1OC4wMEwzMjYuNjcsNTguMDBRMzMxLjAwLDU4LjAwIDMzNC42MCw2MC40MEwzMzYuNDAsNjEuNjBRMzQwLjAwLDY0LjAwIDM0MC4wMCw2OC4zM0wzNDAuMDAsNzQuMDBRMzQwLjAwLDc5LjAwIDMzNi44MCw4Mi44NEwzMzIuNDMsODguMDhRMzMwLjAwLDkxLjAwIDMyNi40MCw5Mi4yMEwzMjQuNjAsOTIuODBRMzIxLjAwLDk0LjAwIDMxNy4yMSw5NC4xMkwyOTEuNDAsOTQuOTNRMjg5LjAwLDk1LjAwIDI4OS4wMCw5Ny40MEwyODkuMDAsOTguODVRMjg5LjAwLDEwMS4wMCAyOTEuMDAsMTAxLjgwTDI5Mi4wMCwxMDIuMjBRMjk0LjAwLDEwMy4wMCAyOTYuMTUsMTAyLjkzTDMyMC4zOCwxMDIuMTJRMzI0LjAwLDEwMi4wMCAzMjcuNjAsMTAyLjQwTDMzMi4yMCwxMDIuOTFRMzMzLjAwLDEwMy4wMCAzMzMuMDAsMTAzLjgwTDMzMy4wMCwxMDQuMjBRMzMzLjAwLDEwNS4wMCAzMzIuNDYsMTA1LjU5TDMyNC4zOSwxMTQuMzNRMzIxLjAwLDExOC4wMCAzMTYuMDAsMTE4LjAwTDI4NS4xOCwxMTguMDBRMjgxLjAwLDExOC4wMCAyNzcuMDAsMTE2LjgwTDI3My40NSwxMTUuNzRRMjcxLjAwLDExNS4wMCAyNjkuNDAsMTEzLjAwTDI2OC42MCwxMTIuMDBRMjY3LjAwLDExMC4wMCAyNjcuMDAsMTA3LjQ0TDI2Ny4wMCwxMDIuMDBRMjY3LjAwLDk3LjAwIDI2OC45MSw5Mi4zOEwyNzcuMDksNzIuNjJRMjc5LjAwLDY4LjAwIDI4My4yNCw2NS4zNVpNMTAwLjIwLDcxLjQxUTEwNS4wMCw3MC4wMCAxMTAuMDAsNzAuMDBMMTI4LjIwLDcwLjAwUTEyOS4wMCw3MC4wMCAxMjkuMDAsNzAuODBMMTI5LjAwLDcxLjIwUTEyOS4wMCw3Mi4wMCAxMjguNTksNzIuNjlMMTI1LjQwLDc4LjAwUTEyMy4wMCw4Mi4wMCAxMTguMzQsODIuMDBMODguMDAsODIuMDBRODMuMDAsODIuMDAgODEuMDYsODYuNjFMNzYuOTQsOTYuMzlRNzUuMDAsMTAxLjAwIDgwLjAwLDEwMS4wMEwxMTguMDAsMTAxLjAwUTEyMy4wMCwxMDEuMDAgMTIxLjAwLDEwNS41OEwxMTYuNTEsMTE1Ljg0UTExNi4wMCwxMTcuMDAgMTE0LjgwLDExNy40MEwxMTQuMjAsMTE3LjYwUTExMy4wMCwxMTguMDAgMTExLjc0LDExOC4wMEw0Ni4wMCwxMTguMDBRNDEuMDAsMTE4LjAwIDQyLjk5LDExMy40MUw1Mi4wMSw5Mi41OVE1NC4wMCw4OC4wMCA1OC41Miw4NS44N0w2Ni40OCw4Mi4xM1E3MS4wMCw4MC4wMCA3NS44MCw3OC41OVpNMzA1LjE0LDcyLjI3UTMwMy4wMCw3Mi4wMCAzMDEuMDAsNzIuODBMMzAwLjAwLDczLjIwUTI5OC4wMCw3NC4wMCAyOTcuNDEsNzYuMDdMMjk2LjgwLDc4LjIwUTI5Ni4wMCw4MS4wMCAyOTguOTEsODEuMDBMMzEwLjQwLDgxLjAwUTMxMi4wMCw4MS4wMCAzMTMuNjAsODEuMDBMMzE0LjQwLDgxLjAwUTMxNi4wMCw4MS4wMCAzMTYuNjMsNzkuNTNMMzE3LjgwLDc2LjgwUTMxOS4wMCw3NC4wMCAzMTUuOTgsNzMuNjJaTTE2MS41Myw5My4wMFExNTkuMDAsOTMuMDAgMTU2LjYwLDkzLjgwTDE1NS40MCw5NC4yMFExNTMuMDAsOTUuMDAgMTUyLjM5LDk3LjQ1TDE1MS44MCw5OS44MFExNTEuMDAsMTAzLjAwIDE1NC4yOSwxMDMuMjJMMTYzLjQ4LDEwMy44M1ExNjYuMDAsMTA0LjAwIDE2OC40MCwxMDMuMjBMMTY5LjYwLDEwMi44MFExNzIuMDAsMTAyLjAwIDE3Mi41NSw5OS41M0wxNzMuMjAsOTYuNjBRMTc0LjAwLDkzLjAwIDE3MC4zMSw5My4wMFoiLz48cGF0aCBmaWxsPSIjOTNkOGE4IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xODAuMjEsMjUuNDJRMTgxLjAwLDI1LjAwIDE4MS40MCwyNS44MEwxODEuNjAsMjYuMjBRMTgyLjAwLDI3LjAwIDE4MS4zMCwyNy41NkwxNzUuOTAsMzEuODhRMTcyLjAwLDM1LjAwIDE2Ny43MCwzNy41NUwxNDkuMzAsNDguNDVRMTQ1LjAwLDUxLjAwIDE0MC40MCw1Mi45NUwxMjMuNjAsNjAuMDVRMTE5LjAwLDYyLjAwIDExNC4yMSw2My40NUw3MC43OSw3Ni41NVE2Ni4wMCw3OC4wMCA2MS40Niw4MC4xMEw0NC41NCw4Ny45MFE0MC4wMCw5MC4wMCAzNS44MSw5Mi43MkwyNC4xOSwxMDAuMjhRMjAuMDAsMTAzLjAwIDIzLjI3LDk5LjIyTDI5LjczLDkxLjc4UTMzLjAwLDg4LjAwIDM2Ljk2LDg0Ljk1TDQyLjA0LDgxLjA1UTQ2LjAwLDc4LjAwIDUwLjM4LDc1LjYwTDcyLjYyLDYzLjQwUTc3LjAwLDYxLjAwIDgxLjgyLDU5LjY3TDE0OC4xOCw0MS4zM1ExNTMuMDAsNDAuMDAgMTU3LjQxLDM3LjY0Wk0zODUuMjYsMzcuNThRMzkwLjAwLDM2LjAwIDM5NS4wMCwzNi4xMkw0MjYuNzgsMzYuOTJRNDMwLjAwLDM3LjAwIDQzMi44MCwzOC42MEw0MzQuMjAsMzkuNDBRNDM3LjAwLDQxLjAwIDQzOC40NCw0My44OEw0MzkuNDAsNDUuODBRNDQxLjAwLDQ5LjAwIDQ0MC42OCw1Mi41Nkw0NDAuNDAsNTUuNjBRNDQwLjAwLDYwLjAwIDQzOC42Myw2NC4yMEw0MjYuNTUsMTAxLjI1UTQyNS4wMCwxMDYuMDAgNDIxLjQ2LDEwOS41NEw0MTkuNTQsMTExLjQ2UTQxNi4wMCwxMTUuMDAgNDExLjIyLDExNi40N0w0MDcuNzgsMTE3LjUzUTQwMy4wMCwxMTkuMDAgMzk4LjAwLDExOS4wMEwzNjkuNDIsMTE5LjAwUTM2Ni4wMCwxMTkuMDAgMzYyLjgwLDExNy44MEwzNjEuMjAsMTE3LjIwUTM1OC4wMCwxMTYuMDAgMzU2LjEwLDExMy4xNkwzNTMuNzgsMTA5LjY2UTM1Mi4wMCwxMDcuMDAgMzUyLjAwLDEwMy44MEwzNTIuMDAsMTAyLjIwUTM1Mi4wMCw5OS4wMCAzNTIuOTksOTUuOTZMMzY2LjQ1LDU0Ljc1UTM2OC4wMCw1MC4wMCAzNzEuNTQsNDYuNDZMMzc0LjQ2LDQzLjU0UTM3OC4wMCw0MC4wMCAzODIuNzQsMzguNDJaTTQ2Mi4zOCwzNy45MlE0NjcuMDAsMzYuMDAgNDcyLjAwLDM2LjAwTDUxNS4wMCwzNi4wMFE1MjAuMDAsMzYuMDAgNTE3LjY3LDQwLjQyTDUxMi4zMyw1MC41OFE1MTAuMDAsNTUuMDAgNTA1LjAwLDU1LjAwTDQ3Mi4wMCw1NS4wMFE0NzAuMDAsNTUuMDAgNDY4LjQwLDU2LjIwTDQ2Ny42MCw1Ni44MFE0NjYuMDAsNTguMDAgNDY2LjIyLDU5Ljk5TDQ2Ni42MCw2My40MFE0NjcuMDAsNjcuMDAgNDcwLjYyLDY3LjAwTDQ5Mi45NSw2Ny4wMFE0OTYuMDAsNjcuMDAgNDk4LjgwLDY4LjIwTDUwMC4yMCw2OC44MFE1MDMuMDAsNzAuMDAgNTA0LjY5LDcyLjUzTDUwNi43OCw3NS42N1E1MDkuMDAsNzkuMDAgNTA5LjAwLDgzLjAwTDUwOS4wMCw4NS4wMFE1MDkuMDAsODkuMDAgNTA3LjYyLDkyLjc1TDUwMy43MywxMDMuMzFRNTAyLjAwLDEwOC4wMCA0OTguMjgsMTExLjM0TDQ5NS42MiwxMTMuNzRRNDkyLjAwLDExNy4wMCA0ODcuMjAsMTE3LjgwTDQ4NC44MCwxMTguMjBRNDgwLjAwLDExOS4wMCA0NzUuMTMsMTE5LjAwTDQzMy4wMCwxMTkuMDBRNDI4LjAwLDExOS4wMCA0MzAuNzIsMTE0LjgxTDQzOC4yOCwxMDMuMTlRNDQxLjAwLDk5LjAwIDQ0Ni4wMCw5OS4xM0w0NzYuMTIsOTkuOTJRNDc5LjAwLDEwMC4wMCA0ODEuNDAsOTguNDBMNDgyLjYwLDk3LjYwUTQ4NS4wMCw5Ni4wMCA0ODQuNjgsOTMuMTNMNDg0LjQwLDkwLjYwUTQ4NC4wMCw4Ny4wMCA0ODAuMzgsODcuMDBMNDU4LjA1LDg3LjAwUTQ1NS4wMCw4Ny4wMCA0NTIuMjAsODUuODBMNDUwLjgwLDg1LjIwUTQ0OC4wMCw4NC4wMCA0NDYuMjMsODEuNTJMNDQ1LjAwLDc5LjgwUTQ0My4wMCw3Ny4wMCA0NDMuMDAsNzMuNTZMNDQzLjAwLDY5LjAwUTQ0My4wMCw2NC4wMCA0NDQuNTgsNTkuMjZMNDQ2LjY2LDUzLjAzUTQ0OC4wMCw0OS4wMCA0NTAuODAsNDUuODBMNDUyLjIwLDQ0LjIwUTQ1NS4wMCw0MS4wMCA0NTguOTIsMzkuMzZaTTM5Ni40NCw1NS4wMFEzOTMuMDAsNTUuMDAgMzkwLjIwLDU3LjAwTDM4OC44MCw1OC4wMFEzODYuMDAsNjAuMDAgMzg1LjE1LDYzLjMzTDM3Ny4yNCw5NC4xNlEzNzYuMDAsOTkuMDAgMzgxLjAwLDk5LjAwTDM5Ny45Niw5OS4wMFE0MDAuMDAsOTkuMDAgNDAyLjAwLDk4LjYwTDQwMy4wMCw5OC40MFE0MDUuMDAsOTguMDAgNDA2LjA1LDk2LjI1TDQwNi44MCw5NS4wMFE0MDguMDAsOTMuMDAgNDA4LjYyLDkwLjc1TDQxNy43MCw1OC4wOVE0MTguMDAsNTcuMDAgNDE3LjIwLDU2LjIwTDQxNi44MCw1NS44MFE0MTYuMDAsNTUuMDAgNDE0Ljg3LDU1LjAwWiIvPjwvc3ZnPgo=');--co-navy:url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9Ii0xNiAtOCAyMDgwIDk3MCIgd2lkdGg9IjUyNCIgaGVpZ2h0PSIyNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1OTYsMjYpIiBkPSJtMCAwaDQ0MGwyIDJ2MTE2bC0yIDJoLTI5OHYxNDBsNy0xaDI4Mmw5IDEgMSAxdjEwOGwtMSAxLTI5NyAxLTEgMTU5aDMwN3YxMTlsLTEgMWgtNDQ5di02NDl6IiBmaWxsPSIjMzAzRDg5Ii8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMjcpIiBkPSJtMCAwaDQ0MWwyIDF2MTE4bC0xIDFoLTI5OXYxNDBsMTEtMWgyODZsMiAxdjExMGwtNSAxaC0yOTR2MTU5aDI3N2wtOCAxNC05IDE2LTE3IDI4LTE5IDMyLTkgMTUtOCAxMy0yIDJoLTM0OHoiIGZpbGw9IiMyRjNDODkiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODIxLDEpIiBkPSJtMCAwIDQgNCA4IDE0IDEwIDE2IDE2IDI2IDM0IDU2IDEzIDIxIDEyIDIwIDE0IDIzIDEzIDIxIDM0IDU2IDEzIDIxIDM0IDU2IDEzIDIxIDMxIDUxIDggMTMgMTcgMjggMTYgMjYgMTEgMTggMTQgMjMgOSAxNSAxNiAyNiAxNCAyMyAxNiAyNiA0MiA2OSAxMSAxOHYyaC0yOGwtMjktMi0yMS0zLTIzLTYtMjAtOC0xNS04LTEzLTktMTEtOS0xNy0xNy05LTExLTEwLTEzLTEwLTE1LTE3LTI2LTMxLTUxLTE2LTI2LTEzLTIxLTEyLTIwLTE2LTI2LTE3LTI4LTE2LTI2LTEzLTIxLTE3LTI4LTE2LTI2LTMxLTUxLTMtMi0yIDUtMTIgMTktMzEgNTEtMTIgMTktMTcgMjgtMTQgMjMtMTMgMjEtMTYgMjYtOSAxNS0xNSAyNC0xNyAyOC0xNCAyMy0xNSAyNC0zNCA1Ni0xMCAxNi0xNiAyNi0xNyAyOC00IDZoLTE0NGwyLTUgMTAtMTYgOC0xMyAxNy0yOCAxNC0yMyAxMy0yMSA4Mi0xMzUgMTMtMjEgMTEtMTggMS01IDEtMjQ2aDk0djkxaDJsMi01IDEzLTIxIDktMTUgMTctMjggMTMtMjEgMTItMjAgMjgtNDYgMTMtMjEgMTgtMzAgMTQtMjN6IiBmaWxsPSIjOTZEN0E4Ii8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNTgsMTMpIiBkPSJtMCAwaDM1bDM1IDMgMjUgNCAyNCA2IDIzIDggMTggOCAyMCAxMSAxNyAxMiAxMSA5IDQgM3YybDQgMiA5IDkgOSAxMSA4IDEwIDYgOS0yIDQtMTcgMTItMTggMTMtMTcgMTItMTggMTMtMTcgMTItMTAgNy0zLTEtOC0xMi0xMi0xNC05LTktMTQtMTAtMTYtOC0xMy01LTE3LTQtMTQtMi0xOC0xaC0xNmwtMjAgMi0xNSA0LTEzIDUtMTEgNy0xMCA5LTcgMTEtNSAxMi0yIDgtMSA5djEwbDIgMTQgNiAxNiA5IDEyIDcgNyAxMCA3IDE0IDggMTcgOCAzMyAxMSA2MiAxNyAzNiAxMiAyNCAxMCAyMCAxMCAxOSAxMiAxMyAxMCAxMyAxMiAxMCAxMSAxMSAxNiA5IDE3IDcgMTkgNCAxNiAzIDE5IDEgMTJ2MzdsLTMgMjQtNCAxNy02IDE4LTkgMTktMTAgMTYtOCAxMC0xMSAxMi04IDgtMTMgMTAtMTYgMTAtMTYgOC0xOSA4LTI1IDctMjUgNS0yNSAzaC0xMGwtMTQtMjMtMTUtMjQtMTctMjgtOS0xNS0xMy0yMS0yLTUgMTMgMiAyNCAxaDEzbDIxLTIgMTYtMyAxNS01IDEzLTcgMTAtOCA3LTggOC0xNiAzLTE2di0xOWwtNC0xNy03LTEzLTktMTAtOC03LTEzLTgtMTUtOC0yOC0xMS0yOS05LTQ5LTE0LTIzLTgtMjQtMTAtMjItMTEtMjItMTQtMTQtMTEtMTUtMTQtMTEtMTItMTItMTgtMTAtMTktNi0xNi02LTI1LTMtMjR2LTMzbDQtMjcgNS0xOSA2LTE2IDgtMTYgMTAtMTUgOS0xMSA3LTggOC03IDE0LTExIDIwLTEyIDE3LTggMjAtNyAyMy02IDI0LTQgMTgtMnoiIGZpbGw9IiMyRjNDODkiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMiw3OTIpIiBkPSJtMCAwaDI4bDggMTEgNDIgNjAgMTIgMTcgMTQgMjAgMTAgMTUgNC00IDI0LTM0IDE0LTIwIDI0LTM0IDExLTE2IDEwLTE0IDEtMWgyNmwxIDF2MTQzbC0zIDFoLTE0bC0xLTEyNCAxLTVoLTJsLTIgNC0xMCAxNC0xMyAxOS05IDEzLTEyIDE3LTE2IDIzLTExIDE2LTEyIDE3LTUgNS0zIDFoLTUtM2wtOC0xMC0xNi0yMy0xMi0xNy0xMS0xNi0xNi0yMy0xMi0xNy0xNC0yMC0zLTN2MTI5bC0xNy0xeiIgZmlsbD0iIzMyM0Y4QSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTQ4LDc5MSkiIGQ9Im0wIDBoOTJsMTQgMiAxMiA1IDUgNHYyaDJsNiAxMiAyIDl2OWwtNCAxLTEzLTEtMi0xNS00LTYtNi00LTExLTJoLTg3bC0xNyAyLTggNC00IDUtMyA4LTEgNi0xIDIxdjI3bDEgMTcgMyAxMiA2IDcgMTEgNCAyNiAyaDM1bDMyLTEgMTYtMiA4LTUgNC03IDMtMTd2LTEwaC03M2wtNC0yIDEtMTNoOTNsMSAxdjIybC0yIDE5LTQgMTItNyA5LTggNS0xNyA0LTkgMWgtODVsLTE5LTMtMTEtNC02LTQtNy04LTQtMTAtMi0xMy0xLTIydi0yMGwxLTIzIDItMTIgNC0xMCA4LTkgOS01IDEyLTN6IiBmaWxsPSIjMzIzRjhBIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2NzIsNzkxKSIgZD0ibTAgMGg5MmwxNCAyIDEwIDQgOCA2IDYgOSAzIDExIDEgMTAtNCAyLTEzLTEtMS0xLTEtMTItNC04LTYtNC0xMS0yaC04OGwtMTcgMi04IDQtNCA1LTMgMTAtMSA4djU4bDMgMTQgNCA2IDYgNCAxNiAzIDE4IDFoMzNsMzQtMSAxNS0yIDYtMyA2LTcgMy0xNCAxLTE0LTcxLTEtNi0xdi0xM2wxLTFoOTJsMSAxdjI5bC0zIDE4LTUgMTAtNyA3LTEyIDUtMTkgM2gtODZsLTE5LTMtMTEtNC04LTYtNy0xMS0zLTEzLTEtMTJ2LTUzbDItMTUgNC0xMSA3LTkgMTAtNiAxMi0zeiIgZmlsbD0iIzMyM0U4QSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzMsNzkxKSIgZD0ibTAgMGg5NWwxNCAyIDEyIDQgNyA1djJoMmw2IDEwIDMgMTMgMSAxMnY1MGwtMiAxOC00IDExLTcgOS0xMCA2LTE3IDQtOCAxaC04OGwtMTktMy0xMS00LTktNy02LTEwLTMtMTItMS0xMHYtNTdsMi0xNSA1LTEyIDYtNyAxMC02IDEyLTN6bTYgMTUtMTYgMi04IDQtNSA2LTMgOS0xIDh2NThsMiAxMiA0IDggNiA1IDkgMyAyNyAyaDM5bDI5LTEgMTYtMiA4LTQgNS02IDItNSAyLTE2di01MGwtMi0xNi00LTgtNi01LTExLTMtMTEtMXoiIGZpbGw9IiMzMDNEODkiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjExLDc5MikiIGQ9Im0wIDBoMTMwbDE2IDMgOSA1IDUgNiA0IDggMiA5djI3bC00IDExLTUgNi05IDRoLTJ2Mmw2IDEgNyA2IDQgOCAxIDd2NDBsLTEgMmgtMTZsLTEtMi0xLTM5LTMtOS01LTUtOS0zLTExMi0xdjU5aC0xNmwtMS0zdi0xNDF6bTE3IDE0LTEgMXY1N2wxIDFoODVsMjYtMSAxMC0zIDYtNSAzLTUgMS01di0yMWwtMy04LTUtNi0xMS00LTE3LTF6IiBmaWxsPSIjMzEzRThBIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5MDQsNzkyKSIgZD0ibTAgMGgxNDNsMSA1djhsLTEgMS0xMjYgMS0xIDQ4aDEyMnYxM2gtMTIybDEgNTMgMTI3IDF2MTRsLTE0NCAxLTEtMnYtMTQyeiIgZmlsbD0iIzJGM0M4OSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDQzLDc5MikiIGQ9Im0wIDBoMjNsNiA4IDE2IDI4IDkgMTUgMTMgMjIgMzQgNTggNiAxMCAxIDUtNC0xaC0xNGwtNy0xMS0xMi0yMWgtMTE5bC0xNCAyNS02IDctMTUtMXYyaC0ybDEtNSA5LTE2IDktMTUgMTQtMjQgMTAtMTcgMTctMjggMTQtMjUgOS0xNXptMTEgMTMtNyAxMS0xMyAyMi0xNCAyNC0xMiAyMC00IDZ2MmgxMDFsLTYtMTEtMTEtMTktMTMtMjItMTctMjl6IiBmaWxsPSIjMzEzRThBIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg1OSw3OTIpIiBkPSJtMCAwaDE2M3YxNGwtNzIgMS0xIDEzMC0xNiAxLTEtMS0xLTEzMC03Mi0xeiIgZmlsbD0iIzJGM0M4OSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzksNjEzKSIgZD0ibTAgMGg2NmwxIDF2NjRsLTEgMWgtNjZsLTEtMzJ2LTMzeiIgZmlsbD0iIzMxM0U4QSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NDAsNTE4KSIgZD0ibTAgMGgzNmwzMCAxdjY0bC0zIDJoLTYwbC00LTF2LTY1eiIgZmlsbD0iIzMyM0Y4QiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NDUsNjEzKSIgZD0ibTAgMGg2NnY2NmgtNjZsLTEtMnYtNjN6IiBmaWxsPSIjMzEzRThBIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0NCw1MTkpIiBkPSJtMCAwaDY3djY1bC01IDFoLTU4bC00LTJ6IiBmaWxsPSIjMzIzRjhBIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5MDUsOTM3KSIgZD0ibTAgMCIgZmlsbD0iI0ZFRkVGRSIvPgo8L3N2Zz4K');--co-white:url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9Ii0xNiAtOCAyMDgwIDk3MCIgd2lkdGg9IjUyNCIgaGVpZ2h0PSIyNDQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1OTYsMjYpIiBkPSJtMCAwaDQ0MGwyIDJ2MTE2bC0yIDJoLTI5OHYxNDBsNy0xaDI4Mmw5IDEgMSAxdjEwOGwtMSAxLTI5NyAxLTEgMTU5aDMwN3YxMTlsLTEgMWgtNDQ5di02NDl6IiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsMjcpIiBkPSJtMCAwaDQ0MWwyIDF2MTE4bC0xIDFoLTI5OXYxNDBsMTEtMWgyODZsMiAxdjExMGwtNSAxaC0yOTR2MTU5aDI3N2wtOCAxNC05IDE2LTE3IDI4LTE5IDMyLTkgMTUtOCAxMy0yIDJoLTM0OHoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODIxLDEpIiBkPSJtMCAwIDQgNCA4IDE0IDEwIDE2IDE2IDI2IDM0IDU2IDEzIDIxIDEyIDIwIDE0IDIzIDEzIDIxIDM0IDU2IDEzIDIxIDM0IDU2IDEzIDIxIDMxIDUxIDggMTMgMTcgMjggMTYgMjYgMTEgMTggMTQgMjMgOSAxNSAxNiAyNiAxNCAyMyAxNiAyNiA0MiA2OSAxMSAxOHYyaC0yOGwtMjktMi0yMS0zLTIzLTYtMjAtOC0xNS04LTEzLTktMTEtOS0xNy0xNy05LTExLTEwLTEzLTEwLTE1LTE3LTI2LTMxLTUxLTE2LTI2LTEzLTIxLTEyLTIwLTE2LTI2LTE3LTI4LTE2LTI2LTEzLTIxLTE3LTI4LTE2LTI2LTMxLTUxLTMtMi0yIDUtMTIgMTktMzEgNTEtMTIgMTktMTcgMjgtMTQgMjMtMTMgMjEtMTYgMjYtOSAxNS0xNSAyNC0xNyAyOC0xNCAyMy0xNSAyNC0zNCA1Ni0xMCAxNi0xNiAyNi0xNyAyOC00IDZoLTE0NGwyLTUgMTAtMTYgOC0xMyAxNy0yOCAxNC0yMyAxMy0yMSA4Mi0xMzUgMTMtMjEgMTEtMTggMS01IDEtMjQ2aDk0djkxaDJsMi01IDEzLTIxIDktMTUgMTctMjggMTMtMjEgMTItMjAgMjgtNDYgMTMtMjEgMTgtMzAgMTQtMjN6IiBmaWxsPSIjOTZEN0E4Ii8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNTgsMTMpIiBkPSJtMCAwaDM1bDM1IDMgMjUgNCAyNCA2IDIzIDggMTggOCAyMCAxMSAxNyAxMiAxMSA5IDQgM3YybDQgMiA5IDkgOSAxMSA4IDEwIDYgOS0yIDQtMTcgMTItMTggMTMtMTcgMTItMTggMTMtMTcgMTItMTAgNy0zLTEtOC0xMi0xMi0xNC05LTktMTQtMTAtMTYtOC0xMy01LTE3LTQtMTQtMi0xOC0xaC0xNmwtMjAgMi0xNSA0LTEzIDUtMTEgNy0xMCA5LTcgMTEtNSAxMi0yIDgtMSA5djEwbDIgMTQgNiAxNiA5IDEyIDcgNyAxMCA3IDE0IDggMTcgOCAzMyAxMSA2MiAxNyAzNiAxMiAyNCAxMCAyMCAxMCAxOSAxMiAxMyAxMCAxMyAxMiAxMCAxMSAxMSAxNiA5IDE3IDcgMTkgNCAxNiAzIDE5IDEgMTJ2MzdsLTMgMjQtNCAxNy02IDE4LTkgMTktMTAgMTYtOCAxMC0xMSAxMi04IDgtMTMgMTAtMTYgMTAtMTYgOC0xOSA4LTI1IDctMjUgNS0yNSAzaC0xMGwtMTQtMjMtMTUtMjQtMTctMjgtOS0xNS0xMy0yMS0yLTUgMTMgMiAyNCAxaDEzbDIxLTIgMTYtMyAxNS01IDEzLTcgMTAtOCA3LTggOC0xNiAzLTE2di0xOWwtNC0xNy03LTEzLTktMTAtOC03LTEzLTgtMTUtOC0yOC0xMS0yOS05LTQ5LTE0LTIzLTgtMjQtMTAtMjItMTEtMjItMTQtMTQtMTEtMTUtMTQtMTEtMTItMTItMTgtMTAtMTktNi0xNi02LTI1LTMtMjR2LTMzbDQtMjcgNS0xOSA2LTE2IDgtMTYgMTAtMTUgOS0xMSA3LTggOC03IDE0LTExIDIwLTEyIDE3LTggMjAtNyAyMy02IDI0LTQgMTgtMnoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMiw3OTIpIiBkPSJtMCAwaDI4bDggMTEgNDIgNjAgMTIgMTcgMTQgMjAgMTAgMTUgNC00IDI0LTM0IDE0LTIwIDI0LTM0IDExLTE2IDEwLTE0IDEtMWgyNmwxIDF2MTQzbC0zIDFoLTE0bC0xLTEyNCAxLTVoLTJsLTIgNC0xMCAxNC0xMyAxOS05IDEzLTEyIDE3LTE2IDIzLTExIDE2LTEyIDE3LTUgNS0zIDFoLTUtM2wtOC0xMC0xNi0yMy0xMi0xNy0xMS0xNi0xNi0yMy0xMi0xNy0xNC0yMC0zLTN2MTI5bC0xNy0xeiIgZmlsbD0iI0ZGRkZGRiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTQ4LDc5MSkiIGQ9Im0wIDBoOTJsMTQgMiAxMiA1IDUgNHYyaDJsNiAxMiAyIDl2OWwtNCAxLTEzLTEtMi0xNS00LTYtNi00LTExLTJoLTg3bC0xNyAyLTggNC00IDUtMyA4LTEgNi0xIDIxdjI3bDEgMTcgMyAxMiA2IDcgMTEgNCAyNiAyaDM1bDMyLTEgMTYtMiA4LTUgNC03IDMtMTd2LTEwaC03M2wtNC0yIDEtMTNoOTNsMSAxdjIybC0yIDE5LTQgMTItNyA5LTggNS0xNyA0LTkgMWgtODVsLTE5LTMtMTEtNC02LTQtNy04LTQtMTAtMi0xMy0xLTIydi0yMGwxLTIzIDItMTIgNC0xMCA4LTkgOS01IDEyLTN6IiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2NzIsNzkxKSIgZD0ibTAgMGg5MmwxNCAyIDEwIDQgOCA2IDYgOSAzIDExIDEgMTAtNCAyLTEzLTEtMS0xLTEtMTItNC04LTYtNC0xMS0yaC04OGwtMTcgMi04IDQtNCA1LTMgMTAtMSA4djU4bDMgMTQgNCA2IDYgNCAxNiAzIDE4IDFoMzNsMzQtMSAxNS0yIDYtMyA2LTcgMy0xNCAxLTE0LTcxLTEtNi0xdi0xM2wxLTFoOTJsMSAxdjI5bC0zIDE4LTUgMTAtNyA3LTEyIDUtMTkgM2gtODZsLTE5LTMtMTEtNC04LTYtNy0xMS0zLTEzLTEtMTJ2LTUzbDItMTUgNC0xMSA3LTkgMTAtNiAxMi0zeiIgZmlsbD0iI0ZGRkZGRiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzMsNzkxKSIgZD0ibTAgMGg5NWwxNCAyIDEyIDQgNyA1djJoMmw2IDEwIDMgMTMgMSAxMnY1MGwtMiAxOC00IDExLTcgOS0xMCA2LTE3IDQtOCAxaC04OGwtMTktMy0xMS00LTktNy02LTEwLTMtMTItMS0xMHYtNTdsMi0xNSA1LTEyIDYtNyAxMC02IDEyLTN6bTYgMTUtMTYgMi04IDQtNSA2LTMgOS0xIDh2NThsMiAxMiA0IDggNiA1IDkgMyAyNyAyaDM5bDI5LTEgMTYtMiA4LTQgNS02IDItNSAyLTE2di01MGwtMi0xNi00LTgtNi01LTExLTMtMTEtMXoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjExLDc5MikiIGQ9Im0wIDBoMTMwbDE2IDMgOSA1IDUgNiA0IDggMiA5djI3bC00IDExLTUgNi05IDRoLTJ2Mmw2IDEgNyA2IDQgOCAxIDd2NDBsLTEgMmgtMTZsLTEtMi0xLTM5LTMtOS01LTUtOS0zLTExMi0xdjU5aC0xNmwtMS0zdi0xNDF6bTE3IDE0LTEgMXY1N2wxIDFoODVsMjYtMSAxMC0zIDYtNSAzLTUgMS01di0yMWwtMy04LTUtNi0xMS00LTE3LTF6IiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5MDQsNzkyKSIgZD0ibTAgMGgxNDNsMSA1djhsLTEgMS0xMjYgMS0xIDQ4aDEyMnYxM2gtMTIybDEgNTMgMTI3IDF2MTRsLTE0NCAxLTEtMnYtMTQyeiIgZmlsbD0iI0ZGRkZGRiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDQzLDc5MikiIGQ9Im0wIDBoMjNsNiA4IDE2IDI4IDkgMTUgMTMgMjIgMzQgNTggNiAxMCAxIDUtNC0xaC0xNGwtNy0xMS0xMi0yMWgtMTE5bC0xNCAyNS02IDctMTUtMXYyaC0ybDEtNSA5LTE2IDktMTUgMTQtMjQgMTAtMTcgMTctMjggMTQtMjUgOS0xNXptMTEgMTMtNyAxMS0xMyAyMi0xNCAyNC0xMiAyMC00IDZ2MmgxMDFsLTYtMTEtMTEtMTktMTMtMjItMTctMjl6IiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg1OSw3OTIpIiBkPSJtMCAwaDE2M3YxNGwtNzIgMS0xIDEzMC0xNiAxLTEtMS0xLTEzMC03Mi0xeiIgZmlsbD0iI0ZGRkZGRiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzksNjEzKSIgZD0ibTAgMGg2NmwxIDF2NjRsLTEgMWgtNjZsLTEtMzJ2LTMzeiIgZmlsbD0iI0ZGRkZGRiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NDAsNTE4KSIgZD0ibTAgMGgzNmwzMCAxdjY0bC0zIDJoLTYwbC00LTF2LTY1eiIgZmlsbD0iI0ZGRkZGRiIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NDUsNjEzKSIgZD0ibTAgMGg2NnY2NmgtNjZsLTEtMnYtNjN6IiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0NCw1MTkpIiBkPSJtMCAwaDY3djY1bC01IDFoLTU4bC00LTJ6IiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5MDUsOTM3KSIgZD0ibTAgMCIgZmlsbD0iI0ZFRkVGRSIvPgo8L3N2Zz4K')">
+  <!-- STICKY PORTAL HEADER -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand-group">
+        <span class="brand-mark" aria-label="Ease OS"></span>
+        <span class="brand-sep"></span>
+        <span class="brand-sub">Emails Redraw · 10-Email Review</span>
+        <span class="made-pill">Made-up data · Interactive mock-up</span>
+      </div>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="Inbox width">
+          <button type="button" class="on" data-w="phone">Phone · 390px</button>
+          <button type="button" data-w="wide">Computer · 600px</button>
+        </div>
+        <div class="seg" role="group" aria-label="Inbox theme">
+          <button type="button" class="on" data-m="light">Light mode</button>
+          <button type="button" data-m="dark">Dark mode</button>
+        </div>
+        <div class="seg" role="group" aria-label="Comparison layout">
+          <button type="button" class="on" data-v="split">Today vs. New</button>
+          <button type="button" data-v="new">New only</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- LEFT JUMP RAIL -->
+    <aside class="rail" aria-label="Email index">
+      <div class="rail-title">Compare standard</div>
+      <div class="nav-list" style="margin-bottom:8px">
+        <a class="nav-item pulse-nav active" href="#pulse-standard" data-nav="pulse">
+          <span class="nav-num">★</span>
+          <span class="nav-copy"><b>CEO Daily Pulse</b><span>The standard · unchanged</span></span>
+        </a>
+      </div>
+      <div class="rail-title">10 Emails (Hires first)</div>
+      <div class="rail-filters" role="group" aria-label="Filter emails">
+        <button type="button" class="f-pill on" data-filter="all">All (10)</button>
+        <button type="button" class="f-pill" data-filter="hire">Hires (6)</button>
+        <button type="button" class="f-pill" data-filter="staff">Staff (4)</button>
+        <button type="button" class="f-pill" data-filter="qa">QA Fixes (5)</button>
+      </div>
+      <nav class="nav-list">
+        
+    <a class="nav-item" href="#email-01" data-nav="01" data-aud="hire" data-qa="0">
+      <span class="nav-num">01</span>
+      <span class="nav-copy">
+        <b>Welcome to Ease Mortgage</b>
+        <span>Hire · Ease Mortgage</span>
+      </span>
+      <span class="aud-dot hire"></span>
+    </a>
+    <a class="nav-item" href="#email-02" data-nav="02" data-aud="hire" data-qa="0">
+      <span class="nav-num">02</span>
+      <span class="nav-copy">
+        <b>Onboarding items still needed</b>
+        <span>Hire · Ease Mortgage</span>
+      </span>
+      <span class="aud-dot hire"></span>
+    </a>
+    <a class="nav-item" href="#email-03" data-nav="03" data-aud="hire" data-qa="1">
+      <span class="nav-num">03</span>
+      <span class="nav-copy">
+        <b>Your interview is booked</b>
+        <span>Hire · Ease Mortgage · QA E5</span>
+      </span>
+      <span class="aud-dot hire"></span>
+    </a>
+    <a class="nav-item" href="#email-04" data-nav="04" data-aud="hire" data-qa="0">
+      <span class="nav-num">04</span>
+      <span class="nav-copy">
+        <b>You're invited to interview</b>
+        <span>Hire · Ease Mortgage</span>
+      </span>
+      <span class="aud-dot hire"></span>
+    </a>
+    <a class="nav-item" href="#email-05" data-nav="05" data-aud="hire" data-qa="0">
+      <span class="nav-num">05</span>
+      <span class="nav-copy">
+        <b>Please sign your document</b>
+        <span>Hire · Ease Mortgage</span>
+      </span>
+      <span class="aud-dot hire"></span>
+    </a>
+    <a class="nav-item" href="#email-06" data-nav="06" data-aud="hire" data-qa="1">
+      <span class="nav-num">06</span>
+      <span class="nav-copy">
+        <b>Payment needed to continue</b>
+        <span>Hire · Ease Mortgage · QA E5</span>
+      </span>
+      <span class="aud-dot hire"></span>
+    </a>
+    <a class="nav-item" href="#email-07" data-nav="07" data-aud="staff" data-qa="1">
+      <span class="nav-num">07</span>
+      <span class="nav-copy">
+        <b>An exit to start</b>
+        <span>Staff · Ease OS · QA E3 + E4</span>
+      </span>
+      <span class="aud-dot staff"></span>
+    </a>
+    <a class="nav-item" href="#email-08" data-nav="08" data-aud="staff" data-qa="1">
+      <span class="nav-num">08</span>
+      <span class="nav-copy">
+        <b>Your starts this week</b>
+        <span>Staff · Ease OS · QA E2 + E5</span>
+      </span>
+      <span class="aud-dot staff"></span>
+    </a>
+    <a class="nav-item" href="#email-09" data-nav="09" data-aud="staff" data-qa="1">
+      <span class="nav-num">09</span>
+      <span class="nav-copy">
+        <b>Task due soon</b>
+        <span>Staff · Ease OS · QA E2</span>
+      </span>
+      <span class="aud-dot staff"></span>
+    </a>
+    <a class="nav-item" href="#email-10" data-nav="10" data-aud="staff" data-qa="1">
+      <span class="nav-num">10</span>
+      <span class="nav-copy">
+        <b>A teammate asked for an app</b>
+        <span>Staff · Ease OS · QA E2</span>
+      </span>
+      <span class="aud-dot staff"></span>
+    </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main">
+      <!-- HERO & RULES STRIP -->
+      <section class="hero-panel">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow">Pre-build approval · branch feature/emails-inside</div>
+            <h1>Every email belongs beside the CEO Pulse.</h1>
+            <p class="hero-lead">Here are the 10 plainest and most-broken emails — 6 hires' emails first, then 4 staff emails — drawn side-by-side against today's version using only the approved Ease OS email kit pieces. Flip Light/Dark and Phone/Computer above to inspect every box, badge, and logo.</p>
+          </div>
+        </div>
+        <div class="standards">
+          <div class="std">
+            <div class="swatch-row">
+              <span class="sw" style="background:#2F3C89" title="Ease Navy #2F3C89"></span>
+              <span class="sw" style="background:#96D7A8" title="Ease Mint #96D7A8"></span>
+              <span class="sw" style="background:#0F7A4F" title="Ease Green #0F7A4F"></span>
+            </div>
+            <b>Our colors only</b>
+            <span>Ease navy &amp; green from <code>email-kit.mjs</code>. Zero leftover #9aa3cf, #8a90a6, or #6b7280 gray text.</span>
+          </div>
+          <div class="std">
+            <div class="swatch-row">
+              <span class="sw" style="background:#151821" title="Light ink #151821"></span>
+              <span class="sw" style="background:#ECEEF4" title="Dark ink #ECEEF4"></span>
+            </div>
+            <b>No gray text to read</b>
+            <span>Every body sentence uses true dark ink in light mode and near-white in dark mode (≥ 15:1 contrast).</span>
+          </div>
+          <div class="std">
+            <div class="swatch-row">
+              <span class="sw" style="background:#FFFFFF" title="Hire white head"></span>
+              <span class="sw" style="background:#2F3C89" title="Staff navy band"></span>
+            </div>
+            <b>Audience split kept</b>
+            <span>Hires keep the white Ease Mortgage head + team signature. Staff get the Ease OS navy banner.</span>
+          </div>
+          <div class="std">
+            <div class="swatch-row">
+              <span class="sw" style="background:#E5F6EE"></span>
+              <span class="sw" style="background:#171A24"></span>
+            </div>
+            <b>Both modes designed</b>
+            <span>Outlook-safe solid colors, framed borders on phone, and purposeful dark mode — never left to inbox guesses.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENCHMARK: CEO PULSE -->
+      <section class="pulse-bench" id="pulse-standard">
+        <div class="bench-head">
+          <div>
+            <span class="bench-tag">★ The standard · unchanged</span>
+            <h2>CEO Daily Pulse — benchmark to compare against</h2>
+            <p>The pulse stays exactly as approved. Every staff email below matches this navy banner, crisp tile grid, pill colors, and framed card rhythm; hire emails use the same kit pieces under Ease Mortgage's white header.</p>
+          </div>
+        </div>
+        <div class="pulse-frame-wrap">
+          <div class="col col-new" style="background:var(--ui-card-soft)">
+            <div class="env">
+              <div class="env-top"><b>Ease OS</b><span>7:00 AM</span></div>
+              <div class="env-subj">Tuesday's pulse: 31 loans funded yesterday ($8.46M) · January on pace for $144M</div>
+              <div class="env-pre">The business on a napkin · Tuesday</div>
+            </div>
+            <div class="stage">
+              <div class="inboxbg">
+<div class="e">
+  <div class="band">
+    <div class="band-top"><span class="logo os-w" aria-label="Ease OS"></span><span class="band-lab">Company</span></div>
+    <div class="eyebrow">The business on a napkin · Tuesday</div>
+    <h2>Good morning. Here's the pulse.</h2>
+  </div>
+  <div class="body">
+    <div class="sec">Yesterday · Monday, Jan 4 · vs last Monday</div>
+    <div class="tiles">
+      <div class="tile"><div class="l">Funded · wires out</div><div class="v">31 · $8.46M</div><span class="d up">▲ 6 loans · $2.8M</span></div>
+      <div class="tile"><div class="l">Purchased by investors</div><div class="v">11 · $4.0M</div><span class="d dn">▼ 2 loans · $1.69M</span></div>
+      <div class="tile"><div class="l">Clear to close</div><div class="v">21</div><span class="d eq">same</span></div>
+      <div class="tile"><div class="l">Funding requested</div><div class="v">13</div><span class="d dn">▼ 8</span></div>
+      <div class="tile"><div class="l">New leads</div><div class="v">137</div><span class="d up">▲ 134</span></div>
+      <div class="tile"><div class="l">Hires completed</div><div class="v">6</div><span class="d up">▲ 3</span></div>
+    </div>
+    <div class="sec">January so far</div>
+    <div class="month">
+      <div class="m-ink">Funded: 227 loans · $65.52M in 10 of 22 business days</div>
+      <div class="track"><i style="width:45%"></i></div>
+      <div class="m-row"><b>On pace for $144M</b> <span class="d dn" style="margin:0 0 0 4px">▼ 81 loans vs last month's same days</span></div>
+    </div>
+    <div class="note grn"><b>Wins</b>6 more loans funded yesterday than last Monday (+$2.8M).</div>
+    <div class="note amb"><b>Worth a look</b>8 fewer funding requests than last Monday.</div>
+    <a class="btn" href="#compare">Open the Company page</a>
+  </div>
+  <div class="foot"><span class="logo os" aria-label="Ease OS"></span><span>You get this because you're marked CEO. <a href="#manage">Manage my emails</a></span></div>
+</div></div>
+            </div>
+          </div>
+          <div class="bench-notes">
+            <h4>Why this sets the bar</h4>
+            <ul>
+              <li><b>Instant scan:</b> Solid Ease navy banner, mint eyebrow, clear bold headline.</li>
+              <li><b>Structured body:</b> Framed tiles, crisp borders on phones, and color pills that actually mean up / down / attention.</li>
+              <li><b>Readable in Dark Mode:</b> Dedicated dark surface (#171A24), bright ink (#ECEEF4), and white Ease OS logo swap.</li>
+              <li><b>One clear CTA:</b> Solid navy button + clean footer with "Manage my emails".</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIRES DIVIDER -->
+      <div class="sec-divider" data-divider="hire">
+        <h2>Part 1 · Hires' Emails (6 plainest)</h2>
+        <span>Ease Mortgage white header · Navy accent top bar · Team signature</span>
+      </div>
+
+      
+  <section class="pair-card reveal" id="email-01" data-aud="hire" data-qa="0" style="--d:0ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#01</span>
+          <span class="aud-pill hire">Hire · Ease Mortgage white head</span>
+          <span class="id-pill">t-candidate_welcome_to_ease</span>
+          
+        </div>
+        <h3>Welcome to Ease Mortgage</h3>
+        <p class="pair-why">Plainest first impression every new hire gets — currently a flat gray wall of text with a raw link.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="01" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="01" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-01" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitWhiteHead</code><code>kitSteps (1 of 6)</code><code>kitChecklist</code><code>kitButton</code><code>kitSignature('onboarding')</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Body ink 17.5:1 (light) · 15.1:1 (dark) · Button 9.8:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>9:04 AM</span></div>
+          <div class="env-subj">Welcome to Ease Mortgage!</div>
+          <div class="env-pre">Hi Jamie, Welcome to Ease Mortgage! We're thrilled to have you...</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Plain wall of text, no structure</span><span class="chip bad">Raw URL pasted inline</span><span class="chip bad">Gray reading copy + generic 'the EASE team'</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo co" style="height:24px;width:54px"></span></div>
+        <div class="old-body">
+          <p class="old-gray">Hi Jamie,</p>
+          <p class="old-gray">Welcome to Ease Mortgage! We're thrilled to have you on the team.</p>
+          <p class="old-gray">To get you onboarded, please complete the items at the link below. Your onboarding portal will guide you through every step — from documents to your start date.</p>
+          <p class="old-gray">Onboarding portal: <a class="old-url">https://hub.example.test/c/sample</a></p>
+          <p class="old-gray">If you have any questions, reply directly to this email or reach out to your recruiter.</p>
+          <p class="old-gray">the EASE team</p>
+        </div>
+        <div class="old-foot">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>9:04 AM</span></div>
+          <div class="env-subj">Welcome to Ease Mortgage, Jamie — start your onboarding</div>
+          <div class="env-pre">Step 1 of 6 · About 15 minutes to get your first items in.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Ease Mortgage white head + navy/mint step bar</span><span class="chip good">Framed 4-step kickoff checklist</span><span class="chip good">Crisp dark ink (no gray body text)</span><span class="chip good">Real Onboarding Team signature</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="whitehead"><span class="logo co" aria-label="Ease Mortgage"></span><span class="band-lab-dark">Onboarding</span></div>
+        <div class="body">
+          <h3 class="h-title">Welcome to Ease Mortgage, Jamie</h3>
+          <p class="p-ink">We're glad you're joining us. Your onboarding portal walks through each step from here to your start date.</p>
+          <div class="sec">Where you are</div>
+          <div class="stepper"><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="steplab"><span><b class="ink-b">Step 1 of 6</b> · Onboarding started</span><span>Start: Mon, Jan 4</span></div>
+          <div class="sec">First items to complete · ~15 min</div>
+          <div class="list">
+            <div><i></i><span>Personal info &amp; government ID</span></div>
+            <div><i></i><span>NMLS username &amp; sponsorship states</span></div>
+            <div><i></i><span>Direct deposit &amp; tax forms</span></div>
+            <div><i></i><span>Review &amp; sign your welcome packet</span></div>
+          </div>
+          <a class="btn" href="#open">Open my onboarding</a>
+          <div class="sig"><span class="logo co" style="height:26px;width:56px;flex:none"></span><span><b>Ease Onboarding Team</b><br>easeonboarding@easemortgage.com · (888) 650-EASE</span></div>
+        </div>
+        <div class="foot foot-block">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000<br>You're receiving this as part of your onboarding with Ease Mortgage.</div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-02" data-aud="hire" data-qa="0" style="--d:45ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#02</span>
+          <span class="aud-pill hire">Hire · Ease Mortgage white head</span>
+          <span class="id-pill">t-chase_missing_items_email</span>
+          
+        </div>
+        <h3>Onboarding items still needed</h3>
+        <p class="pair-why">Most-sent hire follow-up — currently shows a bare '• See your onboarding portal' bullet and a pasted link.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="02" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="02" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-02" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitWhiteHead</code><code>kitSteps (2 of 6)</code><code>kitChecklist</code><code>kitNote('good')</code><code>kitButton</code><code>kitSignature('onboarding')</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Body ink 17.5:1 (light) · 15.1:1 (dark) · Green note 5.4:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>11:15 AM</span></div>
+          <div class="env-subj">Your onboarding isn't finished</div>
+          <div class="env-pre">Finish these and we can take the next step. • See your onboarding portal</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Doesn't list what's missing</span><span class="chip bad">Raw URL instead of a clear CTA</span><span class="chip bad">Muted gray text + flat unframed box</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo co" style="height:24px;width:54px"></span></div>
+        <div class="old-body">
+          <p class="old-h1">Your onboarding isn't finished</p>
+          <p class="old-gray">Finish these and we can take the next step.</p>
+          <p class="old-gray">• See your onboarding portal</p>
+          <p class="old-gray">Finish my onboarding: <a class="old-url">https://hub.example.test/c/sample</a></p>
+          <p class="old-gray">Questions? Just reply to this email.</p>
+          <p class="old-gray">the EASE team</p>
+        </div>
+        <div class="old-foot">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>11:15 AM</span></div>
+          <div class="env-subj">4 quick items left to finish your onboarding</div>
+          <div class="env-pre">Step 2 of 6 · About 10 minutes left before we move to your contract.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Progress step bar (Step 2 of 6, 1 green done)</span><span class="chip good">Real checklist naming each open item</span><span class="chip good">Mint time-estimate callout</span><span class="chip good">Readable body ink in both modes</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="whitehead"><span class="logo co" aria-label="Ease Mortgage"></span><span class="band-lab-dark">Onboarding</span></div>
+        <div class="body">
+          <h3 class="h-title">Hi Jamie, 4 items left</h3>
+          <p class="p-ink">You're almost through this step. Knock these out and we'll move straight to your contract and forms.</p>
+          <div class="stepper"><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+          <div class="steplab"><span><b class="ink-b">Step 2 of 6</b> · Documents</span><span>Next: Contract &amp; forms</span></div>
+          <div class="sec">Still needed from you</div>
+          <div class="list">
+            <div><i></i><span>Government photo ID</span></div>
+            <div><i></i><span>NMLS username</span></div>
+            <div><i></i><span>Sponsorship states</span></div>
+            <div><i></i><span>Direct deposit form</span></div>
+          </div>
+          <div class="note grn"><b>About 10 minutes</b>Everything saves as you go — you can finish right from your phone.</div>
+          <a class="btn" href="#finish">Finish my onboarding</a>
+          <div class="sig"><span class="logo co" style="height:26px;width:56px;flex:none"></span><span><b>Ease Onboarding Team</b><br>easeonboarding@easemortgage.com · (888) 650-EASE</span></div>
+        </div>
+        <div class="foot foot-block">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000<br>Questions? Reply directly to this email and we'll help.</div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-03" data-aud="hire" data-qa="1" style="--d:90ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#03</span>
+          <span class="aud-pill hire">Hire · Ease Mortgage white head</span>
+          <span class="id-pill">t-interview_booking_confirmed</span>
+          <span class="qa-pill">Fixes QA E5</span>
+        </div>
+        <h3>Your interview is booked</h3>
+        <p class="pair-why">QA flagged duplicate stacked headlines ('Your interview is booked / You're booked!'), tight greeting, and zero meeting details.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="03" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="03" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-03" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitWhiteHead</code><code>kitDate</code><code>kitTiles</code><code>kitButton</code><code>kitSecondaryButton</code><code>kitSignature('recruiting')</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Body ink 17.5:1 (light) · 15.1:1 (dark) · Calendar badge 7.4:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>2:18 PM</span></div>
+          <div class="env-subj">Your interview is booked</div>
+          <div class="env-pre">Hi Jamie, You're booked! the EASE team</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Duplicate stacked headlines (QA E5)</span><span class="chip bad">Tight spacing against 'Hi Jamie'</span><span class="chip bad">Muted gray subtext & zero meeting details</span><span class="chip bad">No join link or reschedule button</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo co" style="height:24px;width:54px"></span><span class="old-tag">Your interview is booked</span></div>
+        <div class="old-body">
+          <div class="old-dup-h1">Your interview is booked</div>
+          <div class="old-dup-h2">You're booked!</div>
+          <p class="old-tight-gray">Hi Jamie, here are the details.</p>
+          <p class="old-gray" style="margin-top:10px">the EASE team</p>
+        </div>
+        <div class="old-foot">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Recruiting</b><span>2:18 PM</span></div>
+          <div class="env-subj">Interview confirmed: Tue, Jan 5 at 10:00 AM ET</div>
+          <div class="env-pre">You're booked with Avery Stone on Microsoft Teams.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">One clean headline + breathing room</span><span class="chip good">Calendar date leaf (TUE · JAN 5)</span><span class="chip good">2-up tiles: Interviewer & Microsoft Teams</span><span class="chip good">Primary Join button + secondary Reschedule</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="whitehead"><span class="logo co" aria-label="Ease Mortgage"></span><span class="stamp">✓ Confirmed</span></div>
+        <div class="body">
+          <h3 class="h-title">You're booked, Jamie</h3>
+          <p class="p-ink">Your interview with Ease Mortgage is on the calendar. A calendar invite is attached so it stays in sync.</p>
+          <div class="datebox">
+            <span class="cal navy"><b>JAN</b><span>5</span></span>
+            <span><b class="ink-b" style="display:block;font-size:15px">Tuesday, January 5 · 10:00 AM ET</b><span class="sub-ink">30 minutes · Microsoft Teams video call</span></span>
+          </div>
+          <div class="tiles" style="margin-top:10px">
+            <div class="tile"><div class="l">Interviewer</div><div class="v v-sm">Avery Stone</div><div class="tile-sub">Recruiting Lead</div></div>
+            <div class="tile"><div class="l">Role</div><div class="v v-sm">Loan Officer</div><div class="tile-sub">Retail · Remote</div></div>
+          </div>
+          <a class="btn" href="#join">Join Microsoft Teams call</a>
+          <a class="btn2" href="#resched">Need a different time? Reschedule</a>
+          <div class="sig"><span class="logo co" style="height:26px;width:56px;flex:none"></span><span><b>Ease Recruiting Team</b><br>recruiting@easemortgage.com · (888) 650-EASE</span></div>
+        </div>
+        <div class="foot foot-block">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000<br>You're receiving this because you booked an interview with Ease Mortgage.</div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-04" data-aud="hire" data-qa="0" style="--d:135ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#04</span>
+          <span class="aud-pill hire">Hire · Ease Mortgage white head</span>
+          <span class="id-pill">t-interview_booking_invite</span>
+          
+        </div>
+        <h3>You're invited to interview</h3>
+        <p class="pair-why">Key recruiting outreach email — currently renders with muted gray text, missing booking button in preview, and no role context.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="04" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="04" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-04" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitWhiteHead</code><code>kitTwo</code><code>kitNote('look')</code><code>kitButton</code><code>kitSignature('recruiting')</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Body ink 17.5:1 (light) · 15.1:1 (dark) · Amber note 5.8:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>1:40 PM</span></div>
+          <div class="env-subj">You're invited to interview with Ease Mortgage</div>
+          <div class="env-pre">Hi Jamie, pick a time that works for you. It takes about two minutes.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">No CTA button rendered in current preview</span><span class="chip bad">Muted gray subtext (#52525B) + plain paragraphs</span><span class="chip bad">Doesn't tell candidate length or format</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo co" style="height:24px;width:54px"></span></div>
+        <div class="old-body">
+          <p class="old-h1">You're invited to interview with Ease Mortgage</p>
+          <p class="old-gray">Hi Jamie, pick a time that works for you.</p>
+          <p class="old-gray">It takes about two minutes.</p>
+          <p class="old-gray">Questions? Just reply to this email.</p>
+          <p class="old-gray">the EASE team</p>
+        </div>
+        <div class="old-foot">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Recruiting</b><span>1:40 PM</span></div>
+          <div class="env-subj">Pick a time for your Ease Mortgage interview</div>
+          <div class="env-pre">We'd love to meet you — grab any open 30-minute slot.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">2-up summary cards: Role & Format/Length</span><span class="chip good">Prominent navy 'Pick my interview time' CTA</span><span class="chip good">Amber personal-link reminder</span><span class="chip good">Sender fixed to Ease Recruiting</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="whitehead"><span class="logo co" aria-label="Ease Mortgage"></span><span class="band-lab-dark">Interviews</span></div>
+        <div class="body">
+          <h3 class="h-title">We'd love to meet you, Jamie</h3>
+          <p class="p-ink">Pick any open slot that works for your schedule. Booking takes about two minutes and sends a calendar invite right away.</p>
+          <div class="two">
+            <div class="opt"><b>What to expect</b>30-minute conversation with Avery Stone about the Loan Officer role.</div>
+            <div class="opt"><b>How we'll meet</b>Microsoft Teams video call — join link arrives once you pick a time.</div>
+          </div>
+          <a class="btn" href="#book">Pick my interview time</a>
+          <div class="note amb"><b>Personal booking link</b>This link is tied to your application — please don't forward it.</div>
+          <div class="sig"><span class="logo co" style="height:26px;width:56px;flex:none"></span><span><b>Ease Recruiting Team</b><br>recruiting@easemortgage.com · (888) 650-EASE</span></div>
+        </div>
+        <div class="foot foot-block">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000<br>Questions? Reply directly to this email.</div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-05" data-aud="hire" data-qa="0" style="--d:180ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#05</span>
+          <span class="aud-pill hire">Hire · Ease Mortgage white head</span>
+          <span class="id-pill">es-invite</span>
+          
+        </div>
+        <h3>Please sign your document</h3>
+        <p class="pair-why">High-trust offer-letter signing email — today uses a bare HTML <ul> bullet and cramped fine print.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="05" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="05" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-05" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitWhiteHead</code><code>kitChecklist</code><code>kitDate</code><code>kitButton</code><code>kitNote('good')</code><code>kitSignature('onboarding')</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Body ink 17.5:1 (light) · 15.1:1 (dark) · Green badge 5.4:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Mortgage</b><span>3:12 PM</span></div>
+          <div class="env-subj">A document to sign from Ease Mortgage</div>
+          <div class="env-pre">Hi Jamie, Avery Stone sent you a document to sign: • Offer letter</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Bare unstyled HTML bullet list</span><span class="chip bad">Due date buried in 13px fine print</span><span class="chip bad">Looks generic for an offer-letter e-sign</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo co" style="height:24px;width:54px"></span></div>
+        <div class="old-body">
+          <p class="old-ink-plain">Hi Jamie,</p>
+          <p class="old-ink-plain"><strong>Avery Stone</strong> sent you a document to sign:</p>
+          <ul class="old-ul"><li>Offer letter</li></ul>
+          <div class="old-btn">Review and sign</div>
+          <p class="old-small-gray">The link opens a secure signing page. We'll email you a one-time code to get in. Please sign by Jan 8.</p>
+          <p class="old-small-gray">You can ask to sign on paper instead: say so on the first screen and we'll be told.</p>
+        </div>
+        <div class="old-foot">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Mortgage</b><span>3:12 PM</span></div>
+          <div class="env-subj">Ready to sign: Offer letter (due Jan 8)</div>
+          <div class="env-pre">Avery Stone sent your Offer letter from Ease Mortgage · Request ES-1001.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Framed document checklist with status badge</span><span class="chip good">Calendar due-date box (JAN 8 · ES-1001)</span><span class="chip good">Green security callout (one-time code)</span><span class="chip good">Clear paper-copy option in readable ink</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="whitehead"><span class="logo co" aria-label="Ease Mortgage"></span><span class="band-lab-dark">E-sign · ES-1001</span></div>
+        <div class="body">
+          <h3 class="h-title">Hi Jamie, ready for your signature</h3>
+          <p class="p-ink"><b>Avery Stone</b> sent you a document to review and sign for Ease Mortgage.</p>
+          <div class="sec">Document included</div>
+          <div class="rows">
+            <div class="r"><span class="av sq">PDF</span><span class="t"><b>Offer letter — Ease Mortgage</b><span>Sent by Avery Stone · Request ES-1001</span></span><span class="pill amb">Sign by Jan 8</span></div>
+          </div>
+          <a class="btn" href="#sign">Review and sign</a>
+          <div class="note grn"><b>Protected with a one-time code</b>When you open the link, we'll email you a 6-digit code to verify it's you. We send a signed copy once everyone finishes.</div>
+          <p class="p-ink-sm">Prefer to sign on paper? Choose that option on the first screen and our team will be notified right away.</p>
+          <div class="sig"><span class="logo co" style="height:26px;width:56px;flex:none"></span><span><b>Ease Onboarding Team</b><br>easeonboarding@easemortgage.com · (888) 650-EASE</span></div>
+        </div>
+        <div class="foot foot-block">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-06" data-aud="hire" data-qa="1" style="--d:225ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#06</span>
+          <span class="aud-pill hire">Hire · Ease Mortgage white head</span>
+          <span class="id-pill">t-candidate_payment_required_email</span>
+          <span class="qa-pill">Fixes QA E5</span>
+        </div>
+        <h3>Payment needed to continue</h3>
+        <p class="pair-why">QA flagged broken '$0.00 USD' preview placeholder and cents formatting — rebuilt with the approved Receipt table in whole dollars.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="06" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="06" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-06" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitWhiteHead</code><code>kitReceipt (whole dollars)</code><code>kitButton</code><code>kitNote('plain')</code><code>kitSignature('onboarding')</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Body ink 17.5:1 (light) · 15.1:1 (dark) · Total row 17.5:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>4:05 PM</span></div>
+          <div class="env-subj">Action needed: $0.00 USD to continue onboarding</div>
+          <div class="env-pre">To continue with Ease Mortgage onboarding, a $0.00 USD payment is required.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Shows '$0.00 USD' + cents (QA E5)</span><span class="chip bad">No breakdown of what the fee pays for</span><span class="chip bad">Gray #687087 footer text inside body</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo co" style="height:24px;width:54px"></span></div>
+        <div class="old-body">
+          <p class="old-ink-plain">Hi Jamie,</p>
+          <p class="old-ink-plain">To continue with Ease Mortgage onboarding, a <strong class="old-bug">$0.00 USD</strong> payment is required.</p>
+          <p class="old-ink-plain">Required to continue with Onboarding started.</p>
+          <div class="old-btn">Pay here</div>
+          <p class="old-muted-687">Your card information is processed directly by our payment provider (iMerchant) — we never see or store your card details.</p>
+          <p class="old-muted-687">Questions? Reply to this email and we'll help. — the EASE team</p>
+        </div>
+        <div class="old-foot">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>4:05 PM</span></div>
+          <div class="env-subj">Action needed: $189 licensing & check fee to continue</div>
+          <div class="env-pre">Two items totaling $189 — pay securely in your onboarding portal.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Itemized receipt table in whole dollars only</span><span class="chip good">Clear stage context & card-security note</span><span class="chip good">Zero gray reading text</span><span class="chip good">Real Onboarding Team signature</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="whitehead"><span class="logo co" aria-label="Ease Mortgage"></span><span class="pill amb">Action needed</span></div>
+        <div class="body">
+          <h3 class="h-title">Hi Jamie, one fee to continue</h3>
+          <p class="p-ink">Complete this payment so we can submit your Michigan sponsorship and background check.</p>
+          <div class="sec">Fee summary</div>
+          <table class="rcpt">
+            <tr><td>Michigan state licensing fee</td><td class="n">$150</td></tr>
+            <tr><td>Background check</td><td class="n">$39</td></tr>
+            <tr class="tot"><td>Total due</td><td class="n">$189</td></tr>
+          </table>
+          <a class="btn" href="#pay">Pay securely · $189</a>
+          <div class="note plain"><b>Secure checkout</b>Card payments are processed directly by our payment provider. Ease Mortgage never sees or stores your card number.</div>
+          <div class="sig"><span class="logo co" style="height:26px;width:56px;flex:none"></span><span><b>Ease Onboarding Team</b><br>easeonboarding@easemortgage.com · (888) 650-EASE</span></div>
+        </div>
+        <div class="foot foot-block">Ease Mortgage · NMLS #0000000 · 100 Example Avenue, Suite 1, Example City, MI 00000</div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+      <!-- STAFF DIVIDER -->
+      <div class="sec-divider" data-divider="staff">
+        <h2>Part 2 · Staff Emails (4 broken &amp; plainest)</h2>
+        <span>Ease OS navy banner matching CEO Pulse · Fixes QA E2, E3, E4, E5</span>
+      </div>
+
+      <section class="pair-card reveal" id="email-07" data-aud="staff" data-qa="1" style="--d:270ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#07</span>
+          <span class="aud-pill staff">Staff · Ease OS navy banner</span>
+          <span class="id-pill">hr-exit-task</span>
+          <span class="qa-pill">Fixes QA E3 + E4</span>
+        </div>
+        <h3>An exit to start</h3>
+        <p class="pair-why">QA failed dark mode (light boxes with light text, unreadable!) and exposed 'function big() { [native code] }' in preview data.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="07" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="07" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-07" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitBand('HR')</code><code>kitDate</code><code>kitTiles (2×2)</code><code>kitSteps (1 of 3)</code><code>kitNote('plain')</code><code>kitButton</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Light tiles 15.8:1 · Dark tiles 13.7:1 · Banner 10.6:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease HR</b><span>9:14 AM</span></div>
+          <div class="env-subj">Exit to start: Jamie Reyes · last day Fri, Jan 8</div>
+          <div class="env-pre">Start Jamie Reyes's exit. Taylor Brooks asked today at 9:12 AM.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Unreadable light boxes in Dark Mode (QA E3)</span><span class="chip bad">Literal 'function big() { [native code] }' bug (QA E4)</span><span class="chip bad">Blank last-day sentence ('s last day is .')</span><span class="chip bad">Missing Ease OS Pulse navy banner</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail old-hr-broken">
+        <div class="old-head"><span class="logo os" style="height:18px;width:86px"></span><span class="old-tag">Ease HR</span></div>
+        <div class="old-body">
+          <p class="old-h1" style="color:#2F3C89">Start Jamie Reyes's exit</p>
+          <p class="old-gray">Taylor Brooks asked today at 9:12 AM. <span class="old-bug">'s last day is .</span></p>
+          <div class="old-light-box-trap">
+            <div class="trap-name">Jamie Reyes</div>
+            <div class="trap-line">Last day: <b></b></div>
+            <div class="trap-line">Due to HR: <b></b></div>
+            <div class="trap-line">Type: <span class="old-bug">function big() { [native code] }</span></div>
+            <div class="trap-line">License: None (Nothing to release)</div>
+          </div>
+          <p class="old-small-gray" style="margin-top:10px">What happens next: 1. &nbsp; 2. &nbsp; 3.</p>
+        </div>
+        <div class="old-foot">Ease OS · HR</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease OS</b><span>9:14 AM</span></div>
+          <div class="env-subj">Exit to start: Jamie Reyes · last day Fri, Jan 8</div>
+          <div class="env-pre">Taylor Brooks asked at 9:12 AM · Due to HR Monday · Licensed in 3 states.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Ease OS navy banner matching CEO Pulse</span><span class="chip good">Red-capped Calendar Date Box (JAN 8)</span><span class="chip good">2×2 dark-mode-safe detail tiles</span><span class="chip good">3-step exit tracker + privacy callout</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="band">
+          <div class="band-top"><span class="logo os-w" aria-label="Ease OS"></span><span class="band-lab">HR</span></div>
+          <div class="eyebrow">Exit to start</div>
+          <h2>Start Jamie Reyes's exit</h2>
+          <p>Asked by Taylor Brooks today at 9:12 AM</p>
+        </div>
+        <div class="body">
+          <div class="datebox">
+            <span class="cal"><b>JAN</b><span>8</span></span>
+            <span><b class="ink-b" style="display:block;font-size:15px">Last day: Friday, January 8</b><span class="sub-ink">HR checklist due Monday · Start now so IT &amp; licensing stay ahead</span></span>
+          </div>
+          <div class="tiles" style="margin-top:10px">
+            <div class="tile"><div class="l">Exit type</div><div class="v v-sm">Resigned</div><span class="d eq">Voluntary</span></div>
+            <div class="tile"><div class="l">Licensing</div><div class="v v-sm">3 states</div><span class="d amb">Needs release</span></div>
+            <div class="tile"><div class="l">Requested by</div><div class="v v-sm">Taylor Brooks</div><div class="tile-sub">Branch Manager</div></div>
+            <div class="tile"><div class="l">Due to HR</div><div class="v v-sm">Monday</div><span class="d dn">3 days left</span></div>
+          </div>
+          <div class="sec">Exit steps</div>
+          <div class="stepper"><i class="on"></i><i class="now"></i><i></i></div>
+          <div class="steplab"><span><b class="ink-b">1. Exit started</b></span><span>2. Accounts off</span><span>3. Final pay</span></div>
+          <div class="note plain"><b>Kept private in Ease OS</b>Reason, notes, files, and rehire eligibility stay inside HR — this email never carries them.</div>
+          <a class="btn" href="#hr">Open exit checklist</a>
+        </div>
+        <div class="foot"><span class="logo os" aria-label="Ease OS"></span><span>You get this because you're on the HR team. <a href="#manage">Manage my emails</a></span></div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-08" data-aud="staff" data-qa="1" style="--d:315ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#08</span>
+          <span class="aud-pill staff">Staff · Ease OS navy banner</span>
+          <span class="id-pill">t-start_day_morning</span>
+          <span class="qa-pill">Fixes QA E2 + E5</span>
+        </div>
+        <h3>Your starts this week</h3>
+        <p class="pair-why">Direct hit on the #1 pain point: washed-out pale lavender/gray text (#9aa3cf) meant for an old dark card + '0 of your 0 starts'.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="08" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="08" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-08" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitBand('Onboarding')</code><code>kitTiles (2×2)</code><code>kitRows (red-first)</code><code>kitButton</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Light ink 17.5:1 · Dark ink 15.1:1 · Red pill 6.1:1 · Green pill 5.4:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease Onboarding</b><span>7:30 AM</span></div>
+          <div class="env-subj">Your starts this week: 0</div>
+          <div class="env-pre">Your starts on the Start-Day board, red first.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Washed-out #9aa3cf text on white — fails contrast (QA E2)</span><span class="chip bad">Empty '0 starts' preview data (QA E5)</span><span class="chip bad">Sender says 'Ease Onboarding' instead of 'Ease OS'</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo os" style="height:18px;width:86px"></span><span class="old-tag">Onboarding</span></div>
+        <div class="old-body">
+          <p class="old-h1">Your starts this week</p>
+          <p class="old-pale-9aa3cf">Red first. Each says what changed since yesterday.</p>
+          <p class="old-pale-9aa3cf" style="margin-top:14px">0 of your 0 starts in the next seven days aren't ready.</p>
+          <p class="old-pale-9aa3cf" style="font-size:12px;margin-top:18px">You get this because you own, brought in or lead these hires. It goes on days one isn't ready close to its start, or something changed.</p>
+        </div>
+        <div class="old-foot">Ease Onboarding · Manage my emails</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease OS</b><span>7:30 AM</span></div>
+          <div class="env-subj">Your starts this week: 5 people (2 need attention)</div>
+          <div class="env-pre">Red first · Jamie Reyes missing photo ID, Casey Navarro waiting on contract.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Ease OS navy banner matching CEO Pulse</span><span class="chip good">2×2 KPI tiles with green/red pills</span><span class="chip good">People rows with avatars, status pills & Open ›</span><span class="chip good">Zero pale gray text anywhere</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="band">
+          <div class="band-top"><span class="logo os-w" aria-label="Ease OS"></span><span class="band-lab">Onboarding</span></div>
+          <div class="eyebrow">Start-Day board · Tuesday</div>
+          <h2>5 people start this week</h2>
+          <p>Red first · 2 need attention before Monday, Jan 4</p>
+        </div>
+        <div class="body">
+          <div class="tiles">
+            <div class="tile"><div class="l">Starting this week</div><div class="v">5</div><span class="d eq">Mon, Jan 4</span></div>
+            <div class="tile"><div class="l">Need attention</div><div class="v">2</div><span class="d dn">Blocking start</span></div>
+            <div class="tile"><div class="l">Ready to go</div><div class="v">3</div><span class="d up">All clear</span></div>
+            <div class="tile"><div class="l">Changed since yesterday</div><div class="v">2</div><span class="d up">▲ 1 cleared</span></div>
+          </div>
+          <div class="sec">Red first · action needed</div>
+          <div class="rows">
+            <div class="r"><span class="av">JR</span><span class="t"><b>Jamie Reyes</b><span>Loan Officer · Missing photo ID &amp; NMLS</span></span><span class="pill red">Blocked</span><span class="go">Open ›</span></div>
+            <div class="r"><span class="av">CN</span><span class="t"><b>Casey Navarro</b><span>Processor · Contract sent yesterday</span></span><span class="pill amb">Waiting</span><span class="go">Open ›</span></div>
+            <div class="r"><span class="av">SP</span><span class="t"><b>Samira Patel</b><span>Loan Officer · Logins active</span></span><span class="pill grn">Ready</span><span class="go">Open ›</span></div>
+          </div>
+          <a class="btn" href="#startday">Open the Start-Day board</a>
+        </div>
+        <div class="foot"><span class="logo os" aria-label="Ease OS"></span><span>You get this because you own or lead these hires. <a href="#manage">Manage my emails</a></span></div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-09" data-aud="staff" data-qa="1" style="--d:320ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#09</span>
+          <span class="aud-pill staff">Staff · Ease OS navy banner</span>
+          <span class="id-pill">hb-due_soon</span>
+          <span class="qa-pill">Fixes QA E2</span>
+        </div>
+        <h3>Task due soon</h3>
+        <p class="pair-why">All 9 Ease OS Task emails share one builder with muted gray text and unframed boxes — fixing this upgrades all 9 at once.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="09" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="09" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-09" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitBand('Tasks')</code><code>kitDate</code><code>kitTiles</code><code>kitButton</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Light ink 17.5:1 · Dark ink 15.1:1 · Amber pill 5.8:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease OS</b><span>8:00 AM</span></div>
+          <div class="env-subj">Due soon: Send the signed W-4</div>
+          <div class="env-pre">This task is due soon — open it and finish up before the deadline.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Old unframed gray tiles + pale text (QA E2)</span><span class="chip bad">Doesn't match CEO Pulse navy banner</span><span class="chip bad">Due date doesn't stand out on a phone</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo os" style="height:18px;width:86px"></span></div>
+        <div class="old-body">
+          <p class="old-h1">Send the signed W-4</p>
+          <p class="old-gray">This task is due soon — open it and finish up before the deadline.</p>
+          <div class="old-soft-grid">
+            <div class="old-soft-cell"><span class="old-pale-8a9">Assigned by</span><div>Taylor Brooks</div></div>
+            <div class="old-soft-cell"><span class="old-pale-8a9">Due</span><div>Friday, Jan 8</div></div>
+          </div>
+          <div class="old-btn">Open the task</div>
+        </div>
+        <div class="old-foot">Ease OS · Manage my emails</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease OS</b><span>8:00 AM</span></div>
+          <div class="env-subj">Due Friday: Send the signed W-4</div>
+          <div class="env-pre">Assigned by Taylor Brooks · For Jamie Reyes (C-1001).</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Ease OS navy banner matching CEO Pulse</span><span class="chip good">Calendar date box with amber due-soon pill</span><span class="chip good">Framed 2-up tiles (Assigned by & Related to)</span><span class="chip good">Upgrades all 9 Ease OS task emails together</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="band">
+          <div class="band-top"><span class="logo os-w" aria-label="Ease OS"></span><span class="band-lab">Tasks</span></div>
+          <div class="eyebrow">Due soon</div>
+          <h2>Send the signed W-4</h2>
+          <p>Finish up before Friday at 5:00 PM ET</p>
+        </div>
+        <div class="body">
+          <div class="datebox">
+            <span class="cal navy"><b>JAN</b><span>8</span></span>
+            <span><b class="ink-b" style="display:block;font-size:15px">Due Friday, January 8</b><span class="d amb" style="margin-top:4px">Due in 2 days</span></span>
+          </div>
+          <div class="tiles" style="margin-top:10px">
+            <div class="tile"><div class="l">Assigned by</div><div class="v v-sm">Taylor Brooks</div><div class="tile-sub">Branch Manager</div></div>
+            <div class="tile"><div class="l">For</div><div class="v v-sm">Jamie Reyes</div><div class="tile-sub">Case C-1001</div></div>
+          </div>
+          <a class="btn" href="#task">Open task in Ease OS</a>
+        </div>
+        <div class="foot"><span class="logo os" aria-label="Ease OS"></span><span>You get this because this task is assigned to you. <a href="#manage">Manage my emails</a></span></div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair-card reveal" id="email-10" data-aud="staff" data-qa="1" style="--d:320ms">
+    <div class="pair-head">
+      <div class="pair-title-wrap">
+        <div class="pair-kicker">
+          <span class="num-pill">#10</span>
+          <span class="aud-pill staff">Staff · Ease OS navy banner</span>
+          <span class="id-pill">access-lead-approval</span>
+          <span class="qa-pill">Fixes QA E2</span>
+        </div>
+        <h3>A teammate asked for an app</h3>
+        <p class="pair-why">Team-lead approval email using washed-out #8a90a6 helper copy — rebuilt with the approved Approval layout.</p>
+      </div>
+      <div class="pair-actions">
+        <button class="ghost-btn" type="button" data-compare-pulse="10" title="Open CEO Pulse right next to this email">Compare w/ Pulse</button>
+        <button class="ghost-btn" type="button" data-toggle-spec="10" aria-expanded="false">Kit &amp; contrast</button>
+      </div>
+    </div>
+
+    <div class="spec-drawer" id="spec-10" hidden>
+      <div class="spec-grid">
+        <div>
+          <span class="spec-lbl">Approved kit pieces used</span>
+          <div class="spec-chips"><code>kitBand('Access')</code><code>kitTiles</code><code>kitNote('plain')</code><code>kitButton</code><code>kitSecondaryButton</code></div>
+        </div>
+        <div>
+          <span class="spec-lbl">Verified text contrast (target ≥ 4.5:1)</span>
+          <div class="spec-val">Light ink 17.5:1 · Dark ink 15.1:1 · Secondary button 7.1:1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-cols">
+      <!-- TODAY -->
+      <div class="col col-today">
+        <div class="col-bar">
+          <span class="col-badge today"><i></i>Today (Before)</span>
+          <span class="col-meta">Current rendered email</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease OS</b><span>10:22 AM</span></div>
+          <div class="env-subj">Jamie Reyes asked for Bonzo — your approval is needed</div>
+          <div class="env-pre">Jamie Reyes asked for Bonzo, and you're their team lead.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip bad">Washed-out #8a90a6 helper line (QA E2)</span><span class="chip bad">Single plain paragraph — no app/cost details</span><span class="chip bad">No quick 'Approve' vs 'Look first' split</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="old-mail">
+        <div class="old-head"><span class="logo os" style="height:18px;width:86px"></span></div>
+        <div class="old-body">
+          <p class="old-ink-plain">Jamie Reyes asked for Bonzo, and you're their team lead. Approve it and we start setting it up; decline it and they'll see it wasn't approved.</p>
+          <div class="old-btn">Review the request</div>
+          <p class="old-pale-8a9" style="margin-top:8px">It's in your My Tasks in Ease OS, with Approve and Decline.</p>
+        </div>
+        <div class="old-foot">Ease OS · Manage my emails</div>
+      </div></div>
+        </div>
+      </div>
+
+      <!-- NEW -->
+      <div class="col col-new">
+        <div class="col-bar">
+          <span class="col-badge fresh"><i></i>New · Approved Email Kit</span>
+          <span class="col-meta">Ease navy &amp; green · Zero gray ink</span>
+        </div>
+        <div class="env">
+          <div class="env-top"><b>Ease OS</b><span>10:22 AM</span></div>
+          <div class="env-subj">Approve app request: Bonzo for Jamie Reyes</div>
+          <div class="env-pre">Jamie Reyes asked for Bonzo ($79/mo) · Waiting on your approval.</div>
+        </div>
+        <div class="chg-row">
+          <span class="chip good">Ease OS navy banner matching CEO Pulse</span><span class="chip good">Framed requester & app tiles (whole dollars)</span><span class="chip good">Clear consequence note in readable dark ink</span><span class="chip good">Primary Approve + secondary Look at it first</span>
+        </div>
+        <div class="stage">
+          <div class="inboxbg">
+      <div class="e">
+        <div class="band">
+          <div class="band-top"><span class="logo os-w" aria-label="Ease OS"></span><span class="band-lab">Access</span></div>
+          <div class="eyebrow">Needs your approval</div>
+          <h2>Jamie Reyes asked for Bonzo</h2>
+          <p>Asked today at 10:20 AM · you're their team lead</p>
+        </div>
+        <div class="body">
+          <div class="tiles">
+            <div class="tile"><div class="l">Requested app</div><div class="v v-sm">Bonzo</div><div class="tile-sub">CRM &amp; follow-up</div></div>
+            <div class="tile"><div class="l">Seat cost</div><div class="v v-sm">$79 / mo</div><span class="d eq">Team budget</span></div>
+          </div>
+          <div class="note plain"><b>What happens next</b>Approve and IT starts setting it up automatically. Decline and Jamie sees it wasn't approved.</div>
+          <a class="btn" href="#approve">Approve in Ease OS</a>
+          <a class="btn2" href="#review">Look at it first</a>
+        </div>
+        <div class="foot"><span class="logo os" aria-label="Ease OS"></span><span>You get this because you're Jamie's team lead. <a href="#manage">Manage my emails</a></span></div>
+      </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <p class="page-foot">Made-up data only (Jamie Reyes, Avery Stone, Taylor Brooks, Casey Navarro, Samira Patel · example.test). Built with exact <code>notifications/email-kit.mjs</code> tokens so what you approve here is what ships in Outlook, Apple Mail, and Gmail.</p>
+    </main>
+  </div>
+
+  <!-- COMPARE WITH PULSE MODAL -->
+  <div class="modal-backdrop" id="pulseModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Side-by-side with CEO Pulse</h3>
+        <button class="close-btn" type="button" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-grid">
+        <div class="col col-new">
+          <div class="col-bar"><span class="col-badge fresh"><i></i>CEO Pulse (The standard)</span></div>
+          <div class="stage"><div class="inboxbg">
+<div class="e">
+  <div class="band">
+    <div class="band-top"><span class="logo os-w" aria-label="Ease OS"></span><span class="band-lab">Company</span></div>
+    <div class="eyebrow">The business on a napkin · Tuesday</div>
+    <h2>Good morning. Here's the pulse.</h2>
+  </div>
+  <div class="body">
+    <div class="sec">Yesterday · Monday, Jan 4 · vs last Monday</div>
+    <div class="tiles">
+      <div class="tile"><div class="l">Funded · wires out</div><div class="v">31 · $8.46M</div><span class="d up">▲ 6 loans · $2.8M</span></div>
+      <div class="tile"><div class="l">Purchased by investors</div><div class="v">11 · $4.0M</div><span class="d dn">▼ 2 loans · $1.69M</span></div>
+      <div class="tile"><div class="l">Clear to close</div><div class="v">21</div><span class="d eq">same</span></div>
+      <div class="tile"><div class="l">Funding requested</div><div class="v">13</div><span class="d dn">▼ 8</span></div>
+      <div class="tile"><div class="l">New leads</div><div class="v">137</div><span class="d up">▲ 134</span></div>
+      <div class="tile"><div class="l">Hires completed</div><div class="v">6</div><span class="d up">▲ 3</span></div>
+    </div>
+    <div class="sec">January so far</div>
+    <div class="month">
+      <div class="m-ink">Funded: 227 loans · $65.52M in 10 of 22 business days</div>
+      <div class="track"><i style="width:45%"></i></div>
+      <div class="m-row"><b>On pace for $144M</b> <span class="d dn" style="margin:0 0 0 4px">▼ 81 loans vs last month's same days</span></div>
+    </div>
+    <div class="note grn"><b>Wins</b>6 more loans funded yesterday than last Monday (+$2.8M).</div>
+    <div class="note amb"><b>Worth a look</b>8 fewer funding requests than last Monday.</div>
+    <a class="btn" href="#compare">Open the Company page</a>
+  </div>
+  <div class="foot"><span class="logo os" aria-label="Ease OS"></span><span>You get this because you're marked CEO. <a href="#manage">Manage my emails</a></span></div>
+</div></div></div>
+        </div>
+        <div class="col col-new">
+          <div class="col-bar"><span class="col-badge fresh"><i></i><span id="modalOtherLabel">Selected email</span></span></div>
+          <div class="stage"><div class="inboxbg" id="modalOtherBody"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const root = document.documentElement;
+const app = document.getElementById("app");
+const modal = document.getElementById("pulseModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalOtherLabel = document.getElementById("modalOtherLabel");
+const modalOtherBody = document.getElementById("modalOtherBody");
+
+document.addEventListener("click", (e) => {
+  const wBtn = e.target.closest("[data-w]");
+  if (wBtn) {
+    const isWide = wBtn.dataset.w === "wide";
+    app.classList.toggle("wide-mode", isWide);
+    document.querySelectorAll("[data-w]").forEach((b) => b.classList.toggle("on", b === wBtn));
+    return;
+  }
+  const mBtn = e.target.closest("[data-m]");
+  if (mBtn) {
+    const isDark = mBtn.dataset.m === "dark";
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+    app.classList.toggle("dark", isDark);
+    document.querySelectorAll("[data-m]").forEach((b) => b.classList.toggle("on", b === mBtn));
+    return;
+  }
+  const vBtn = e.target.closest("[data-v]");
+  if (vBtn) {
+    app.classList.toggle("only-new", vBtn.dataset.v === "new");
+    document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("on", b === vBtn));
+    return;
+  }
+  const fBtn = e.target.closest("[data-filter]");
+  if (fBtn) {
+    const f = fBtn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("on", b === fBtn));
+    document.querySelectorAll(".pair-card").forEach((card) => {
+      const show = f === "all" || (f === "qa" ? card.dataset.qa === "1" : card.dataset.aud === f);
+      card.classList.toggle("hidden-filter", !show);
+    });
+    document.querySelectorAll(".nav-item[data-aud]").forEach((item) => {
+      const show = f === "all" || (f === "qa" ? item.dataset.qa === "1" : item.dataset.aud === f);
+      item.classList.toggle("hidden-filter", !show);
+    });
+    document.querySelectorAll("[data-divider]").forEach((div) => {
+      const d = div.dataset.divider;
+      div.style.display = (f === "all" || f === "qa" || f === d) ? "" : "none";
+    });
+    return;
+  }
+  const specBtn = e.target.closest("[data-toggle-spec]");
+  if (specBtn) {
+    const num = specBtn.dataset.toggleSpec;
+    const drawer = document.getElementById("spec-" + num);
+    const open = drawer.hasAttribute("hidden");
+    drawer.toggleAttribute("hidden", !open);
+    specBtn.setAttribute("aria-expanded", String(open));
+    return;
+  }
+  const cmpBtn = e.target.closest("[data-compare-pulse]");
+  if (cmpBtn) {
+    const num = cmpBtn.dataset.comparePulse;
+    const card = document.getElementById("email-" + num);
+    const title = card.querySelector("h3").textContent;
+    const emailEl = card.querySelector(".col-new .inboxbg").innerHTML;
+    modalTitle.textContent = "#" + num + " " + title + " — beside the CEO Pulse";
+    modalOtherLabel.textContent = "#" + num + " · " + title + " (New)";
+    modalOtherBody.innerHTML = emailEl;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    return;
+  }
+  if (e.target.closest("#closeModal") || e.target === modal) {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal.classList.contains("open")) {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+});
+
+// Entrance reveal + scroll spy
+const cards = document.querySelectorAll(".reveal");
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) {
+      en.target.classList.add("in");
+      revealObs.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+cards.forEach((c) => revealObs.observe(c));
+
+const spyTargets = [document.getElementById("pulse-standard"), ...document.querySelectorAll(".pair-card")];
+const navLinks = document.querySelectorAll(".nav-item[data-nav]");
+const spyObs = new IntersectionObserver((entries) => {
+  const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+  if (!vis.length) return;
+  const id = vis[0].target.id;
+  const key = id === "pulse-standard" ? "pulse" : id.replace("email-", "");
+  navLinks.forEach((n) => n.classList.toggle("active", n.dataset.nav === key));
+}, { rootMargin: "-15% 0px -65% 0px", threshold: [0.1, 0.4] });
+spyTargets.forEach((t) => spyObs.observe(t));
+</script>
+</body>
+</html>
