@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Ease OS — People Wave v2 (Items 4–6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <style>
+    /* =========================================================================
+       Ease OS Design System — exact portal tokens, glass chrome, motion
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+    :root {
+      color-scheme: light;
+      --accent: #2F3C89;
+      --accent-fg: #ffffff;
+      --accent-secondary: #96D7A8;
+      --accent-secondary-fg: #14361f;
+      --accent-50:  color-mix(in oklab, var(--accent), white 94%);
+      --accent-100: color-mix(in oklab, var(--accent), white 88%);
+      --accent-200: color-mix(in oklab, var(--accent), white 76%);
+      --accent-600: color-mix(in oklab, var(--accent), black 14%);
+
+      --rec: #c2410c;
+      --rec-bg: #fff3ed;
+      --rec-border: #fdba74;
+
+      --zinc-50: #fafbfc; --zinc-100: #f4f5f7; --zinc-200: #e6e8ec; --zinc-300: #d3d6dc;
+      --zinc-400: #a4a9b3; --zinc-500: #717784; --zinc-600: #545a66; --zinc-900: #14161b;
+
+      --success: #14a06b; --success-bg: #ecfdf5; --success-border: #bbf3d4; --success-fg: #166534;
+      --warning: #b45309; --warning-bg: #fffbeb; --warning-border: #fde68a; --warning-fg: #92400e;
+      --danger: #c8324a; --danger-bg: #fff1f2; --danger-border: #fecdd3; --danger-fg: #9f1d3a;
+
+      --bg: #eaecf1;
+      --bg-subtle: #f4f6fa;
+      --surface: #fbfcfd;
+      --surface-hover: #f2f4f8;
+      --glass: color-mix(in oklab, var(--surface) 78%, transparent);
+      --glass-strong: color-mix(in oklab, var(--surface) 88%, transparent);
+      --border: var(--zinc-200);
+      --border-strong: var(--zinc-300);
+      --fg: var(--zinc-900);
+      --fg-muted: var(--zinc-600);
+      --fg-subtle: var(--zinc-500);
+      --accent-link: var(--accent-600);
+      --accent-text: var(--accent);
+
+      --page-wash:
+        radial-gradient(1100px 560px at 0% -10%,  color-mix(in oklab, var(--accent) 13%, transparent), transparent 60%),
+        radial-gradient(860px 480px at 100% 0%,  color-mix(in oklab, var(--accent-secondary) 22%, transparent), transparent 55%),
+        radial-gradient(960px 640px at 60% 110%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 55%);
+
+      --shadow-xs: 0 1px 2px rgba(20, 24, 60, .05);
+      --shadow-sm: 0 2px 8px rgba(20, 24, 60, .06), 0 1px 2px rgba(20, 24, 60, .04);
+      --shadow-md: 0 12px 32px -8px rgba(20, 24, 60, .14), 0 2px 6px rgba(20, 24, 60, .05);
+      --shadow-lg: 0 24px 60px -12px rgba(15, 19, 44, .28);
+
+      --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --spring: cubic-bezier(.3, 1.35, .5, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --accent: #6c7ef2;
+      --accent-600: #8797fa;
+      --accent-50: rgba(108, 126, 242, .14);
+      --accent-100: rgba(108, 126, 242, .22);
+      --accent-200: rgba(108, 126, 242, .35);
+      --accent-text: #a5b4fc;
+      --accent-link: #a5b4fc;
+      --rec: #fb923c;
+      --rec-bg: rgba(251, 146, 60, .16);
+      --rec-border: rgba(251, 146, 60, .35);
+      --bg: #0f121b;
+      --bg-subtle: #161b28;
+      --surface: #1b2131;
+      --surface-hover: #232a3e;
+      --glass: rgba(27, 33, 49, .80);
+      --glass-strong: rgba(27, 33, 49, .92);
+      --border: #2a3146;
+      --border-strong: #39435f;
+      --fg: #eef1f8;
+      --fg-muted: #b0b9cf;
+      --fg-subtle: #8b95af;
+      --success: #34d399; --success-bg: rgba(20, 160, 107, .18); --success-border: rgba(52, 211, 153, .32); --success-fg: #6ee7b7;
+      --warning: #fbbf24; --warning-bg: rgba(217, 119, 6, .20); --warning-border: rgba(251, 191, 36, .35); --warning-fg: #fcd34d;
+      --danger: #fb7185; --danger-bg: rgba(200, 50, 74, .20); --danger-border: rgba(251, 113, 133, .35); --danger-fg: #fda4af;
+      --page-wash:
+        radial-gradient(1100px 560px at 0% -10%, rgba(108, 126, 242, .16), transparent 60%),
+        radial-gradient(860px 480px at 100% 0%, rgba(150, 215, 168, .10), transparent 55%);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--fg);
+      background-color: var(--bg);
+      background-image: var(--page-wash);
+      background-attachment: fixed;
+      letter-spacing: -0.01em;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    svg { display: block; flex: none; }
+
+    /* =========================================================================
+       Portal Frame: Real Ease OS Left Rail + Frosted Sticky Top Bar
+       ========================================================================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .rail {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px 14px;
+      z-index: 30;
+      overflow-y: auto;
+    }
+    .rail-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .rail-logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2F3C89 0%, #243072 60%, #1f7a54 100%);
+      color: #fff; font-weight: 800; font-size: 16px;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px -6px rgba(47, 60, 137, .55);
+      position: relative; overflow: hidden;
+    }
+    .rail-logo::after {
+      content: ""; position: absolute; right: -4px; bottom: -4px;
+      width: 14px; height: 14px; border-radius: 50%; background: #96D7A8; opacity: .9;
+    }
+    .rail-brand__t b { display: block; font-size: 14.5px; letter-spacing: -.02em; line-height: 1.15; }
+    .rail-brand__t small { display: block; font-size: 11px; color: var(--fg-subtle); font-weight: 600; }
+
+    .rail-sec {
+      font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--fg-subtle); padding: 8px 10px 5px;
+    }
+    .rail-nav { display: grid; gap: 3px; }
+    .rail-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      border: 0; background: transparent; color: var(--fg-muted);
+      padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      text-align: left; transition: background .15s, color .15s, transform .15s;
+    }
+    .rail-item:hover { background: var(--surface-hover); color: var(--fg); }
+    .rail-item.is-active {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--accent) 55%, transparent);
+    }
+    .rail-item__cnt {
+      margin-left: auto; font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 999px;
+      background: var(--bg-subtle); color: var(--fg-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rail-item.is-active .rail-item__cnt { background: rgba(255, 255, 255, .22); color: #fff; }
+
+    .rail-divider { height: 1px; background: var(--border); margin: 12px 6px; }
+    .rail-meta {
+      margin-top: auto; padding: 10px; border-radius: 12px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      display: grid; gap: 8px;
+    }
+    .madeup-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-fg);
+      width: max-content;
+    }
+    .rail-user { display: flex; align-items: center; gap: 9px; }
+    .av {
+      width: 32px; height: 32px; border-radius: 50%; flex: none;
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+      background: var(--accent-100); color: var(--accent-text);
+    }
+    .av--sm { width: 26px; height: 26px; font-size: 10.5px; }
+    .av--lg { width: 42px; height: 42px; font-size: 14px; }
+    .av--mint { background: var(--success-bg); color: var(--success-fg); }
+    .av--warn { background: var(--warning-bg); color: var(--warning-fg); }
+    .av--rec { background: var(--rec-bg); color: var(--rec); }
+
+    /* Sticky Topbar */
+    .main-col { min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-muted); }
+    .crumb b { color: var(--fg); font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    /* Mobile top screen-switcher */
+    .mobile-tabs { display: none; gap: 6px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: minmax(0, 1fr); }
+      .rail { display: none; }
+      .mobile-tabs { display: flex; }
+      .topbar { padding: 10px 14px; }
+    }
+
+    /* Main Workspace Canvas */
+    .canvas { padding: 20px 26px 64px; max-width: 1240px; width: 100%; margin: 0 auto; }
+    @media (max-width: 767px) { .canvas { padding: 14px 12px 56px; } }
+    .view-pane { display: none; }
+    .view-pane.is-active { display: block; animation: viewEnter .38s var(--ease) both; }
+
+    /* Animations */
+    @keyframes viewEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes cardPop { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes march { to { background-position: 20px 0; } }
+    @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 rgba(20, 160, 107, .45); } 50% { box-shadow: 0 0 0 6px rgba(20, 160, 107, 0); } }
+    @keyframes pulseAmber { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, .45); } 50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); } }
+    @keyframes rowFlash { 0%, 28% { background: color-mix(in oklab, var(--success) 20%, transparent); } 100% { background: transparent; } }
+    @keyframes drawerIn { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .stagger > * { animation: cardPop .42s var(--ease) both; }
+    .stagger > *:nth-child(2) { animation-delay: .05s; }
+    .stagger > *:nth-child(3) { animation-delay: .10s; }
+    .stagger > *:nth-child(4) { animation-delay: .15s; }
+    .stagger > *:nth-child(5) { animation-delay: .20s; }
+    .flash-ok { animation: rowFlash 1.2s ease both; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+    /* Shared Ease OS Controls */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg);
+      min-height: 36px; transition: all .16s var(--ease); white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn--sm { padding: 5px 10px; font-size: 12.5px; min-height: 31px; border-radius: 8px; }
+    .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--accent) 55%, transparent); }
+    .btn--primary:hover:not(:disabled) { background: var(--accent-600); }
+    .btn--mint { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn--mint:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn--ghost { background: transparent; border-color: var(--border); }
+    .btn--warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-fg); }
+    .btn--danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
+    .btn:disabled { opacity: .48; cursor: not-allowed; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--fg-muted);
+      white-space: nowrap;
+    }
+    .chip--ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success-fg); }
+    .chip--warn { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-fg); }
+    .chip--bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
+    .chip--accent { background: var(--accent-50); border-color: var(--accent-200); color: var(--accent-text); }
+    .chip--rec { background: var(--rec-bg); border-color: var(--rec-border); color: var(--rec); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .card-p { padding: 18px 20px; }
+    .card-h {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .card-h h2, .card-h h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .muted { color: var(--fg-muted); }
+    .subtle { color: var(--fg-subtle); }
+    .num { font-variant-numeric: tabular-nums; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+
+    /* =========================================================================
+       Navy Editorial Hero Band (matches Ease OS Expenses & Roster bands)
+       ========================================================================= */
+    .hero-band {
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      color: #fff;
+      background: linear-gradient(125deg, #232d6b 0%, #2F3C89 55%, #235d58 100%);
+      box-shadow: 0 14px 34px -14px rgba(25, 34, 92, .45);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hero-band::before {
+      content: ""; position: absolute; right: -60px; top: -90px; width: 280px; height: 280px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(150, 215, 168, .28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-band__kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: #96D7A8; margin-bottom: 4px;
+    }
+    .hero-band h1 {
+      margin: 0; font-family: var(--font-serif); font-weight: 600;
+      font-size: 24px; line-height: 1.2; letter-spacing: -.015em; color: #fff;
+    }
+    .hero-band p { margin: 5px 0 0; font-size: 13px; color: rgba(255, 255, 255, .82); max-width: 640px; }
+    .hero-band .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .08); }
+    .hero-band .btn--ghost:hover { background: rgba(255, 255, 255, .16); }
+
+    /* =========================================================================
+       TAB 4: Recruiting Desk -> Send to Interviews (with live Flow Bridge)
+       ========================================================================= */
+    .flow-bridge {
+      display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr);
+      align-items: center; gap: 12px;
+      padding: 14px 18px; margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    @media (max-width: 720px) { .flow-bridge { grid-template-columns: 1fr; } }
+    .flow-node {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .flow-node.is-lit { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-100); }
+    .flow-node.is-ok { border-color: var(--success); background: var(--success-bg); }
+    .flow-wire { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    .flow-ants {
+      width: 100%; height: 3px; border-radius: 99px;
+      background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 14px);
+      background-size: 20px 3px; animation: march .9s linear infinite;
+    }
+    .flow-ants.is-done { background: var(--success); animation: none; }
+
+    .desk-layout {
+      display: grid; grid-template-columns: 270px minmax(0, 1.1fr) minmax(0, .9fr); gap: 16px; align-items: start;
+    }
+    @media (max-width: 1120px) { .desk-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .desk-queue { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { .desk-layout { grid-template-columns: 1fr; } }
+
+    .q-row {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 11px 14px; border: 0; border-bottom: 1px solid var(--border);
+      background: transparent; text-align: left; transition: background .15s;
+    }
+    .q-row:last-child { border-bottom: 0; }
+    .q-row:hover { background: var(--surface-hover); }
+    .q-row.is-sel { background: var(--accent-50); box-shadow: inset 3px 0 0 var(--accent); }
+    .q-row b { display: block; font-size: 13.5px; line-height: 1.25; }
+    .q-row small { display: block; font-size: 11.5px; color: var(--fg-subtle); }
+
+    .rec-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 18px; background: var(--bg-subtle); }
+    .rec-tab {
+      border: 0; background: none; padding: 10px 12px; font-size: 12.5px; font-weight: 600;
+      color: var(--fg-muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .rec-tab.is-on { color: var(--accent-text); border-bottom-color: var(--accent); font-weight: 700; }
+
+    .iv-col-head {
+      padding: 10px 14px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--fg-muted);
+    }
+    .iv-board-card {
+      padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+      box-shadow: var(--shadow-xs); transition: transform .2s var(--ease), box-shadow .2s;
+    }
+    .iv-board-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .iv-board-card.is-new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-100), var(--shadow-sm); animation: cardPop .45s var(--spring) both; }
+
+    /* =========================================================================
+       TAB 5: Interviews Board + "Out Today" Spring Toggle + Live Calendar
+       ========================================================================= */
+    .iv-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 14px; background: var(--surface);
+      border: 1px solid var(--border); box-shadow: var(--shadow-xs); margin-bottom: 16px;
+    }
+    /* Spring sliding toggle (mirrors reconcile-v2 .mo-tgl) */
+    .tgl {
+      position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+      padding: 3px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--bg-subtle); width: 224px;
+    }
+    .tgl button {
+      position: relative; z-index: 1; border: 0; background: none;
+      padding: 6px 10px; font-size: 12.5px; font-weight: 700; border-radius: 999px;
+      color: var(--fg-muted); transition: color .25s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tgl__thumb {
+      position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+      border-radius: 999px; background: var(--success);
+      box-shadow: 0 3px 8px rgba(20, 160, 107, .35);
+      transition: transform .38s var(--spring), background .25s;
+    }
+    .tgl.is-out .tgl__thumb {
+      transform: translateX(100%);
+      background: #d97706;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, .4);
+    }
+    .tgl:not(.is-out) button[data-v="in"],
+    .tgl.is-out button[data-v="out"] { color: #fff; }
+
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulseDot 2s infinite; }
+    .live-dot--amber { background: #d97706; animation: pulseAmber 1.8s infinite; }
+
+    .iv-grid2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr); gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .iv-grid2 { grid-template-columns: 1fr; } }
+
+    .day-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 580px) { .day-cols { grid-template-columns: 1fr; } }
+    .day-box {
+      padding: 14px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    .day-box__h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; font-size: 13px; }
+    .slot-list { display: grid; gap: 7px; }
+    .slot-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      transition: all .28s var(--ease);
+    }
+    .slot-pill.is-booked {
+      background: var(--accent-50); border-color: var(--accent-200); color: var(--accent-text);
+    }
+    .slot-pill.is-paused {
+      opacity: .52; border-style: dashed;
+      background: repeating-linear-gradient(-45deg, var(--bg-subtle), var(--bg-subtle) 6px, transparent 6px, transparent 12px);
+      text-decoration: line-through;
+    }
+
+    .rr-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    .rr-track { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .rr-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: var(--surface); border: 1px solid var(--border);
+      transition: all .25s;
+    }
+    .rr-pill.is-skip { opacity: .45; text-decoration: line-through; border-style: dashed; }
+    .rr-pill.is-next { border-color: var(--success); background: var(--success-bg); color: var(--success-fg); }
+
+    /* =========================================================================
+       TAB 6: Expenses Clean-up (SVG Ring + 5 Steps) & Roster Summary Band
+       ========================================================================= */
+    .seg-bar {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs);
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: 0; background: transparent; color: var(--fg-muted);
+      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; transition: all .18s;
+    }
+    .seg-btn:hover { color: var(--fg); background: var(--surface-hover); }
+    .seg-btn.is-on { background: var(--accent); color: #fff; box-shadow: 0 4px 12px -4px color-mix(in oklab, var(--accent) 55%, transparent); }
+    .seg-btn .n {
+      padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--bg-subtle); color: var(--fg-muted);
+    }
+    .seg-btn.is-on .n { background: rgba(255, 255, 255, .24); color: #fff; }
+
+    /* Real Expenses Clean-up Head (SVG ring + savings) */
+    .clean-head {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px; align-items: center;
+      padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    @media (max-width: 760px) { .clean-head { grid-template-columns: 1fr; } .clean-save { align-items: flex-start !important; text-align: left !important; } }
+    .ring-wrap { width: 88px; height: 88px; position: relative; }
+    .ring-wrap svg { width: 88px; height: 88px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .85s var(--ease); }
+    .ring-val { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 19px; font-variant-numeric: tabular-nums; }
+    .clean-save { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+    .clean-save b { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--accent-text); }
+
+    .exp-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 1020px) { .exp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .exp-step {
+      display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 9px; align-items: center;
+      padding: 11px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+      text-align: left; transition: all .18s var(--ease);
+    }
+    .exp-step:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+    .exp-step.is-on { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent) inset, var(--shadow-xs); }
+    .exp-step:disabled { opacity: .65; cursor: default; }
+    .step-dot {
+      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 12px; font-weight: 800; background: var(--bg-subtle); color: var(--fg-muted);
+    }
+    .exp-step.is-on .step-dot { background: var(--accent); color: #fff; }
+    .exp-step b { display: block; font-size: 12.5px; line-height: 1.2; }
+    .exp-step small { display: block; font-size: 11px; color: var(--fg-subtle); margin-top: 2px; }
+
+    /* Match Pair Card (mirrors reconcile-v2 .mo-pair) */
+    .pair-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr) auto;
+      gap: 14px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--border);
+      transition: background .2s;
+    }
+    .pair-row:first-child { border-top: 0; }
+    .pair-row:hover { background: var(--surface-hover); }
+    @media (max-width: 860px) { .pair-row { grid-template-columns: 1fr; } }
+    .pair-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+
+    /* Real Roster Band (matches roster-band.mjs!) */
+    .rs-band {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 22px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+    }
+    .rs-btop { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .rs-hl { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+    .rs-hl em { font-family: var(--font-serif); font-style: normal; font-size: 26px; color: var(--accent-text); }
+    .rs-hl .lt { color: var(--warning-fg); }
+    .rs-sub { margin: 4px 0 0; font-size: 12.5px; color: var(--fg-muted); }
+    .rs-kpis { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rs-kpi {
+      display: flex; flex-direction: column; padding: 8px 13px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg-subtle); text-align: left; min-width: 92px;
+      transition: all .16s;
+    }
+    .rs-kpi:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .rs-kpi.is-on { border-color: var(--accent); background: var(--accent-50); }
+    .rs-kpi .n { font-size: 20px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .rs-kpi.good .n { color: var(--success); }
+    .rs-kpi.warn .n { color: var(--warning); }
+    .rs-kpi .l { font-size: 11px; font-weight: 600; color: var(--fg-muted); margin-top: 2px; }
+    .rs-brow {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12px; color: var(--fg-muted);
+    }
+    .rs-spark { display: inline-flex; align-items: center; gap: 10px; }
+    .rs-spark .ar { fill: color-mix(in oklab, var(--accent) 16%, transparent); }
+    .rs-spark .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* 3-Source Stuck Card */
+    .stuck-card {
+      padding: 16px 18px; border-top: 1px solid var(--border); transition: background .2s;
+    }
+    .stuck-card:first-child { border-top: 0; }
+    .stuck-card:hover { background: var(--surface-hover); }
+    .tri-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px;
+    }
+    @media (max-width: 720px) { .tri-grid { grid-template-columns: 1fr; } }
+    .tri-cell {
+      padding: 9px 11px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .tri-cell small { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-subtle); margin-bottom: 3px; }
+
+    /* Clean Data Table */
+    .etable { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .etable th { text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-subtle); padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); }
+    .etable td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .etable tr:last-child td { border-bottom: 0; }
+    .etable tr:hover td { background: var(--surface-hover); }
+
+    /* Slide-over Drawer (real Ease OS .mo-drawer) */
+    .scrim {
+      position: fixed; inset: 0; z-index: 90; background: rgba(12, 16, 30, .44);
+      backdrop-filter: blur(3px); display: none; justify-content: flex-end;
+    }
+    .scrim.is-open { display: flex; }
+    .drawer {
+      width: min(460px, 100vw); height: 100vh; overflow-y: auto;
+      background: var(--surface); border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg); display: flex; flex-direction: column;
+      animation: drawerIn .28s var(--ease) both;
+    }
+    .drawer__head {
+      padding: 18px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .drawer__head h3 { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+    .drawer__body { padding: 18px 20px; flex: 1; display: grid; gap: 14px; align-content: start; }
+    .drawer__foot {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px; background: var(--bg-subtle);
+    }
+
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 700; }
+    .input {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg);
+      font-size: 13.5px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-100); }
+
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-card {
+      padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface); text-align: left; transition: all .18s;
+    }
+    .opt-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .opt-card.is-on { border-color: var(--accent); background: var(--accent-50); box-shadow: 0 0 0 2px var(--accent-100); }
+    .opt-card b { display: block; font-size: 13px; }
+    .opt-card span { display: block; font-size: 11.5px; color: var(--fg-muted); margin-top: 2px; }
+
+    .guard-list {
+      padding: 12px 14px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border);
+      display: grid; gap: 7px; font-size: 12.5px;
+    }
+    .guard-list div { display: flex; gap: 8px; align-items: flex-start; }
+    .guard-tick { width: 18px; height: 18px; border-radius: 50%; background: var(--success-bg); color: var(--success-fg); display: grid; place-items: center; font-size: 11px; font-weight: 800; flex: none; margin-top: 1px; }
+
+    .decision-card {
+      margin-top: 16px; padding: 14px 18px; border-radius: 14px;
+      background: var(--accent-50); border: 1px dashed var(--accent);
+      display: grid; gap: 6px; font-size: 12.5px;
+    }
+    .decision-card b { color: var(--accent-text); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(12px);
+      z-index: 150; background: #141824; color: #fff; padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: all .25s var(--ease);
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== REAL EASE OS LEFT RAIL ==================== -->
+    <aside class="rail" aria-label="Ease OS Navigation">
+      <div class="rail-brand">
+        <div class="rail-logo" aria-hidden="true">E</div>
+        <div class="rail-brand__t">
+          <b>Ease OS</b>
+          <small id="rail-sub">People Wave · v2 Mock-up</small>
+        </div>
+      </div>
+
+      <div class="rail-sec">People Wave Screens</div>
+      <nav class="rail-nav">
+        <button type="button" class="rail-item is-active" data-nav="t4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>Send to interviews</span>
+          <span class="rail-item__cnt">4</span>
+        </button>
+        <button type="button" class="rail-item" data-nav="t5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+          <span>Out today</span>
+          <span class="rail-item__cnt">5</span>
+        </button>
+        <button type="button" class="rail-item" data-nav="t6">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Not on roster</span>
+          <span class="rail-item__cnt">6</span>
+        </button>
+      </nav>
+
+      <div class="rail-divider"></div>
+      <div class="rail-sec">Portal Context</div>
+      <div class="rail-nav" style="opacity:.72;pointer-events:none">
+        <div class="rail-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Hub Launchpad</span></div>
+        <div class="rail-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg><span>Onboarding & People</span></div>
+        <div class="rail-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Expenses</span></div>
+      </div>
+
+      <div class="rail-meta">
+        <span class="madeup-pill"><span class="live-dot" style="width:6px;height:6px"></span>Made-up data only</span>
+        <div class="rail-user">
+          <span class="av">DB</span>
+          <div style="min-width:0">
+            <b style="display:block;font-size:12.5px;line-height:1.2">Devon Brooks</b>
+            <small class="subtle" style="font-size:11px">Platform Admin</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-col">
+      <!-- Top Frosted Bar -->
+      <header class="topbar">
+        <div class="crumb">
+          <span>Ease OS</span>
+          <span class="subtle">/</span>
+          <b id="crumb-app">Recruiting</b>
+          <span class="subtle">/</span>
+          <span id="crumb-page">Send to interviews (Item 4)</span>
+        </div>
+        <div class="topbar-right">
+          <span class="madeup-pill" style="display:none" id="mobile-madeup">Made-up data</span>
+          <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Opens the new simplified Feedback modal')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>
+            <span>Feedback</span>
+          </button>
+          <button type="button" class="btn btn--sm btn--ghost" id="theme-toggle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span id="theme-lbl">Dark theme</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Screen Switcher -->
+      <nav class="mobile-tabs">
+        <button type="button" class="seg-btn is-on" data-nav="t4">4 · Send to interviews</button>
+        <button type="button" class="seg-btn" data-nav="t5">5 · Out today</button>
+        <button type="button" class="seg-btn" data-nav="t6">6 · Not on roster</button>
+      </nav>
+
+      <div class="canvas">
+
+        <!-- =================================================================== -->
+        <!-- SCREEN 4: SEND TO INTERVIEWS (FB-0129)                              -->
+        <!-- =================================================================== -->
+        <section class="view-pane is-active" id="view-t4">
+          <div class="hero-band">
+            <div>
+              <div class="hero-band__kicker">Item 4 · Recruiting → Interviews (FB-0129)</div>
+              <h1>One-way hand-off without mixing the lanes</h1>
+              <p>A clean third button beside <b>Pass to…</b> and <b>Start onboarding</b>. Recruiting meetings stay in Recruiting; once sent, the candidate gets standard Interviews emails only and the recruiter keeps source credit with zero sourcer alerts.</p>
+            </div>
+            <button type="button" class="btn btn--sm btn--ghost" id="t4-reset">Reset demo</button>
+          </div>
+
+          <!-- Animated Lane Separation Visual -->
+          <div class="flow-bridge">
+            <div class="flow-node is-lit" id="t4-node-rec">
+              <span class="av av--rec">JR</span>
+              <div>
+                <b style="display:block;font-size:13px">Recruiting lane</b>
+                <small class="muted" id="t4-node-rec-sub">Jordan Rivera · Active conversation · Devon keeps source</small>
+              </div>
+            </div>
+            <div class="flow-wire">
+              <span class="chip chip--accent" id="t4-wire-chip">One-way hand-off</span>
+              <div class="flow-ants" id="t4-wire-ants"></div>
+              <small class="subtle" style="font-size:11px">Source credit only</small>
+            </div>
+            <div class="flow-node" id="t4-node-iv">
+              <span class="av">IV</span>
+              <div>
+                <b style="display:block;font-size:13px">Interviews lane</b>
+                <small class="muted" id="t4-node-iv-sub">Waiting — ordinary interview record created on send</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recruiting Desk + Live Interviews Board Side-by-Side -->
+          <div class="desk-layout stagger">
+            <!-- Queue List -->
+            <div class="card desk-queue">
+              <div class="card-h"><h3>Recruiting queue</h3><span class="chip">3 leads</span></div>
+              <div>
+                <button type="button" class="q-row is-sel" data-lead="jordan">
+                  <span class="av av--rec">JR</span>
+                  <div style="flex:1;min-width:0">
+                    <b>Jordan Rivera</b>
+                    <small id="q-jordan-sub">4 states · Wants remote DTC seat</small>
+                  </div>
+                  <span class="chip chip--accent" id="q-jordan-tag">Active</span>
+                </button>
+                <button type="button" class="q-row" data-lead="priya">
+                  <span class="av">PN</span>
+                  <div style="flex:1;min-width:0">
+                    <b>Priya Nair</b>
+                    <small>Self-Gen LO · Sold, ready to start</small>
+                  </div>
+                  <span class="chip chip--ok">Committed</span>
+                </button>
+                <button type="button" class="q-row" data-lead="riley">
+                  <span class="av av--warn">RV</span>
+                  <div style="flex:1;min-width:0">
+                    <b>Riley Vance</b>
+                    <small>Asked for no contact</small>
+                  </div>
+                  <span class="chip chip--bad">Declined</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Active Lead Card (Real Recruiting Card Pattern) -->
+            <div class="card">
+              <div class="card-p" style="padding-bottom:14px">
+                <div class="row between" style="align-items:flex-start">
+                  <div class="row" style="gap:12px">
+                    <span class="av av--lg av--rec" id="t4-av">JR</span>
+                    <div>
+                      <div class="row" style="gap:7px">
+                        <h2 style="margin:0;font-size:18px" id="t4-name">Jordan Rivera</h2>
+                        <span class="chip chip--rec" id="t4-stage">Active conversation</span>
+                      </div>
+                      <div class="muted" style="font-size:12.5px;margin-top:2px" id="t4-meta">Licensed LO · MI, OH, FL, TX · Owner: Devon Brooks</div>
+                    </div>
+                  </div>
+                  <span class="chip chip--accent">Source: Devon Brooks</span>
+                </div>
+
+                <!-- Sent Banner -->
+                <div id="t4-sent-callout" style="display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success-fg)">
+                  <div class="row between">
+                    <b>Sent to Interviews · <span id="t4-sent-lane"></span></b>
+                    <span class="chip chip--ok">Source credit kept</span>
+                  </div>
+                  <div style="font-size:12px;margin-top:3px;opacity:.9">Not counted as a recruiting meeting set. Devon will not receive interview alerts or candidate replies.</div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+                  <button type="button" class="btn btn--sm btn--ghost" id="t4-btn-pass" onclick="showToast('Pass to… books or passes inside Recruiting')">Pass to…</button>
+                  <button type="button" class="btn btn--sm btn--primary" id="t4-btn-send">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <span id="t4-btn-send-lbl">Send to interviews</span>
+                  </button>
+                  <button type="button" class="btn btn--sm btn--mint" id="t4-btn-ob" onclick="showToast('Start onboarding skips Interviews for sold hires')">Start onboarding</button>
+                </div>
+                <div id="t4-refusal-hint" class="subtle" style="display:none;font-size:12px;margin-top:8px"></div>
+              </div>
+
+              <div class="rec-tabs">
+                <button type="button" class="rec-tab is-on">Activity</button>
+                <button type="button" class="rec-tab" onclick="showToast('Recruiting meetings stay strictly in Recruiting')">Recruiting meetings (1)</button>
+                <button type="button" class="rec-tab" onclick="showToast('Notes & states carry cleanly to Interviews')">Details</button>
+              </div>
+              <div class="card-p" style="display:grid;gap:10px">
+                <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border)">
+                  <div class="row between"><b style="font-size:12.5px">Call wrap-up · Devon Brooks</b><span class="subtle" style="font-size:11.5px">Today · 1:15 PM</span></div>
+                  <div class="muted" style="font-size:12.5px;margin-top:3px" id="t4-last-note">Great conversation — wants a direct-to-consumer remote LO seat rather than self-gen. Asked to interview with the remote hiring team.</div>
+                </div>
+                <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border)">
+                  <div class="row between"><b style="font-size:12.5px">Lead added · Outbound Recruiting</b><span class="subtle" style="font-size:11.5px">Dec 16</span></div>
+                  <div class="muted" style="font-size:12.5px;margin-top:3px">NMLS active in 4 states · Prior call center volume verified.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interviews Board Landing Column -->
+            <div class="card">
+              <div class="iv-col-head">
+                <span class="row" style="gap:6px"><span class="live-dot"></span>INTERVIEWS BOARD · READY TO SCHEDULE</span>
+                <span class="chip chip--rec" id="t4-iv-chip" style="display:none">1 came from Recruiting</span>
+              </div>
+              <div class="card-p" style="display:grid;gap:12px">
+                <div id="t4-iv-placeholder" style="padding:20px 14px;border-radius:12px;border:1.5px dashed var(--border-strong);text-align:center;color:var(--fg-muted)">
+                  <div style="font-weight:700;color:var(--fg);margin-bottom:4px">No hand-off yet</div>
+                  <div style="font-size:12.5px">Press <b>Send to interviews</b> on Jordan Rivera to watch the record land here cleanly.</div>
+                </div>
+
+                <div id="t4-iv-landed" class="iv-board-card is-new" style="display:none">
+                  <div class="row between" style="align-items:flex-start">
+                    <div>
+                      <div class="row" style="gap:6px">
+                        <b style="font-size:14.5px">Jordan Rivera</b>
+                        <span class="chip chip--rec">Came from Recruiting</span>
+                      </div>
+                      <div class="subtle" style="font-size:12px;margin-top:2px" id="t4-iv-lane-line"></div>
+                    </div>
+                    <span class="chip chip--accent">New</span>
+                  </div>
+                  <div style="margin-top:10px;padding:9px 11px;border-radius:9px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12px">
+                    <b style="display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-subtle);margin-bottom:2px">Handoff note from Devon Brooks</b>
+                    <span id="t4-iv-note-text"></span>
+                  </div>
+                  <div class="row between" style="margin-top:12px">
+                    <button type="button" class="btn btn--sm btn--primary" onclick="showToast('Sends standard Interviews link from the Interviews sender')">Send interview link</button>
+                    <button type="button" class="btn btn--sm btn--warn" id="t4-move-back">Move back to Recruiting</button>
+                  </div>
+                </div>
+
+                <div class="guard-list">
+                  <div><span class="guard-tick">✓</span><span><b>SCRUM-590 guardrail 1:</b> Recruiting meetings never mix onto the Interviews board.</span></div>
+                  <div><span class="guard-tick">✓</span><span><b>SCRUM-590 guardrail 2:</b> Emails use the Interviews sender & templates only.</span></div>
+                  <div><span class="guard-tick">✓</span><span><b>SCRUM-590 guardrail 3:</b> Recruiter keeps source credit only — zero interview alerts.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SCREEN 5: OUT TODAY FOR INTERVIEWERS                                -->
+        <!-- =================================================================== -->
+        <section class="view-pane" id="view-t5">
+          <div class="hero-band">
+            <div>
+              <div class="hero-band__kicker">Item 5 · Interviews Availability</div>
+              <h1>One tap when an interviewer is out today</h1>
+              <p>Lives right in the Interviews top bar beside <b>My interview settings</b>. Writes straight to the calendar's existing <span class="mono" style="color:#d7f7e0">timeOff</span> so booking links and round-robin pause immediately, while interviews already on the calendar stay safe.</p>
+            </div>
+          </div>
+
+          <!-- Real Interviews Topbar with Spring Switch -->
+          <div class="iv-bar">
+            <div class="row" style="gap:10px">
+              <span class="av">CN</span>
+              <div>
+                <b style="display:block;font-size:14px;line-height:1.2">Casey Navarro</b>
+                <small class="muted" id="t5-sub-status">Remote LO Interviewer · Taking bookings today</small>
+              </div>
+            </div>
+            <div class="row" style="gap:10px">
+              <div class="tgl" id="t5-toggle" role="group" aria-label="Today's interview availability">
+                <span class="tgl__thumb" aria-hidden="true"></span>
+                <button type="button" data-v="in">Available</button>
+                <button type="button" data-v="out">Out today</button>
+              </div>
+              <button type="button" class="btn btn--sm btn--ghost" id="t5-hours-btn">Hours / tomorrow…</button>
+              <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Opens My interview settings (already synced with timeOff)')">My interview settings</button>
+            </div>
+          </div>
+
+          <!-- Active Out Today Banner -->
+          <div id="t5-out-banner" style="display:none;margin-bottom:16px;padding:13px 16px;border-radius:14px;background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning-fg);animation:cardPop .3s var(--ease) both">
+            <div class="row between">
+              <div class="row" style="gap:10px">
+                <span class="live-dot live-dot--amber"></span>
+                <div>
+                  <b id="t5-banner-h">You're marked Out all day today</b>
+                  <div style="font-size:12.5px;opacity:.92" id="t5-banner-p">New booking slots are paused and round-robin is routing around you. Existing interviews stay on your calendar.</div>
+                </div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn--sm" id="t5-banner-edit">Change hours</button>
+                <button type="button" class="btn btn--sm btn--primary" id="t5-banner-back">I'm back</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="iv-grid2 stagger">
+            <!-- Left: Live Booking Calendar Preview -->
+            <div class="card">
+              <div class="card-h">
+                <div>
+                  <h3>Live booking page & round-robin slots</h3>
+                  <small class="muted">Updates the instant you toggle — zero extra clicks</small>
+                </div>
+                <span class="chip chip--ok" id="t5-cal-badge">Accepting bookings</span>
+              </div>
+              <div class="card-p">
+                <div class="day-cols">
+                  <div class="day-box">
+                    <div class="day-box__h">
+                      <span>Today · Fri, Dec 19</span>
+                      <span class="subtle" style="font-size:11.5px">ET</span>
+                    </div>
+                    <div class="slot-list" id="t5-slots-today"></div>
+                  </div>
+                  <div class="day-box">
+                    <div class="day-box__h">
+                      <span>Next day · Mon, Dec 22</span>
+                      <span class="subtle" style="font-size:11.5px" id="t5-mon-tag">Open</span>
+                    </div>
+                    <div class="slot-list" id="t5-slots-mon"></div>
+                  </div>
+                </div>
+
+                <!-- Round-robin live routing strip -->
+                <div class="rr-box">
+                  <div class="row between">
+                    <b style="font-size:12.5px">Round-robin & "Whoever's free" routing today</b>
+                    <span class="subtle" style="font-size:11.5px">Automatic from calendar timeOff</span>
+                  </div>
+                  <div class="rr-track" id="t5-rr-track"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Team Availability Strip for Sourcers & Admins -->
+            <div class="card">
+              <div class="card-h">
+                <div>
+                  <h3>Team availability today</h3>
+                  <small class="muted">Visible to sourcers & admins before sending a link</small>
+                </div>
+                <span class="chip chip--warn" id="t5-out-count">1 out today</span>
+              </div>
+              <div id="t5-team-rows"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SCREEN 6: PEOPLE NOT ON THE ROSTER & ROSTER CLEAN-UP                -->
+        <!-- =================================================================== -->
+        <section class="view-pane" id="view-t6">
+          <div class="hero-band">
+            <div>
+              <div class="hero-band__kicker">Item 6 · Three-Way Roster Clean-up</div>
+              <h1>Tie every Microsoft seat, sheet row, and roster person together</h1>
+              <p>Fixes 1 & 2 upgrade <b>Expenses → Clean-up</b> directly (email/DBA-alias + nickname matching and read-only Smartsheet lookup). Fixes 3 & 4 add a guided <b>Clean-up</b> sub-view in <b>Roster</b> for stuck "In process" records and read-only sheet clean-up.</p>
+            </div>
+          </div>
+
+          <!-- Sub-view Segmented Switcher -->
+          <div class="seg-bar" role="tablist">
+            <button type="button" class="seg-btn is-on" data-t6="expenses">
+              <span>1–2 · Expenses → Clean-up</span>
+              <span class="n" id="t6-exp-cnt">5</span>
+            </button>
+            <button type="button" class="seg-btn" data-t6="inproc">
+              <span>3 · Roster → Stuck "In process"</span>
+              <span class="n" id="t6-ip-cnt">3</span>
+            </button>
+            <button type="button" class="seg-btn" data-t6="sheet">
+              <span>4 · Roster → Sheet-only & blank rows</span>
+              <span class="n">4</span>
+            </button>
+          </div>
+
+          <!-- ========== SUB-VIEW 6A: EXPENSES -> CLEAN-UP ========== -->
+          <div id="t6-pane-expenses" class="stagger">
+            <!-- Real Expenses Clean-up Animated SVG Ring Header -->
+            <div class="clean-head">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 92 92" aria-hidden="true">
+                  <circle class="ring-bg" cx="46" cy="46" r="38" />
+                  <circle class="ring-fg" id="t6-ring" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="36" />
+                </svg>
+                <div class="ring-val" id="t6-ring-pct">85%</div>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em">Tie every account to a person</h2>
+                <div class="muted" style="margin-top:3px"><b id="t6-tied-n">142</b> of 167 Microsoft accounts belong to someone on the roster. Email & DBA aliases match first; Step 3 now reads the 2026 Team Roster sheet (GET only).</div>
+              </div>
+              <div class="clean-save">
+                <span class="subtle" style="font-size:11.5px;font-weight:600">Recoverable seats found</span>
+                <b class="num" id="t6-save-amt">$212</b>
+                <span class="subtle" style="font-size:11.5px">per month across open steps</span>
+              </div>
+            </div>
+
+            <!-- Real 5-Step Bar -->
+            <div class="exp-steps">
+              <button type="button" class="exp-step is-on" data-expstep="1">
+                <span class="step-dot">1</span>
+                <span><b>Likely same</b><small>Email/alias + nicknames</small></span>
+                <span class="chip chip--warn" id="s1-cnt">2</span>
+              </button>
+              <button type="button" class="exp-step" disabled>
+                <span class="step-dot">2</span>
+                <span><b>Shared</b><small>Protected from person match</small></span>
+                <span class="chip">4</span>
+              </button>
+              <button type="button" class="exp-step" data-expstep="3">
+                <span class="step-dot">3</span>
+                <span><b>Nobody on roster</b><small>Checks Smartsheet!</small></span>
+                <span class="chip chip--warn" id="s3-cnt">3</span>
+              </button>
+              <button type="button" class="exp-step" disabled>
+                <span class="step-dot">4</span>
+                <span><b>Last name only</b><small>One at a time</small></span>
+                <span class="chip">2</span>
+              </button>
+              <button type="button" class="exp-step" disabled>
+                <span class="step-dot">5</span>
+                <span><b>Left Ease</b><small>Remove licence / IT</small></span>
+                <span class="chip chip--bad" id="s5-cnt">6</span>
+              </button>
+            </div>
+
+            <!-- Step 1 Card (Email/Alias + Nicknames) -->
+            <div class="card" id="exp-card-1">
+              <div class="card-h">
+                <div>
+                  <h3>Step 1 · Email/DBA alias & nickname matches</h3>
+                  <small class="muted">Matched by primary email or proxy alias first, then nickname-aware name match — shared mailboxes never match people</small>
+                </div>
+                <span class="chip chip--accent">Fix 1</span>
+              </div>
+              <div id="t6-step1-rows"></div>
+            </div>
+
+            <!-- Step 3 Card (Smartsheet Lookup) -->
+            <div class="card" id="exp-card-3" style="display:none">
+              <div class="card-h">
+                <div>
+                  <h3>Step 3 · Nobody on Ease OS roster — cross-checked against Smartsheet</h3>
+                  <small class="muted">Read-only GET lookup on "2026 Team Roster" surfaces Active, In-process, and Left Ease matches automatically</small>
+                </div>
+                <span class="chip chip--ok">Fix 2 · GET only</span>
+              </div>
+              <div id="t6-step3-rows"></div>
+            </div>
+          </div>
+
+          <!-- ========== SUB-VIEW 6B: ROSTER -> STUCK IN PROCESS ========== -->
+          <div id="t6-pane-inproc" style="display:none">
+            <!-- Real Ease OS Roster Band (roster-band.mjs) -->
+            <section class="rs-band">
+              <div class="rs-btop">
+                <div>
+                  <h2 class="rs-hl"><em>142</em> people on the roster, <span class="lt"><span id="rs-look-n">3</span> stuck "In process" to review</span></h2>
+                  <p class="rs-sub">No open onboarding case behind them · Archived duplicates excluded automatically · Every action audited</p>
+                </div>
+                <div class="rs-kpis">
+                  <div class="rs-kpi good"><span class="n" id="rs-active-n">142</span><span class="l">Active</span></div>
+                  <div class="rs-kpi warn is-on"><span class="n" id="rs-stuck-n">3</span><span class="l">Stuck In process</span></div>
+                  <div class="rs-kpi"><span class="n">4</span><span class="l">Sheet-only rows</span></div>
+                </div>
+              </div>
+              <div class="rs-brow">
+                <span class="rs-spark">
+                  <svg width="120" height="28" viewBox="0 0 120 28" aria-hidden="true">
+                    <path class="ar" d="M0 24 L11 22 L22 21 L33 19 L44 18 L55 16 L66 14 L77 15 L88 12 L99 9 L110 7 L120 5 L120 28 L0 28 Z" />
+                    <path class="ln" d="M0 24 L11 22 L22 21 L33 19 L44 18 L55 16 L66 14 L77 15 L88 12 L99 9 L110 7 L120 5" />
+                  </svg>
+                  <span>Headcount, last 12 months: 118 → 142 (+24)</span>
+                </span>
+                <div class="row">
+                  <span class="subtle">Older than</span>
+                  <select class="input" style="width:auto;padding:4px 8px;font-size:12px">
+                    <option selected>14 days</option><option>30 days</option><option>60 days</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <div class="card">
+              <div class="card-h">
+                <div>
+                  <h3>Stuck "In process" roster records</h3>
+                  <small class="muted">Compare all 3 sources side-by-side and resolve one person at a time through the guarded status route</small>
+                </div>
+                <span class="chip chip--warn">Fix 3 · Audited</span>
+              </div>
+              <div id="t6-stuck-rows"></div>
+            </div>
+          </div>
+
+          <!-- ========== SUB-VIEW 6C: ROSTER -> SHEET-ONLY & BLANK ROWS ========== -->
+          <div id="t6-pane-sheet" style="display:none">
+            <div class="card">
+              <div class="card-h">
+                <div>
+                  <h3>Sheet rows "In process" (no Ease OS record) & blank "New Request" rows</h3>
+                  <small class="muted">Strictly read-only — Ease OS never edits or deletes rows on Smartsheet</small>
+                </div>
+                <div class="row">
+                  <button type="button" class="btn btn--sm btn--ghost" data-sf="all" id="sf-all" style="border-color:var(--accent);color:var(--accent-text)">All (4)</button>
+                  <button type="button" class="btn btn--sm btn--ghost" data-sf="inproc">In process (2)</button>
+                  <button type="button" class="btn btn--sm btn--ghost" data-sf="blank">Blank New Request (2)</button>
+                  <button type="button" class="btn btn--sm btn--primary" id="t6-csv-btn">Download CSV</button>
+                </div>
+              </div>
+              <div style="overflow-x:auto">
+                <table class="etable">
+                  <thead>
+                    <tr><th>Sheet Row</th><th>Person on Sheet</th><th>Sheet Status</th><th>Age</th><th>What Ease OS & M365 See</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="t6-sheet-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Decisions Callout -->
+          <div class="decision-card">
+            <div><b>Two placement/access choices to confirm for Tab 6:</b></div>
+            <div><b>1. Screen location:</b> Shown here as a new <b>Clean-up</b> sub-tab under <b>Roster</b> (beside <i>Sheet sync</i> & <i>Offboarding</i>), while Fixes 1 & 2 upgrade <b>Expenses → Clean-up</b>. (Options: A = Roster → Clean-up + Expenses → Clean-up [recommended], B = all 4 inside Expenses → Clean-up, C = Fixes 3 & 4 inside HR.)</div>
+            <div><b>2. Who sees Fixes 3 & 4:</b> <b>A (Recommended): Admin + HR</b> (<span class="mono">canReviewSheetSync</span>) · <b>B:</b> Platform admins only.</div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DRAWER: SEND TO INTERVIEWS ==================== -->
+  <div class="scrim" id="drawer-t4">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="d4-h">
+      <div class="drawer__head">
+        <div>
+          <span class="chip chip--rec">Recruiting → Interviews</span>
+          <h3 id="d4-h">Send Jordan Rivera to interviews</h3>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="closeDrawers()">×</button>
+      </div>
+      <div class="drawer__body">
+        <div class="field">
+          <label for="d4-lane">Interview lane / interviewer</label>
+          <select id="d4-lane" class="input">
+            <option value="Remote LO Interview · Casey Navarro">Remote LO Interview · Casey Navarro</option>
+            <option value="Direct-to-Consumer · Maya Lin">Direct-to-Consumer · Maya Lin</option>
+            <option value="Interviews Queue · Unassigned (Sourcer schedules)">Interviews Queue · Unassigned (Sourcer schedules)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="d4-note">Note for the interviewer <span class="subtle" style="font-weight:500">(optional)</span></label>
+          <textarea id="d4-note" class="input" rows="4">Wants the direct-to-consumer remote LO seat; strong call-center background and licensed in 4 states. Asked about lead flow and comp tiers.</textarea>
+        </div>
+        <div class="guard-list">
+          <div><span class="guard-tick">✓</span><span><b>Ordinary Interviews record:</b> Appears on the Interviews board with a <i>Came from Recruiting</i> badge.</span></div>
+          <div><span class="guard-tick">✓</span><span><b>Separate emails:</b> Future interview emails send from the Interviews sender only.</span></div>
+          <div><span class="guard-tick">✓</span><span><b>Source-only credit:</b> Devon Brooks stays credited as source — never counts as a recruiting meeting set, and receives zero interview alerts.</span></div>
+        </div>
+      </div>
+      <div class="drawer__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeDrawers()">Cancel</button>
+        <button type="button" class="btn btn--primary" id="d4-go">Send to interviews</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DRAWER: OUT TODAY HOURS ==================== -->
+  <div class="scrim" id="drawer-t5">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="d5-h">
+      <div class="drawer__head">
+        <div>
+          <span class="chip chip--warn">Calendar timeOff</span>
+          <h3 id="d5-h">Mark yourself Out today</h3>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="closeDrawers()">×</button>
+      </div>
+      <div class="drawer__body">
+        <div class="opt-grid">
+          <button type="button" class="opt-card is-on" data-outmode="all">
+            <b>All day today</b>
+            <span>Stops all new bookings for Fri, Dec 19</span>
+          </button>
+          <button type="button" class="opt-card" data-outmode="until">
+            <b>Out until a time</b>
+            <span>Pause morning slots, open later today</span>
+          </button>
+        </div>
+        <div class="field" id="d5-time-wrap" style="display:none">
+          <label for="d5-until">Back at (ET)</label>
+          <select id="d5-until" class="input">
+            <option value="12">12:00 PM</option>
+            <option value="14" selected>2:00 PM</option>
+            <option value="15">3:00 PM</option>
+          </select>
+        </div>
+        <label class="row" style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);cursor:pointer">
+          <input type="checkbox" id="d5-mon" />
+          <span><b>Also block Monday, Dec 22</b> <span class="subtle">(adds Monday to timeOff too)</span></span>
+        </label>
+        <div class="guard-list">
+          <div><span class="guard-tick">✓</span><span><b>Existing bookings stay safe:</b> Your 11:00 AM interview with Samira Patel is never canceled automatically.</span></div>
+          <div><span class="guard-tick">✓</span><span><b>Instant round-robin skip:</b> Booking links & sourcers see you as out immediately.</span></div>
+        </div>
+      </div>
+      <div class="drawer__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeDrawers()">Cancel</button>
+        <button type="button" class="btn btn--primary" id="d5-save">Save Out today</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DRAWER: AUDITED STATUS CHANGE ==================== -->
+  <div class="scrim" id="drawer-t6">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="d6-h">
+      <div class="drawer__head">
+        <div>
+          <span class="chip chip--warn">Guarded & Audited</span>
+          <h3 id="d6-h">Confirm status update</h3>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="closeDrawers()">×</button>
+      </div>
+      <div class="drawer__body">
+        <p class="muted" id="d6-desc" style="margin:0"></p>
+        <div class="field">
+          <label for="d6-reason">Reason <span class="subtle" style="font-weight:500">(required — saved to audit log)</span></label>
+          <textarea id="d6-reason" class="input" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="drawer__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeDrawers()">Cancel</button>
+        <button type="button" class="btn btn--primary" id="d6-save">Confirm & audit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Theme & Navigation ----
+    let toastT = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("is-show");
+      clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-show"), 2700);
+    }
+    function closeDrawers() { document.querySelectorAll(".scrim").forEach((s) => s.classList.remove("is-open")); }
+    document.querySelectorAll(".scrim").forEach((s) => s.addEventListener("click", (e) => { if (e.target === s) closeDrawers(); }));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawers(); });
+
+    document.getElementById("theme-toggle").onclick = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      document.getElementById("theme-lbl").textContent = dark ? "Dark theme" : "Light theme";
+    };
+
+    const CRUMBS = {
+      t4: ["Recruiting", "Send to interviews (Item 4)"],
+      t5: ["Interviews", "Out today (Item 5)"],
+      t6: ["Expenses & Roster", "People not on the roster (Item 6)"],
+    };
+    document.querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.onclick = () => {
+        const k = btn.dataset.nav;
+        document.querySelectorAll(".rail-item").forEach((b) => b.classList.toggle("is-active", b.dataset.nav === k));
+        document.querySelectorAll(".mobile-tabs .seg-btn").forEach((b) => b.classList.toggle("is-on", b.dataset.nav === k));
+        document.querySelectorAll(".view-pane").forEach((p) => p.classList.toggle("is-active", p.id === `view-${k}`));
+        document.getElementById("crumb-app").textContent = CRUMBS[k][0];
+        document.getElementById("crumb-page").textContent = CRUMBS[k][1];
+      };
+    });
+
+    // ==================== TAB 4: Send to interviews ====================
+    const LEADS = {
+      jordan: { av: "JR", cls: "av--rec", name: "Jordan Rivera", stage: "Active conversation", meta: "Licensed LO · MI, OH, FL, TX · Owner: Devon Brooks", note: "Great conversation — wants a direct-to-consumer remote LO seat rather than self-gen. Asked to interview with the remote hiring team.", canSend: true, why: "" },
+      priya: { av: "PN", cls: "av--mint", name: "Priya Nair", stage: "Committed · Onboarding", meta: "Self-Gen LO · CA, AZ · Onboarding started Dec 17", note: "Already in Onboarding (step 3 of 8).", canSend: false, why: "Already in Onboarding — Send to interviews is disabled." },
+      riley: { av: "RV", cls: "av--warn", name: "Riley Vance", stage: "Declined · No contact", meta: "Asked to be removed from outreach Dec 15", note: "Requested no further contact.", canSend: false, why: "Declined / Do-not-contact leads cannot be sent to Interviews." },
+    };
+    let activeLead = "jordan", jordanSent = null;
+
+    function paintT4() {
+      const L = LEADS[activeLead];
+      const sent = activeLead === "jordan" && !!jordanSent;
+      const avEl = document.getElementById("t4-av");
+      avEl.textContent = L.av; avEl.className = `av av--lg ${L.cls}`;
+      document.getElementById("t4-name").textContent = L.name;
+      document.getElementById("t4-meta").textContent = L.meta;
+      document.getElementById("t4-last-note").textContent = L.note;
+      document.getElementById("t4-stage").textContent = sent ? "Sent to Interviews" : L.stage;
+      document.getElementById("t4-sent-callout").style.display = sent ? "" : "none";
+      if (sent) document.getElementById("t4-sent-lane").textContent = jordanSent.lane;
+
+      const sendBtn = document.getElementById("t4-btn-send");
+      sendBtn.disabled = !L.canSend || sent;
+      document.getElementById("t4-btn-send-lbl").textContent = sent ? "Sent to interviews ✓" : "Send to interviews";
+      const hint = document.getElementById("t4-refusal-hint");
+      hint.style.display = !L.canSend ? "" : "none";
+      hint.textContent = L.why;
+
+      // Queue & Flow bridge
+      document.getElementById("q-jordan-tag").textContent = jordanSent ? "In Interviews" : "Active";
+      document.getElementById("q-jordan-tag").className = jordanSent ? "chip chip--ok" : "chip chip--accent";
+      document.getElementById("t4-node-rec").classList.toggle("is-lit", !jordanSent);
+      document.getElementById("t4-node-iv").classList.toggle("is-ok", !!jordanSent);
+      document.getElementById("t4-wire-ants").classList.toggle("is-done", !!jordanSent);
+      document.getElementById("t4-wire-chip").textContent = jordanSent ? "Handed off ✓" : "One-way hand-off";
+      document.getElementById("t4-wire-chip").className = jordanSent ? "chip chip--ok" : "chip chip--accent";
+      document.getElementById("t4-node-iv-sub").textContent = jordanSent ? `Jordan Rivera · ${jordanSent.lane}` : "Waiting — ordinary interview record created on send";
+
+      // Interviews board right column
+      document.getElementById("t4-iv-chip").style.display = jordanSent ? "" : "none";
+      document.getElementById("t4-iv-placeholder").style.display = jordanSent ? "none" : "";
+      document.getElementById("t4-iv-landed").style.display = jordanSent ? "" : "none";
+      if (jordanSent) {
+        document.getElementById("t4-iv-lane-line").textContent = `${jordanSent.lane} · Source: Devon Brooks`;
+        document.getElementById("t4-iv-note-text").textContent = jordanSent.note || "(No note added)";
+      }
+    }
+    document.querySelectorAll("[data-lead]").forEach((b) => {
+      b.onclick = () => {
+        activeLead = b.dataset.lead;
+        document.querySelectorAll("[data-lead]").forEach((x) => x.classList.toggle("is-sel", x === b));
+        paintT4();
+      };
+    });
+    document.getElementById("t4-btn-send").onclick = () => document.getElementById("drawer-t4").classList.add("is-open");
+    document.getElementById("d4-go").onclick = () => {
+      jordanSent = { lane: document.getElementById("d4-lane").value, note: document.getElementById("d4-note").value.trim() };
+      closeDrawers(); paintT4(); showToast("Jordan Rivera handed to Interviews — source credit kept for Devon Brooks");
+    };
+    document.getElementById("t4-move-back").onclick = () => { jordanSent = null; paintT4(); showToast("Moved back to Recruiting cleanly"); };
+    document.getElementById("t4-reset").onclick = () => { activeLead = "jordan"; jordanSent = null; document.querySelectorAll("[data-lead]").forEach((x) => x.classList.toggle("is-sel", x.dataset.lead === "jordan")); paintT4(); showToast("Demo reset"); };
+    paintT4();
+
+    // ==================== TAB 5: Out today ====================
+    let t5 = { out: false, mode: "all", until: 14, mon: false };
+    let team = [
+      { av: "CN", name: "Casey Navarro", role: "Remote LO", self: true, out: false, text: "Available today" },
+      { av: "ML", name: "Maya Lin", role: "Direct-to-Consumer", self: false, out: true, text: "Out all day today" },
+      { av: "NO", name: "Nadia Okafor", role: "Self-Gen LO", self: false, out: false, text: "Available today" },
+    ];
+    const SLOTS_TODAY = [
+      { label: "9:30 AM", h: 9.5 },
+      { label: "11:00 AM", h: 11, booked: "Samira Patel · Teams" },
+      { label: "1:00 PM", h: 13 },
+      { label: "2:00 PM", h: 14 },
+      { label: "3:30 PM", h: 15.5 },
+    ];
+    const SLOTS_MON = ["9:30 AM", "10:30 AM", "1:30 PM", "3:00 PM", "4:00 PM"];
+
+    function paintT5() {
+      const tgl = document.getElementById("t5-toggle");
+      tgl.classList.toggle("is-out", t5.out);
+      const untilTxt = t5.until === 12 ? "12:00 PM" : t5.until === 15 ? "3:00 PM" : "2:00 PM";
+      document.getElementById("t5-sub-status").textContent = t5.out
+        ? `Remote LO Interviewer · ${t5.mode === "all" ? "Out all day today" : `Out until ${untilTxt}`}`
+        : "Remote LO Interviewer · Taking bookings today";
+      document.getElementById("t5-out-banner").style.display = t5.out ? "" : "none";
+      document.getElementById("t5-banner-h").textContent = t5.mode === "all"
+        ? `You're marked Out all day today${t5.mon ? " (+ Mon, Dec 22)" : ""}`
+        : `You're marked Out until ${untilTxt} today`;
+
+      const badge = document.getElementById("t5-cal-badge");
+      badge.className = t5.out ? "chip chip--warn" : "chip chip--ok";
+      badge.textContent = t5.out ? (t5.mode === "all" ? "Paused today" : `Paused until ${untilTxt}`) : "Accepting bookings";
+
+      document.getElementById("t5-slots-today").innerHTML = SLOTS_TODAY.map((s) => {
+        if (s.booked) return `<div class="slot-pill is-booked"><span>${s.label} · ${s.booked}</span><span class="chip chip--accent">Protected</span></div>`;
+        const paused = t5.out && (t5.mode === "all" || s.h < t5.until);
+        return `<div class="slot-pill${paused ? " is-paused" : ""}"><span>${s.label}</span><span class="subtle" style="font-size:11px">${paused ? "Blocked" : "Open"}</span></div>`;
+      }).join("");
+
+      document.getElementById("t5-mon-tag").textContent = t5.out && t5.mon ? "Also blocked" : "Open";
+      document.getElementById("t5-slots-mon").innerHTML = SLOTS_MON.map((lbl) => {
+        const paused = t5.out && t5.mon;
+        return `<div class="slot-pill${paused ? " is-paused" : ""}"><span>${lbl}</span><span class="subtle" style="font-size:11px">${paused ? "Blocked" : "Open"}</span></div>`;
+      }).join("");
+
+      team[0].out = t5.out;
+      team[0].text = t5.out ? (t5.mode === "all" ? "Out all day today" : `Out until ${untilTxt}`) : "Available today";
+      const outN = team.filter((m) => m.out).length;
+      document.getElementById("t5-out-count").textContent = outN ? `${outN} out today` : "All available";
+      document.getElementById("t5-out-count").className = outN ? "chip chip--warn" : "chip chip--ok";
+
+      const nextIdx = team.findIndex((m) => !m.out);
+      document.getElementById("t5-rr-track").innerHTML = team.map((m, i) => `
+        <span class="rr-pill${m.out ? " is-skip" : i === nextIdx ? " is-next" : ""}">
+          ${m.name.split(" ")[0]}${m.out ? " (skipped)" : i === nextIdx ? " · next up" : ""}
+        </span>`).join('<span class="subtle">→</span>');
+
+      document.getElementById("t5-team-rows").innerHTML = team.map((m, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-top:1px solid var(--border)">
+          <div class="row" style="gap:10px">
+            <span class="av ${m.out ? "av--warn" : "av--mint"}">${m.av}</span>
+            <div>
+              <b style="display:block;font-size:13.5px">${m.name}</b>
+              <small class="muted">${m.role} · ${m.out ? "Skipped on links & pool today" : "Taking bookings"}</small>
+            </div>
+          </div>
+          <div class="row">
+            <span class="chip ${m.out ? "chip--warn" : "chip--ok"}">${m.text}</span>
+            ${m.self ? "" : `<button type="button" class="btn btn--sm btn--ghost" onclick="flipTeammate(${idx})">${m.out ? "Clear" : "Mark out"}</button>`}
+          </div>
+        </div>`).join("");
+    }
+    function flipTeammate(idx) {
+      team[idx].out = !team[idx].out;
+      team[idx].text = team[idx].out ? "Out today (admin)" : "Available today";
+      paintT5(); showToast(`${team[idx].name}: ${team[idx].text}`);
+    }
+    document.querySelectorAll("#t5-toggle button").forEach((b) => {
+      b.onclick = () => {
+        if (b.dataset.v === "out") { t5.out = true; t5.mode = "all"; paintT5(); showToast("Marked Out today — calendar timeOff updated"); }
+        else { t5.out = false; paintT5(); showToast("You're back — today's booking slots are open again"); }
+      };
+    });
+    document.getElementById("t5-hours-btn").onclick = () => document.getElementById("drawer-t5").classList.add("is-open");
+    document.getElementById("t5-banner-edit").onclick = () => document.getElementById("drawer-t5").classList.add("is-open");
+    document.getElementById("t5-banner-back").onclick = () => { t5.out = false; paintT5(); showToast("You're back — today's booking slots are open again"); };
+    document.querySelectorAll("[data-outmode]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("[data-outmode]").forEach((x) => x.classList.toggle("is-on", x === b));
+        document.getElementById("d5-time-wrap").style.display = b.dataset.outmode === "until" ? "" : "none";
+      };
+    });
+    document.getElementById("d5-save").onclick = () => {
+      const mode = document.querySelector("[data-outmode].is-on")?.dataset.outmode || "all";
+      t5 = { out: true, mode, until: Number(document.getElementById("d5-until").value || 14), mon: document.getElementById("d5-mon").checked };
+      closeDrawers(); paintT5(); showToast("Saved to your calendar timeOff");
+    };
+    paintT5();
+
+    // ==================== TAB 6: People Not on the Roster ====================
+    document.querySelectorAll("[data-t6]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-t6]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        ["expenses", "inproc", "sheet"].forEach((k) => {
+          document.getElementById(`t6-pane-${k}`).style.display = k === btn.dataset.t6 ? "" : "none";
+        });
+      };
+    });
+    document.querySelectorAll("[data-expstep]").forEach((btn) => {
+      btn.onclick = () => {
+        const n = btn.dataset.expstep;
+        document.querySelectorAll("[data-expstep]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        document.getElementById("exp-card-1").style.display = n === "1" ? "" : "none";
+        document.getElementById("exp-card-3").style.display = n === "3" ? "" : "none";
+      };
+    });
+
+    const step1Data = [
+      { id: "m1", mName: "Alex Mercer", mEmail: "amercer@partner-dba.test", mSub: "Alias: alex.mercer@ease-demo.test", why: "DBA / mailbox alias match", chip: "chip--ok", rName: "Alex Mercer", rSub: "Active on Ease OS roster · Loan Officer", linked: false },
+      { id: "m2", mName: "Mo Alvarez", mEmail: "malvarez@ease-demo.test", mSub: "Business Standard · Signed in today", why: "Nickname match (Mo ↔ Monique)", chip: "chip--accent", rName: "Monique Alvarez", rSub: "Active on Ease OS roster · Processor", linked: false },
+    ];
+    const step3Data = [
+      { id: "n1", name: "Priya Nair", email: "pnair@ease-demo.test", lic: "Business Standard", seen: "Signed in yesterday", sheetChip: "chip--ok", sheetTxt: "On roster sheet · Active", action: "Add to Ease OS roster", kind: "add", done: "" },
+      { id: "n2", name: "Toby Alvarez", email: "talvarez@ease-demo.test", lic: "Business Basic", seen: "Signed in 3 days ago", sheetChip: "chip--accent", sheetTxt: "On roster sheet · In process", action: "Add to Ease OS roster", kind: "add", done: "" },
+      { id: "n3", name: "Morgan Ellis", email: "mellis@ease-demo.test", lic: "Business Standard ($13/mo)", seen: "No sign-in 64 days", sheetChip: "chip--bad", sheetTxt: "On roster sheet · Left Ease", action: "Move to Left Ease (Step 5)", kind: "left", done: "" },
+    ];
+    let tiedBase = 142, s5Count = 6, saveAmt = 212;
+
+    function paintExp() {
+      const s1Open = step1Data.filter((x) => !x.linked).length;
+      const s3Open = step3Data.filter((x) => !x.done).length;
+      const tied = tiedBase + (2 - s1Open) + step3Data.filter((x) => x.done === "Added").length;
+      const pct = Math.round((tied / 167) * 100);
+      const C = 2 * Math.PI * 38;
+      document.getElementById("t6-ring").setAttribute("stroke-dashoffset", (C * (1 - pct / 100)).toFixed(1));
+      document.getElementById("t6-ring-pct").textContent = `${pct}%`;
+      document.getElementById("t6-tied-n").textContent = String(tied);
+      document.getElementById("s1-cnt").textContent = s1Open ? String(s1Open) : "done";
+      document.getElementById("s1-cnt").className = s1Open ? "chip chip--warn" : "chip chip--ok";
+      document.getElementById("s3-cnt").textContent = s3Open ? String(s3Open) : "done";
+      document.getElementById("s3-cnt").className = s3Open ? "chip chip--warn" : "chip chip--ok";
+      document.getElementById("s5-cnt").textContent = String(s5Count);
+      document.getElementById("t6-exp-cnt").textContent = String(s1Open + s3Open);
+      document.getElementById("t6-save-amt").textContent = `$${saveAmt}`;
+
+      document.getElementById("t6-step1-rows").innerHTML = step1Data.map((r) => `
+        <div class="pair-row${r.linked ? " flash-ok" : ""}">
+          <div><small class="subtle" style="text-transform:uppercase;font-size:10.5px;font-weight:700">Microsoft 365</small><b style="display:block">${r.mName}</b><div class="mono muted">${r.mEmail}</div><div class="subtle" style="font-size:11.5px">${r.mSub}</div></div>
+          <div class="pair-mid"><span class="chip ${r.chip}">${r.why}</span><span class="subtle" style="font-size:11px">────────▶</span></div>
+          <div><small class="subtle" style="text-transform:uppercase;font-size:10.5px;font-weight:700">Ease OS Roster</small><b style="display:block">${r.rName}</b><div class="subtle" style="font-size:12px">${r.rSub}</div></div>
+          <div>${r.linked ? `<span class="chip chip--ok">Linked ✓</span>` : `<button type="button" class="btn btn--sm btn--primary" onclick="linkStep1('${r.id}')">Link person</button>`}</div>
+        </div>`).join("") + `
+        <div style="padding:11px 18px;border-top:1px solid var(--border);background:var(--bg-subtle);font-size:12px;color:var(--fg-muted)">
+          <b>Shared mailbox protection:</b> Team addresses like <span class="mono">underwriting-team@ease-demo.test</span> stay in Step 2 and are never matched to a person by name.
+        </div>`;
+
+      document.getElementById("t6-step3-rows").innerHTML = step3Data.map((r) => `
+        <div class="pair-row${r.done ? " flash-ok" : ""}" style="grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) auto">
+          <div>
+            <div class="row" style="gap:7px"><b>${r.name}</b><span class="chip ${r.sheetChip}">${r.sheetTxt}</span></div>
+            <div class="muted" style="font-size:12px;margin-top:2px"><span class="mono">${r.email}</span> · ${r.lic} · ${r.seen}</div>
+          </div>
+          <div class="subtle" style="font-size:12px">${r.kind === "left" ? "Detected on 2026 Team Roster as Left Ease" : "Active/onboarding on 2026 Team Roster, missing in Ease OS"}</div>
+          <div>${r.done ? `<span class="chip chip--ok">${r.done} ✓</span>` : `<button type="button" class="btn btn--sm ${r.kind === "left" ? "btn--warn" : "btn--primary"}" onclick="actStep3('${r.id}')">${r.action}</button>`}</div>
+        </div>`).join("");
+    }
+    function linkStep1(id) { const r = step1Data.find((x) => x.id === id); if (r) { r.linked = true; paintExp(); showToast(`Linked ${r.mName} → ${r.rName}`); } }
+    function actStep3(id) {
+      const r = step3Data.find((x) => x.id === id); if (!r) return;
+      if (r.kind === "left") { r.done = "Moved to Step 5"; s5Count++; saveAmt += 13; showToast(`Moved ${r.name} to Step 5 (Left Ease, still licensed)`); }
+      else { r.done = "Added"; showToast(`Added ${r.name} to Ease OS roster & linked Microsoft account`); }
+      paintExp();
+    }
+    paintExp();
+
+    // Stuck In-process (Fix 3)
+    const stuckData = [
+      { id: "st1", name: "Elena Rostova", age: "127 days", sheet: "Active · Processor", m365: "Signed in yesterday · Business Standard", suggest: "Set Active", reason: "Active on 2026 Team Roster sheet and signing into Microsoft 365 daily", done: "" },
+      { id: "st2", name: "Derek Holloway", age: "127 days", sheet: "Left Ease · Sep 30", m365: "No sign-in 80 days · Unlicensed", suggest: "Mark Inactive", reason: "Marked Left Ease on roster sheet with no onboarding case", done: "" },
+      { id: "st3", name: "Sonia Park", age: "31 days", sheet: "In process", m365: "Account created · Never signed in", suggest: "Open onboarding", reason: "Never finished onboarding; opening onboarding case", done: "" },
+    ];
+    let activeStuck = null, activeCount = 142;
+    function paintStuck() {
+      const open = stuckData.filter((x) => !x.done).length;
+      document.getElementById("t6-ip-cnt").textContent = String(open);
+      document.getElementById("rs-look-n").textContent = String(open);
+      document.getElementById("rs-stuck-n").textContent = String(open);
+      document.getElementById("rs-active-n").textContent = String(activeCount);
+      document.getElementById("t6-stuck-rows").innerHTML = stuckData.map((r) => `
+        <div class="stuck-card${r.done ? " flash-ok" : ""}">
+          <div class="row between">
+            <div class="row" style="gap:8px">
+              <b style="font-size:14px">${r.name}</b>
+              ${r.done ? `<span class="chip chip--ok">${r.done} ✓</span>` : `<span class="chip chip--warn">Stuck In process · ${r.age}</span>`}
+            </div>
+            <div class="row">
+              ${r.done ? "" : `
+                <button type="button" class="btn btn--sm ${r.suggest === "Set Active" ? "btn--primary" : "btn--ghost"}" onclick="openStuck('${r.id}','Set Active')">Set Active</button>
+                <button type="button" class="btn btn--sm ${r.suggest === "Mark Inactive" ? "btn--warn" : "btn--ghost"}" onclick="openStuck('${r.id}','Mark Inactive')">Mark Inactive</button>
+                <button type="button" class="btn btn--sm btn--ghost" onclick="openStuck('${r.id}','Open onboarding')">Open onboarding</button>
+              `}
+            </div>
+          </div>
+          <div class="tri-grid">
+            <div class="tri-cell"><small>Ease OS Roster</small>In process · No onboarding record</div>
+            <div class="tri-cell"><small>Smartsheet Roster</small>${r.sheet}</div>
+            <div class="tri-cell"><small>Microsoft 365</small>${r.m365}</div>
+          </div>
+        </div>`).join("");
+    }
+    function openStuck(id, act) {
+      const r = stuckData.find((x) => x.id === id); if (!r) return;
+      activeStuck = { r, act };
+      document.getElementById("d6-h").textContent = `${act} · ${r.name}`;
+      document.getElementById("d6-desc").textContent = `Uses the existing guarded roster route for ${r.name}. Every status change requires a reason and is written to the audit log.`;
+      document.getElementById("d6-reason").value = r.reason;
+      document.getElementById("drawer-t6").classList.add("is-open");
+    }
+    document.getElementById("d6-save").onclick = () => {
+      if (!activeStuck) return;
+      if (!document.getElementById("d6-reason").value.trim()) { showToast("Enter a reason first"); return; }
+      activeStuck.r.done = activeStuck.act;
+      if (activeStuck.act === "Set Active") activeCount++;
+      closeDrawers(); paintStuck(); showToast(`Audited: ${activeStuck.r.name} → ${activeStuck.act}`);
+    };
+    paintStuck();
+
+    // Sheet-only rows (Fix 4)
+    const sheetData = [
+      { kind: "inproc", row: 412, name: "Kieran Walsh", status: "In process", age: "52 days", see: "No Ease OS onboarding record · M365: never signed in" },
+      { kind: "inproc", row: 438, name: "Camila Ortiz", status: "In process", age: "28 days", see: "No Ease OS onboarding record · M365: signing in daily" },
+      { kind: "blank", row: 519, name: "(Blank row)", status: "New Request", age: "19 days", see: "No name, email, or phone on sheet" },
+      { kind: "blank", row: 524, name: "(Blank row)", status: "New Request", age: "11 days", see: "No name, email, or phone on sheet" },
+    ];
+    let sf = "all";
+    function paintSheet() {
+      const rows = sf === "all" ? sheetData : sheetData.filter((r) => r.kind === sf);
+      document.getElementById("t6-sheet-tbody").innerHTML = rows.map((r) => `
+        <tr>
+          <td class="mono muted">Row ${r.row}</td>
+          <td><b>${r.name}</b></td>
+          <td><span class="chip ${r.kind === "blank" ? "chip--bad" : "chip--warn"}">${r.status}</span></td>
+          <td class="num muted">${r.age}</td>
+          <td class="muted">${r.see}</td>
+          <td><span class="chip">Fix in Smartsheet</span></td>
+        </tr>`).join("");
+    }
+    document.querySelectorAll("[data-sf]").forEach((b) => {
+      b.onclick = () => {
+        sf = b.dataset.sf;
+        document.querySelectorAll("[data-sf]").forEach((x) => {
+          x.style.borderColor = x === b ? "var(--accent)" : "";
+          x.style.color = x === b ? "var(--accent-text)" : "";
+        });
+        paintSheet();
+      };
+    });
+    document.getElementById("t6-csv-btn").onclick = () => {
+      const csv = "Row,Name,Sheet Status,Age,Notes\n" + sheetData.map((r) => `${r.row},"${r.name}","${r.status}","${r.age}","${r.see}"`).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "roster-sheet-cleanup-demo.csv"; a.click();
+      showToast("Downloaded roster-sheet-cleanup-demo.csv");
+    };
+    paintSheet();
+  </script>
+</body>
+</html>
