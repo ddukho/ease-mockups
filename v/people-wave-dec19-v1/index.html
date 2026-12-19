@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Ease OS — People Wave Mock-up (Items 4–6)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8f9fc;
+      --border: #dfe4ee;
+      --border-strong: #c8d0df;
+      --fg: #141824;
+      --fg-muted: #5a6478;
+      --brand: #2f3c89;
+      --brand-hover: #253070;
+      --brand-soft: #eef0fa;
+      --mint: #1f7a54;
+      --mint-bg: #eaf7f0;
+      --mint-border: #b6e3cc;
+      --warn: #9a5b00;
+      --warn-bg: #fff6e5;
+      --warn-border: #f3d08a;
+      --danger: #b42318;
+      --danger-bg: #fef0ef;
+      --danger-border: #f7c5c0;
+      --rec: #c2410c;
+      --rec-bg: #fff1eb;
+      --shadow-sm: 0 1px 2px rgba(20, 24, 36, .05);
+      --shadow-md: 0 10px 30px rgba(20, 24, 36, .10);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #10131c;
+      --surface: #171b27;
+      --surface-2: #1e2434;
+      --border: #2a3145;
+      --border-strong: #3b445e;
+      --fg: #eef1f8;
+      --fg-muted: #9aa4bc;
+      --brand: #6c7ef2;
+      --brand-hover: #7f8ff7;
+      --brand-soft: rgba(108, 126, 242, .16);
+      --mint: #6dd3a3;
+      --mint-bg: rgba(31, 122, 84, .22);
+      --mint-border: rgba(109, 211, 163, .35);
+      --warn: #f6c46d;
+      --warn-bg: rgba(154, 91, 0, .24);
+      --warn-border: rgba(246, 196, 109, .35);
+      --danger: #ff9ba3;
+      --danger-bg: rgba(180, 35, 24, .22);
+      --danger-border: rgba(255, 155, 163, .35);
+      --rec: #fb923c;
+      --rec-bg: rgba(194, 65, 12, .22);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, .45);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); font-size: 14px; line-height: 1.48; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    /* Top Shell Bar */
+    .shell-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: #1d2557; color: #fff;
+      border-bottom: 3px solid #96d7a8;
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .shell-bar__left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .shell-logo { font-weight: 800; letter-spacing: .04em; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+    .shell-logo__mark { width: 26px; height: 26px; border-radius: 7px; background: #96d7a8; color: #14183c; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
+    .fake-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(150, 215, 168, .18); border: 1px solid rgba(150, 215, 168, .55);
+      color: #d7f7e0; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .shell-bar__right { display: flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25);
+      color: #fff; padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, .2); }
+
+    /* Primary 3-Screen Tab Bar */
+    .main-tabs-wrap {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0 16px; overflow-x: auto;
+    }
+    .main-tabs { max-width: 1120px; margin: 0 auto; display: flex; gap: 4px; }
+    .main-tab {
+      border: 0; background: transparent; color: var(--fg-muted);
+      padding: 13px 16px; font-size: 13.5px; font-weight: 600; white-space: nowrap;
+      border-bottom: 2.5px solid transparent; display: inline-flex; align-items: center; gap: 8px;
+      transition: color .15s, border-color .15s;
+    }
+    .main-tab:hover { color: var(--fg); }
+    .main-tab.is-active { color: var(--brand); border-bottom-color: var(--brand); }
+    .tab-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--fg-muted);
+    }
+    .main-tab.is-active .tab-num { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+    /* Main Container */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+    .tab-pane { display: none; }
+    .tab-pane.is-active { display: block; }
+
+    /* Shared Portal Primitives */
+    .intro-strip {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 16px; padding: 14px 16px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .intro-strip h1 { margin: 0 0 3px; font-size: 18px; line-height: 1.25; }
+    .intro-strip p { margin: 0; font-size: 13px; color: var(--fg-muted); max-width: 720px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .panel + .panel { margin-top: 14px; }
+    .panel-head {
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .panel-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .panel-body { padding: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg);
+      min-height: 36px; transition: background .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn--sm { padding: 5px 11px; font-size: 12.5px; min-height: 31px; border-radius: 8px; }
+    .btn--primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn--primary:hover { background: var(--brand-hover); }
+    .btn--ghost { background: transparent; border-color: var(--border); }
+    .btn--warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .btn--mint { background: var(--mint-bg); border-color: var(--mint-border); color: var(--mint); }
+    .btn--danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .btn:disabled { opacity: .48; cursor: not-allowed; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--fg-muted);
+      white-space: nowrap;
+    }
+    .chip--ok { background: var(--mint-bg); border-color: var(--mint-border); color: var(--mint); }
+    .chip--warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .chip--bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .chip--brand { background: var(--brand-soft); border-color: transparent; color: var(--brand); }
+    .chip--rec { background: var(--rec-bg); border-color: transparent; color: var(--rec); }
+
+    .banner {
+      padding: 11px 14px; border-radius: 10px; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .banner--warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .banner--ok { background: var(--mint-bg); border-color: var(--mint-border); color: var(--mint); }
+    .banner--info { background: var(--brand-soft); border-color: transparent; color: var(--brand); }
+
+    .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sub-tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg-muted);
+      padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .sub-tab.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .sub-tab__n {
+      padding: 1px 6px; border-radius: 999px; font-size: 11px;
+      background: rgba(0, 0, 0, .08); color: inherit;
+    }
+    .sub-tab.is-on .sub-tab__n { background: rgba(255, 255, 255, .22); color: #fff; }
+
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 600; }
+    .input, select.input, textarea.input {
+      width: 100%; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--fg);
+      font-size: 13.5px; outline: none;
+    }
+    .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .muted { color: var(--fg-muted); }
+    .xs { font-size: 12px; }
+    .mono { font-family: var(--mono); font-size: 12.5px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .space-y > * + * { margin-top: 12px; }
+
+    /* Guardrails checklist */
+    .guards {
+      padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; gap: 6px; font-size: 12.5px;
+    }
+    .guards div { display: flex; align-items: flex-start; gap: 8px; }
+    .g-ok { color: var(--mint); font-weight: 800; flex: none; }
+
+    /* Lead / Interview Cards */
+    .lead-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .lead-name { font-size: 17px; font-weight: 700; margin: 0; }
+    .lead-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .timeline { display: grid; gap: 8px; margin-top: 12px; }
+    .tl-item {
+      padding: 9px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12.5px; display: flex; justify-content: space-between; gap: 10px;
+    }
+
+    /* Interviews Top Bar & Out Today */
+    .iv-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+    .out-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--fg);
+    }
+    .out-pill.is-out {
+      background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--mint); display: inline-block; }
+    .out-pill.is-out .dot { background: #d97706; }
+
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 7px; }
+    .slot {
+      padding: 7px 8px; border-radius: 8px; text-align: center; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface);
+    }
+    .slot.is-blocked { opacity: .42; text-decoration: line-through; background: var(--surface-2); border-style: dashed; }
+    .slot.is-booked { background: var(--brand-soft); border-color: transparent; color: var(--brand); }
+
+    /* Table / List Rows */
+    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .item-row {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .item-row__main { min-width: 220px; flex: 1; }
+    .item-row__title { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .item-row__sub { font-size: 12px; color: var(--fg-muted); margin-top: 2px; }
+    .item-row__acts { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sources-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    }
+    @media (max-width: 700px) { .sources-grid { grid-template-columns: 1fr; } }
+    .src-box {
+      padding: 7px 9px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .src-box b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-muted); margin-bottom: 2px; }
+
+    /* Modal */
+    .scrim {
+      position: fixed; inset: 0; z-index: 80; background: rgba(15, 18, 28, .55);
+      display: none; place-items: center; padding: 16px;
+    }
+    .scrim.is-open { display: grid; }
+    .modal {
+      width: min(500px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal__head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal__head h3 { margin: 0; font-size: 16px; }
+    .modal__body { padding: 16px; }
+    .modal__foot {
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 120; background: #141824; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); display: none;
+    }
+    .toast.is-show { display: block; }
+    .decision-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      border: 1px dashed var(--brand); background: var(--brand-soft); font-size: 12.5px;
+    }
+    .decision-box strong { color: var(--brand); }
+    .exp-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+    @media (max-width: 820px) { .exp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .exp-step {
+      padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+      text-align: left; font-size: 12px;
+    }
+    .exp-step.is-on { border-color: var(--brand); background: var(--brand-soft); }
+    .exp-step b { display: block; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="shell-bar">
+    <div class="shell-bar__left">
+      <span class="shell-logo"><span class="shell-logo__mark">E</span> EASE OS · People Wave</span>
+      <span class="fake-badge">Made-up data · Interactive mock-up</span>
+    </div>
+    <div class="shell-bar__right">
+      <button type="button" class="theme-btn" id="toggle-theme">Dark mode</button>
+    </div>
+  </header>
+
+  <!-- Combined 3-Tab Strip -->
+  <nav class="main-tabs-wrap" aria-label="Mock-up screens">
+    <div class="main-tabs">
+      <button type="button" class="main-tab is-active" data-tab="t4"><span class="tab-num">4</span> Send to interviews</button>
+      <button type="button" class="main-tab" data-tab="t5"><span class="tab-num">5</span> Out today (Interviewers)</button>
+      <button type="button" class="main-tab" data-tab="t6"><span class="tab-num">6</span> People not on the roster</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: SEND TO INTERVIEWS (FB-0129)                                       -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane is-active" id="tab-t4">
+      <div class="intro-strip">
+        <div>
+          <h1>4. Send to interviews (one-way hand-off from Recruiting)</h1>
+          <p>An intentional third button on a Recruiting lead beside <b>Pass to…</b> and <b>Start onboarding</b>. Recruiting meetings stay in Recruiting; once sent, the candidate becomes an ordinary Interviews record with interview emails only, no sourcer alerts to the recruiter, and source-only credit.</p>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" id="t4-reset">Reset demo</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Recruiting Lead Card -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row">
+              <span class="chip chip--rec">Recruiting</span>
+              <h2>Lead detail card</h2>
+            </div>
+            <span class="chip" id="t4-stage-chip">Stage: Active conversation</span>
+          </div>
+          <div class="panel-body">
+            <div class="lead-head">
+              <div>
+                <h3 class="lead-name">Jordan Rivera</h3>
+                <div class="xs muted">Licensed LO · 4 states (MI, OH, FL, TX) · Owner: <b>Devon Brooks</b> (Recruiter)</div>
+              </div>
+              <span class="chip chip--brand" id="t4-credit-chip">Source: Devon Brooks</span>
+            </div>
+
+            <div id="t4-sent-banner" class="banner banner--ok" style="margin-top:12px;display:none">
+              <div>
+                <b>Sent to Interviews</b> · <span id="t4-sent-detail"></span>
+                <div class="xs" style="margin-top:2px;opacity:.9">Source credit kept for Devon Brooks (not counted as a recruiting meeting set). You will not receive interview emails or alerts.</div>
+              </div>
+              <span class="chip chip--ok">In Interviews lane</span>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="lead-actions" id="t4-action-bar">
+              <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Pass to… keeps recruiting meetings in Recruiting')">Pass to…</button>
+              <button type="button" class="btn btn--sm btn--primary" id="t4-open-send">Send to interviews…</button>
+              <button type="button" class="btn btn--sm btn--mint" onclick="showToast('Start onboarding skips Interviews for sold hires')">Start onboarding</button>
+            </div>
+            <p class="xs muted" style="margin:8px 0 0">Disabled automatically for Declined / Do-not-contact leads, referral sources, or leads already in Interviews / Onboarding.</p>
+
+            <div class="timeline">
+              <div class="tl-item"><span><b>Recruiting call logged</b> — "Wants direct-to-consumer remote LO seat; wants to interview with remote hiring team."</span><span class="muted">Today, 1:15 PM</span></div>
+              <div class="tl-item"><span><b>Lead imported</b> — Outbound list (Self-Gen)</span><span class="muted">Dec 16</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: What Lands on the Interviews Board -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row">
+              <span class="chip chip--brand">Interviews</span>
+              <h2>How it lands on the Interviews board</h2>
+            </div>
+            <span class="chip chip--brand" id="t4-iv-badge" style="display:none">1 came from Recruiting</span>
+          </div>
+          <div class="panel-body">
+            <div id="t4-iv-empty" class="banner">
+              <div>Click <b>Send to interviews…</b> on the left to see the exact record created in the Interviews lane (with all three SCRUM-590 lane-separation guardrails).</div>
+            </div>
+            <div id="t4-iv-card" style="display:none" class="space-y">
+              <div class="item-row" style="align-items:flex-start">
+                <div class="item-row__main">
+                  <div class="item-row__title">
+                    <span>Jordan Rivera</span>
+                    <span class="chip chip--rec">Came from Recruiting</span>
+                    <span class="chip chip--brand" id="t4-iv-lane"></span>
+                  </div>
+                  <div class="item-row__sub" id="t4-iv-who"></div>
+                  <div class="src-box" style="margin-top:8px">
+                    <b>Recruiter's handoff note</b>
+                    <span id="t4-iv-note"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="row" style="justify-content:space-between">
+                <div class="row">
+                  <button type="button" class="btn btn--sm btn--primary" onclick="showToast('Sends standard Interviews booking link — interview sender only')">Send interview link</button>
+                  <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Books directly on the interviewer’s calendar')">Book interview</button>
+                </div>
+                <button type="button" class="btn btn--sm btn--warn" id="t4-move-back">Move back to Recruiting</button>
+              </div>
+              <div class="guards">
+                <div><span class="g-ok">✓</span><span><b>Separate meetings:</b> Recruiting calls stay in Recruiting; future interviews live strictly in Interviews.</span></div>
+                <div><span class="g-ok">✓</span><span><b>Right sender:</b> Candidate emails come from the Interviews sender — never Recruiting's meeting copy.</span></div>
+                <div><span class="g-ok">✓</span><span><b>No noisy alerts:</b> Devon Brooks keeps source credit only and gets zero sourcer/interview alerts.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: OUT TODAY FOR INTERVIEWERS                                         -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane" id="tab-t5">
+      <div class="intro-strip">
+        <div>
+          <h1>5. "Out today" for interviewers</h1>
+          <p>One-click button right on the Interviews top bar beside <b>My interview settings</b>. Immediately blocks new bookings for today (using the existing calendar <span class="mono">timeOff</span> block so every booking link and round-robin pool skips them), while leaving interviews already on the calendar untouched. Sourcers and admins see who's out at a glance.</p>
+        </div>
+      </div>
+
+      <!-- Simulated Interviews Top Bar -->
+      <div class="iv-topbar">
+        <div class="row">
+          <strong style="font-size:15px">Interviews</strong>
+          <span class="chip">Signed in as: <b>Casey Navarro</b> (Interviewer)</span>
+        </div>
+        <div class="row">
+          <button type="button" class="out-pill" id="t5-out-pill">
+            <span class="dot"></span>
+            <span id="t5-out-pill-txt">Available today · Mark out</span>
+          </button>
+          <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Opens full My interview settings modal')">My interview settings</button>
+          <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Opens My questions')">My questions</button>
+        </div>
+      </div>
+
+      <!-- Active Banner (when Out today is ON) -->
+      <div id="t5-banner" class="banner banner--warn" style="margin-bottom:14px;display:none">
+        <div>
+          <b id="t5-banner-title">You're marked Out today</b>
+          <div class="xs" style="margin-top:2px" id="t5-banner-sub">No new interviews can be booked on your calendar today. Interviews already booked stay as scheduled.</div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn--sm" id="t5-change-btn">Change hours</button>
+          <button type="button" class="btn btn--sm btn--primary" id="t5-back-btn">I'm back</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Live Booking Page Effect + Existing Interviews -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Live effect on Casey's booking page</h2>
+            <span class="chip chip--ok" id="t5-link-status">Taking bookings today</span>
+          </div>
+          <div class="panel-body space-y">
+            <div>
+              <div class="xs muted" style="margin-bottom:6px"><b>Today (Fri, Dec 19 · ET)</b> — open slots offered on booking links & round-robin:</div>
+              <div class="slot-grid" id="t5-today-slots"></div>
+            </div>
+            <div>
+              <div class="xs muted" style="margin-bottom:6px"><b>Already booked today</b> — never canceled automatically:</div>
+              <div class="item-row" style="padding:9px 11px">
+                <div><b>11:00 AM · Samira Patel</b> <span class="xs muted">Remote LO · Teams video</span></div>
+                <span class="chip chip--brand">Stays on calendar</span>
+              </div>
+            </div>
+            <div>
+              <div class="xs muted" style="margin-bottom:6px"><b>Next business day (Mon, Dec 22)</b> — untouched unless "Also tomorrow" is ticked:</div>
+              <div class="slot-grid" id="t5-next-slots">
+                <div class="slot">9:30 AM</div><div class="slot">10:30 AM</div><div class="slot">1:30 PM</div><div class="slot">3:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: What Sourcers & Admins See -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Team availability strip (Sourcers & Admins)</h2>
+            <span class="chip">Who's out today</span>
+          </div>
+          <div class="panel-body space-y">
+            <p class="xs muted" style="margin:0">Shown at the top of the Interviews board and in the interviewer picker when sending a booking link. Round-robin skips anyone marked Out today. An admin can also toggle a teammate if they called in sick.</p>
+            <ul class="list" id="t5-team-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 6: PEOPLE NOT ON THE ROSTER & ROSTER CLEAN-UP                         -->
+    <!-- ========================================================================= -->
+    <section class="tab-pane" id="tab-t6">
+      <div class="intro-strip">
+        <div>
+          <h1>6. People not on the roster & roster clean-up</h1>
+          <p>Reconciles the three lists that disagree today: <b>Ease OS roster</b>, <b>Smartsheet "2026 Team Roster"</b> (read-only GET), and <b>Microsoft 365</b>. Click each view below to try the flows.</p>
+        </div>
+        <div class="sub-tabs" id="t6-subtabs">
+          <button type="button" class="sub-tab is-on" data-t6="cleanup">A. Expenses → Clean-up (Email + Sheet) <span class="sub-tab__n">3</span></button>
+          <button type="button" class="sub-tab" data-t6="inproc">B. Roster → Stuck "In process" <span class="sub-tab__n" id="t6-inproc-n">3</span></button>
+          <button type="button" class="sub-tab" data-t6="sheet">C. Roster → Sheet-only & blank rows <span class="sub-tab__n">4</span></button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: Expenses -> Clean-up (Fixes 1 & 2) -->
+      <div id="t6-view-cleanup" class="space-y">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row">
+              <span class="chip chip--brand">Expenses → Clean-up</span>
+              <h2>Fixes 1 & 2: Email/alias match first + Smartsheet roster lookup</h2>
+            </div>
+            <span class="chip chip--ok">Smartsheet reads: GET only</span>
+          </div>
+          <div class="panel-body">
+            <div class="exp-steps">
+              <button type="button" class="exp-step" id="t6-step1-btn"><b>1. Likely same</b><span class="xs muted">Email/alias + nicknames</span></button>
+              <button type="button" class="exp-step" disabled><b>2. Shared</b><span class="xs muted">Never person-matched</span></button>
+              <button type="button" class="exp-step is-on" id="t6-step3-btn"><b>3. Nobody on roster</b><span class="xs muted">Now checks Sheet!</span></button>
+              <button type="button" class="exp-step" disabled><b>4. Last name</b><span class="xs muted">One at a time</span></button>
+              <button type="button" class="exp-step" disabled><b>5. Left Ease</b><span class="xs muted">Remove licence / IT</span></button>
+            </div>
+
+            <!-- Step 1 Preview -->
+            <div id="t6-step1" style="display:none" class="space-y">
+              <div class="banner banner--info">
+                <div><b>Fix 1 (Automatic before name-guessing):</b> Matches active Ease OS roster records by primary email or Microsoft mailbox alias / DBA domain (case-insensitive), then nickname-aware matching. Shared / team mailboxes (e.g. <span class="mono">underwriting-team@</span>) are never matched to a person by name.</div>
+              </div>
+              <ul class="list">
+                <li class="item-row">
+                  <div class="item-row__main">
+                    <div class="item-row__title"><span>Alex Mercer</span> <span class="chip chip--ok">Matched by DBA alias</span></div>
+                    <div class="item-row__sub"><span class="mono">amercer@partner-dba.test</span> → alias <span class="mono">alex.mercer@ease-demo.test</span> matches roster record <b>Alex Mercer</b> (Active)</div>
+                  </div>
+                  <div class="item-row__acts"><button type="button" class="btn btn--sm btn--primary" onclick="this.textContent='Linked ✓';this.disabled=true;showToast('Linked Alex Mercer via alias match')">Link</button></div>
+                </li>
+                <li class="item-row">
+                  <div class="item-row__main">
+                    <div class="item-row__title"><span>Mo Alvarez</span> <span class="chip chip--brand">Nickname match</span></div>
+                    <div class="item-row__sub"><span class="mono">malvarez@ease-demo.test</span> → likely <b>Monique Alvarez</b> (Active on Ease OS roster)</div>
+                  </div>
+                  <div class="item-row__acts">
+                    <button type="button" class="btn btn--sm btn--primary" onclick="this.textContent='Linked ✓';this.disabled=true;showToast('Linked Mo Alvarez → Monique Alvarez')">Same person — link</button>
+                    <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Skipped for now')">Not them</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Step 3 Preview (Default) -->
+            <div id="t6-step3" class="space-y">
+              <div class="banner banner--ok">
+                <div><b>Fix 2 (Smartsheet lookup in Step 3):</b> Instead of saying "Nobody like them" for 38 real people who ARE on the 2026 Team Roster sheet, each row shows what the sheet says and offers the exact right next step.</div>
+              </div>
+              <ul class="list" id="t6-nobody-list">
+                <li class="item-row">
+                  <div class="item-row__main">
+                    <div class="item-row__title">
+                      <span>Priya Nair</span>
+                      <span class="chip chip--ok">On roster sheet · Active</span>
+                    </div>
+                    <div class="item-row__sub"><span class="mono">pnair@ease-demo.test</span> · Business Standard · Last sign-in yesterday · Missing from Ease OS roster</div>
+                  </div>
+                  <div class="item-row__acts">
+                    <button type="button" class="btn btn--sm btn--primary" onclick="markCleanupDone(this, 'Opened Add person pre-filled for Priya Nair')">Add to Ease OS roster</button>
+                  </div>
+                </li>
+                <li class="item-row">
+                  <div class="item-row__main">
+                    <div class="item-row__title">
+                      <span>Toby Alvarez</span>
+                      <span class="chip chip--brand">On roster sheet · In process</span>
+                    </div>
+                    <div class="item-row__sub"><span class="mono">talvarez@ease-demo.test</span> · Business Basic · Last sign-in 3 days ago · Mid-onboarding on sheet</div>
+                  </div>
+                  <div class="item-row__acts">
+                    <button type="button" class="btn btn--sm btn--primary" onclick="markCleanupDone(this, 'Added Toby Alvarez to Ease OS roster (In process)')">Add to Ease OS roster</button>
+                    <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Link to an existing Ease OS record')">Link existing</button>
+                  </div>
+                </li>
+                <li class="item-row">
+                  <div class="item-row__main">
+                    <div class="item-row__title">
+                      <span>Morgan Ellis</span>
+                      <span class="chip chip--bad">On roster sheet · Left Ease</span>
+                    </div>
+                    <div class="item-row__sub"><span class="mono">mellis@ease-demo.test</span> · Business Standard ($12.50/mo) · No sign-in 64 days · Sheet says Termed Oct 12</div>
+                  </div>
+                  <div class="item-row__acts">
+                    <button type="button" class="btn btn--sm btn--warn" onclick="markCleanupDone(this, 'Moved Morgan Ellis to Step 5 (Left Ease, still licensed)')">Move to Left Ease (Step 5)</button>
+                  </div>
+                </li>
+                <li class="item-row">
+                  <div class="item-row__main">
+                    <div class="item-row__title">
+                      <span>Riley Vance</span>
+                      <span class="chip">Not on either roster</span>
+                    </div>
+                    <div class="item-row__sub"><span class="mono">rvance@ease-demo.test</span> · Never signed in · Made Nov 2025</div>
+                  </div>
+                  <div class="item-row__acts">
+                    <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Sends licence removal request to IT list')">Remove licence (IT)</button>
+                    <button type="button" class="btn btn--sm btn--ghost" onclick="showToast('Pick a roster person to link')">Link to roster…</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: Stuck "In process" Roster Records (Fix 3) -->
+      <div id="t6-view-inproc" style="display:none" class="space-y">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row">
+              <span class="chip chip--warn">Roster → Clean-up</span>
+              <h2>Fix 3: Stuck "In process" roster records (no onboarding record)</h2>
+            </div>
+            <div class="row">
+              <label class="xs muted">Older than</label>
+              <select class="input" style="width:auto;padding:4px 8px;font-size:12.5px">
+                <option selected>14 days</option>
+                <option>30 days</option>
+                <option>60 days</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-body space-y">
+            <div class="banner">
+              <div>Every decision is one human press through the existing guarded status route (reason required, audited). Archived duplicates are automatically excluded.</div>
+            </div>
+            <ul class="list" id="t6-inproc-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW C: Sheet-only "In process" & Blank New Request rows (Fix 4) -->
+      <div id="t6-view-sheet" style="display:none" class="space-y">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row">
+              <span class="chip">Read-only · Smartsheet</span>
+              <h2>Fix 4: Sheet rows "In process" (no Ease OS record) & blank New Request rows</h2>
+            </div>
+            <button type="button" class="btn btn--sm btn--primary" onclick="showToast('Downloaded roster-sheet-cleanup.csv (read-only export for sheet owner)')">Download CSV for sheet owner</button>
+          </div>
+          <div class="panel-body space-y">
+            <div class="banner">
+              <div><b>Read-only list:</b> Ease OS never edits or deletes these rows on Smartsheet. Filter below or download the CSV for whoever maintains the sheet.</div>
+            </div>
+            <div class="row">
+              <button type="button" class="sub-tab is-on" data-sheet-filter="all">All (4)</button>
+              <button type="button" class="sub-tab" data-sheet-filter="inproc">Stuck "In process" on sheet (2)</button>
+              <button type="button" class="sub-tab" data-sheet-filter="blank">Blank "New Request" rows (2)</button>
+            </div>
+            <ul class="list" id="t6-sheet-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Scoping Decisions from HANDOFF-AGY.md -->
+      <div class="decision-box">
+        <strong>Two quick decisions to confirm when approving Tab 6:</strong><br>
+        1. <b>Where should Fixes 3 & 4 live?</b> Shown above as a new <b>Clean-up</b> sub-tab under <b>Roster</b> (right beside <i>Sheet sync</i> and <i>Offboarding</i>), while Fixes 1 & 2 upgrade <b>Expenses → Clean-up</b> directly. (Alternative: put all four inside Expenses → Clean-up, or put Fixes 3 & 4 inside HR.)<br>
+        2. <b>Who should see Fixes 3 & 4?</b> Recommended: <b>Admin + HR</b> (the same <span class="mono">canReviewSheetSync</span> gate that already owns Roster → Sheet sync).
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Send to interviews (Tab 4) -->
+  <div class="scrim" id="modal-t4">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m4-h">
+      <div class="modal__head">
+        <h3 id="m4-h">Send Jordan Rivera to interviews</h3>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="closeModals()">×</button>
+      </div>
+      <div class="modal__body space-y">
+        <div class="field">
+          <label for="m4-lane">Interview lane / interviewer</label>
+          <select id="m4-lane" class="input">
+            <option value="Remote LO Interview · Casey Navarro">Remote LO Interview · Casey Navarro</option>
+            <option value="Direct-to-Consumer Interview · Maya Lin">Direct-to-Consumer Interview · Maya Lin</option>
+            <option value="Interviews Queue · Unassigned (Sourcer schedules)">Interviews Queue · Unassigned (Sourcer schedules)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m4-note">Note for the interviewer <span class="muted xs">(optional)</span></label>
+          <textarea id="m4-note" class="input" rows="3" placeholder="Why they want this lane, best time to reach them…">Interested in the direct-to-consumer remote LO seat; wants to hear about leads & comp structure.</textarea>
+        </div>
+        <div class="guards">
+          <div><span class="g-ok">✓</span><span>Creates an ordinary Interviews record — Recruiting meetings stay separate.</span></div>
+          <div><span class="g-ok">✓</span><span>Candidate gets Interview emails only, from the Interviews sender.</span></div>
+          <div><span class="g-ok">✓</span><span>Devon Brooks keeps <b>source credit only</b> (no meeting-set credit, no interview alerts).</span></div>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeModals()">Cancel</button>
+        <button type="button" class="btn btn--primary" id="m4-confirm">Send to interviews</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Out today picker (Tab 5) -->
+  <div class="scrim" id="modal-t5">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m5-h">
+      <div class="modal__head">
+        <h3 id="m5-h">Mark yourself Out today</h3>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="closeModals()">×</button>
+      </div>
+      <div class="modal__body space-y">
+        <div class="field">
+          <label>When are you out?</label>
+          <label class="item-row" style="padding:10px 12px;cursor:pointer">
+            <span><input type="radio" name="t5-mode" value="all" checked> <b>All day today</b> <span class="xs muted">— stops all new bookings for today</span></span>
+          </label>
+          <label class="item-row" style="padding:10px 12px;cursor:pointer">
+            <span><input type="radio" name="t5-mode" value="until"> <b>Out until</b> <input type="time" id="m5-until" value="14:00" class="input" style="display:inline-block;width:auto;padding:3px 7px;margin-left:6px"> <span class="xs muted">(rest of morning blocked)</span></span>
+          </label>
+          <label class="row xs" style="margin-top:4px;cursor:pointer">
+            <input type="checkbox" id="m5-tomorrow"> <span>Also block tomorrow (Mon, Dec 22)</span>
+          </label>
+        </div>
+        <div class="banner banner--info">
+          <div><b>Existing interviews stay booked.</b> Only new booking slots are paused; your calendar's <span class="mono">timeOff</span> block is updated right away so links and round-robin skip you.</div>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeModals()">Cancel</button>
+        <button type="button" class="btn btn--primary" id="m5-confirm">Mark Out today</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reason prompt for Stuck In-process action (Tab 6) -->
+  <div class="scrim" id="modal-t6">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m6-h">
+      <div class="modal__head">
+        <h3 id="m6-h">Confirm roster status change</h3>
+        <button type="button" class="btn btn--sm btn--ghost" onclick="closeModals()">×</button>
+      </div>
+      <div class="modal__body space-y">
+        <p class="xs muted" id="m6-desc" style="margin:0"></p>
+        <div class="field">
+          <label for="m6-reason">Reason <span class="muted xs">(required — recorded in the audit log)</span></label>
+          <input id="m6-reason" class="input" type="text" />
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" onclick="closeModals()">Cancel</button>
+        <button type="button" class="btn btn--primary" id="m6-confirm">Save change</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById("toggle-theme");
+    themeBtn.onclick = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "Dark mode" : "Light mode";
+    };
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("is-show"), 2600);
+    }
+    function closeModals() {
+      document.querySelectorAll(".scrim").forEach((s) => s.classList.remove("is-open"));
+    }
+    document.querySelectorAll(".scrim").forEach((s) => s.addEventListener("click", (e) => { if (e.target === s) closeModals(); }));
+
+    // Top 3-tab switcher
+    document.querySelectorAll(".main-tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".main-tab").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("is-active", p.id === `tab-${btn.dataset.tab}`));
+      };
+    });
+
+    // ================= TAB 4: Send to interviews =================
+    let t4Sent = null;
+    function paintT4() {
+      const sent = !!t4Sent;
+      document.getElementById("t4-sent-banner").style.display = sent ? "" : "none";
+      document.getElementById("t4-open-send").disabled = sent;
+      document.getElementById("t4-open-send").textContent = sent ? "Sent to interviews ✓" : "Send to interviews…";
+      document.getElementById("t4-stage-chip").textContent = sent ? "Stage: Sent to Interviews" : "Stage: Active conversation";
+      document.getElementById("t4-iv-badge").style.display = sent ? "" : "none";
+      document.getElementById("t4-iv-empty").style.display = sent ? "none" : "";
+      document.getElementById("t4-iv-card").style.display = sent ? "" : "none";
+      if (sent) {
+        document.getElementById("t4-sent-detail").textContent = t4Sent.lane;
+        document.getElementById("t4-iv-lane").textContent = t4Sent.lane.split(" · ")[0];
+        document.getElementById("t4-iv-who").textContent = `Assigned: ${t4Sent.lane.split(" · ")[1] || "Sourcer queue"} · Source credit: Devon Brooks (Recruiting)`;
+        document.getElementById("t4-iv-note").textContent = t4Sent.note || "(No note added)";
+      }
+    }
+    document.getElementById("t4-open-send").onclick = () => document.getElementById("modal-t4").classList.add("is-open");
+    document.getElementById("m4-confirm").onclick = () => {
+      t4Sent = { lane: document.getElementById("m4-lane").value, note: document.getElementById("m4-note").value.trim() };
+      closeModals(); paintT4(); showToast("Jordan Rivera sent to Interviews — source credit kept for Devon Brooks");
+    };
+    document.getElementById("t4-move-back").onclick = () => {
+      t4Sent = null; paintT4(); showToast("Moved back to Recruiting (existing Move back to Recruiting flow)");
+    };
+    document.getElementById("t4-reset").onclick = () => { t4Sent = null; paintT4(); showToast("Demo reset"); };
+    paintT4();
+
+    // ================= TAB 5: Out today =================
+    let t5State = { out: false, mode: "all", until: "14:00", tomorrow: false };
+    let teamOut = [
+      { name: "Casey Navarro", lane: "Remote LO", self: true, out: false, label: "Available today" },
+      { name: "Maya Lin", lane: "Direct-to-Consumer", self: false, out: true, label: "Out all day today" },
+      { name: "Nadia Okafor", lane: "Self-Gen LO", self: false, out: false, label: "Available today" },
+    ];
+    const TODAY_SLOTS = [
+      { t: "10:00 AM", h: 10 },
+      { t: "11:00 AM", h: 11, booked: true },
+      { t: "1:00 PM", h: 13 },
+      { t: "2:00 PM", h: 14 },
+      { t: "3:30 PM", h: 15.5 },
+      { t: "4:30 PM", h: 16.5 },
+    ];
+    function paintT5() {
+      const pill = document.getElementById("t5-out-pill");
+      pill.classList.toggle("is-out", t5State.out);
+      const untilNice = t5State.until === "14:00" ? "2:00 PM" : t5State.until;
+      document.getElementById("t5-out-pill-txt").textContent = t5State.out
+        ? (t5State.mode === "all" ? "Out today · Back?" : `Out until ${untilNice} · Back?`)
+        : "Available today · Mark out";
+      document.getElementById("t5-banner").style.display = t5State.out ? "" : "none";
+      document.getElementById("t5-banner-title").textContent = t5State.mode === "all"
+        ? `You're marked Out all day today${t5State.tomorrow ? " (+ Mon, Dec 22)" : ""}`
+        : `You're marked Out until ${untilNice} today`;
+      const st = document.getElementById("t5-link-status");
+      st.className = t5State.out ? "chip chip--warn" : "chip chip--ok";
+      st.textContent = t5State.out ? (t5State.mode === "all" ? "Paused for today" : `Paused until ${untilNice}`) : "Taking bookings today";
+
+      const untilHour = Number(String(t5State.until || "14:00").split(":")[0]) + Number(String(t5State.until || "0").split(":")[1]) / 60;
+      document.getElementById("t5-today-slots").innerHTML = TODAY_SLOTS.map((s) => {
+        if (s.booked) return `<div class="slot is-booked">${s.t} · Booked</div>`;
+        const blocked = t5State.out && (t5State.mode === "all" || s.h < untilHour);
+        return `<div class="slot${blocked ? " is-blocked" : ""}">${s.t}</div>`;
+      }).join("");
+      document.querySelectorAll("#t5-next-slots .slot").forEach((el) => el.classList.toggle("is-blocked", t5State.out && t5State.tomorrow));
+
+      teamOut[0].out = t5State.out;
+      teamOut[0].label = t5State.out ? (t5State.mode === "all" ? "Out all day today" : `Out until ${untilNice}`) : "Available today";
+      document.getElementById("t5-team-list").innerHTML = teamOut.map((m, idx) => `
+        <li class="item-row">
+          <div class="item-row__main">
+            <div class="item-row__title"><span>${m.name}</span> <span class="chip">${m.lane}</span></div>
+            <div class="item-row__sub">${m.out ? "Skipped by booking links & round-robin today" : "Receiving new interview bookings"}</div>
+          </div>
+          <div class="item-row__acts">
+            <span class="chip ${m.out ? "chip--warn" : "chip--ok"}">${m.label}</span>
+            ${m.self ? "" : `<button type="button" class="btn btn--sm btn--ghost" onclick="toggleTeammate(${idx})">${m.out ? "Clear (Admin)" : "Mark out (Admin)"}</button>`}
+          </div>
+        </li>`).join("");
+    }
+    function toggleTeammate(idx) {
+      teamOut[idx].out = !teamOut[idx].out;
+      teamOut[idx].label = teamOut[idx].out ? "Out all day today (set by admin)" : "Available today";
+      paintT5();
+      showToast(`${teamOut[idx].name}: ${teamOut[idx].label}`);
+    }
+    document.getElementById("t5-out-pill").onclick = () => {
+      if (t5State.out) { t5State.out = false; paintT5(); showToast("You're back — today's booking slots are open again"); }
+      else document.getElementById("modal-t5").classList.add("is-open");
+    };
+    document.getElementById("t5-change-btn").onclick = () => document.getElementById("modal-t5").classList.add("is-open");
+    document.getElementById("t5-back-btn").onclick = () => { t5State.out = false; paintT5(); showToast("You're back — today's booking slots are open again"); };
+    document.getElementById("m5-confirm").onclick = () => {
+      const mode = document.querySelector('input[name="t5-mode"]:checked')?.value || "all";
+      t5State = { out: true, mode, until: document.getElementById("m5-until").value || "14:00", tomorrow: document.getElementById("m5-tomorrow").checked };
+      closeModals(); paintT5(); showToast("Saved to your calendar timeOff — new bookings paused");
+    };
+    paintT5();
+
+    // ================= TAB 6: People not on the roster =================
+    document.querySelectorAll("[data-t6]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-t6]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        ["cleanup", "inproc", "sheet"].forEach((k) => {
+          document.getElementById(`t6-view-${k}`).style.display = k === btn.dataset.t6 ? "" : "none";
+        });
+      };
+    });
+    document.getElementById("t6-step1-btn").onclick = () => {
+      document.getElementById("t6-step1-btn").classList.add("is-on");
+      document.getElementById("t6-step3-btn").classList.remove("is-on");
+      document.getElementById("t6-step1").style.display = "";
+      document.getElementById("t6-step3").style.display = "none";
+    };
+    document.getElementById("t6-step3-btn").onclick = () => {
+      document.getElementById("t6-step3-btn").classList.add("is-on");
+      document.getElementById("t6-step1-btn").classList.remove("is-on");
+      document.getElementById("t6-step3").style.display = "";
+      document.getElementById("t6-step1").style.display = "none";
+    };
+    function markCleanupDone(btn, msg) {
+      btn.textContent = "Done ✓"; btn.disabled = true; showToast(msg);
+    }
+
+    // Stuck In-process rows (Fix 3)
+    const inprocRows = [
+      { id: "e1", name: "Elena Rostova", since: "Aug 14 (127 days)", sheet: "Active (Processor)", m365: "Signed in yesterday · Business Standard", suggest: "active", reason: "Active on 2026 Team Roster sheet and actively signing into Microsoft 365", done: "" },
+      { id: "e2", name: "Derek Holloway", since: "Aug 14 (127 days)", sheet: "Left Ease (Sep 30)", m365: "No sign-in 80 days · Unlicensed", suggest: "inactive", reason: "Marked Left Ease on roster sheet; no onboarding case", done: "" },
+      { id: "e3", name: "Sonia Park", since: "Nov 18 (31 days)", sheet: "In process", m365: "Account created · Never signed in", suggest: "onboard", reason: "Never finished onboarding; opening onboarding record", done: "" },
+    ];
+    let pendingM6 = null;
+    function paintInproc() {
+      const open = inprocRows.filter((r) => !r.done).length;
+      document.getElementById("t6-inproc-n").textContent = String(open);
+      document.getElementById("t6-inproc-list").innerHTML = inprocRows.map((r) => `
+        <li class="item-row" style="display:block">
+          <div class="row" style="justify-content:space-between">
+            <div class="item-row__title">
+              <span>${r.name}</span>
+              ${r.done ? `<span class="chip chip--ok">${r.done}</span>` : `<span class="chip chip--warn">Stuck In process · ${r.since}</span>`}
+            </div>
+            <div class="item-row__acts">
+              ${r.done ? "" : `
+                <button type="button" class="btn btn--sm ${r.suggest === "active" ? "btn--primary" : "btn--ghost"}" onclick="openM6('${r.id}','Set Active')">Set Active</button>
+                <button type="button" class="btn btn--sm ${r.suggest === "inactive" ? "btn--warn" : "btn--ghost"}" onclick="openM6('${r.id}','Mark Inactive')">Mark Inactive</button>
+                <button type="button" class="btn btn--sm btn--ghost" onclick="openM6('${r.id}','Open onboarding')">Open onboarding</button>
+              `}
+            </div>
+          </div>
+          <div class="sources-grid">
+            <div class="src-box"><b>Ease OS Roster</b>In process · No onboarding record</div>
+            <div class="src-box"><b>Smartsheet Roster</b>${r.sheet}</div>
+            <div class="src-box"><b>Microsoft 365</b>${r.m365}</div>
+          </div>
+        </li>`).join("");
+    }
+    function openM6(id, action) {
+      const r = inprocRows.find((x) => x.id === id); if (!r) return;
+      pendingM6 = { r, action };
+      document.getElementById("m6-h").textContent = `${action} — ${r.name}`;
+      document.getElementById("m6-desc").textContent = `Uses the existing guarded route for ${r.name}. Nothing changes until you confirm.`;
+      document.getElementById("m6-reason").value = r.reason;
+      document.getElementById("modal-t6").classList.add("is-open");
+    }
+    document.getElementById("m6-confirm").onclick = () => {
+      if (!pendingM6) return;
+      const reason = document.getElementById("m6-reason").value.trim();
+      if (!reason) { showToast("Enter a reason first"); return; }
+      pendingM6.r.done = `${pendingM6.action} ✓`;
+      closeModals(); paintInproc(); showToast(`Audited: ${pendingM6.r.name} → ${pendingM6.action}`);
+    };
+    paintInproc();
+
+    // Sheet-only rows (Fix 4)
+    const sheetRows = [
+      { kind: "inproc", row: 412, name: "Kieran Walsh", status: "In process", age: "52 days", note: "No open Ease OS onboarding record · M365: never signed in" },
+      { kind: "inproc", row: 438, name: "Camila Ortiz", status: "In process", age: "28 days", note: "No open Ease OS onboarding record · M365: signing in daily (likely active)" },
+      { kind: "blank", row: 519, name: "(Blank row)", status: "New Request", age: "19 days", note: "No name, email, or phone — blank New Request row on Smartsheet" },
+      { kind: "blank", row: 524, name: "(Blank row)", status: "New Request", age: "11 days", note: "No name, email, or phone — blank New Request row on Smartsheet" },
+    ];
+    let sheetFilter = "all";
+    function paintSheet() {
+      const rows = sheetFilter === "all" ? sheetRows : sheetRows.filter((r) => r.kind === sheetFilter);
+      document.getElementById("t6-sheet-list").innerHTML = rows.map((r) => `
+        <li class="item-row">
+          <div class="item-row__main">
+            <div class="item-row__title">
+              <span class="mono muted">Row ${r.row}</span>
+              <span>${r.name}</span>
+              <span class="chip ${r.kind === "blank" ? "chip--bad" : "chip--warn"}">${r.status}</span>
+            </div>
+            <div class="item-row__sub">${r.note} · ${r.age}</div>
+          </div>
+          <span class="chip">Fix in Smartsheet</span>
+        </li>`).join("");
+    }
+    document.querySelectorAll("[data-sheet-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        sheetFilter = btn.dataset.sheetFilter;
+        document.querySelectorAll("[data-sheet-filter]").forEach((b) => b.classList.toggle("is-on", b === btn));
+        paintSheet();
+      };
+    });
+    paintSheet();
+  </script>
+</body>
+</html>
